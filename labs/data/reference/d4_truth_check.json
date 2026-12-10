@@ -1,0 +1,10 @@
+{
+ "mae_naive": 2.6,
+ "mae_corrected": 2.6,
+ "covered": 12,
+ "gap": {
+  "naive_rate": 22.7,
+  "corrected_rate": 32.6,
+  "true_rate": 31.9
+ }
+}
