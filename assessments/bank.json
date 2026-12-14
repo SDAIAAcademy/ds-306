@@ -873,7 +873,7 @@
     {
       "id": "q-form-field-channel",
       "type": "single",
-      "prompt": "An analyst profiles 8,000 complaints before any model reads them. The profile compares the form's language field with the script of each text.\nApp channel: 2,400 complaints; field and script disagree on 360.\nWeb channel: 3,200 complaints; field and script disagree on 96.\nEmail channel: 2,400 complaints; field and script disagree on 48.\nThe monthly report splits every count by the form's language field. Which statement belongs in the profile report?",
+      "prompt": "An analyst profiles 8,000 complaints before any model reads them. The profile compares the form's language field with the script of each text, the agreed check of language in this audit.\nApp channel: 2,400 complaints; field and script disagree on 360.\nWeb channel: 3,200 complaints; field and script disagree on 96.\nEmail channel: 2,400 complaints; field and script disagree on 48.\nThe monthly report splits every count by the form's language field. Which statement belongs in the profile report?",
       "options": [
         "The field is wrong on 6.3% of all complaints, so the split by field is safe in every channel",
         "The field is wrong on 15% of app complaints, so the split should use the script of the text",
@@ -933,7 +933,7 @@
     {
       "id": "q-campaign-may",
       "type": "single",
-      "prompt": "A district office receives 1,240 complaints in May. A near-duplicate check at Jaccard similarity 0.7 sorts them into groups. 96 are exact copies, sent twice within an hour through the same channel. 130 are resubmissions: the same sender writes again after ten days and adds a new detail. 420 belong to a campaign: almost identical messages from many senders about one blocked drain, over five days. The rest are distinct complaints. The office publishes two monthly figures, complaints received and issues reported. The head of the office asks how to count May. Which rule is best supported?",
+      "prompt": "A district office receives 1,240 complaints in May. A near-duplicate check at Jaccard similarity 0.7 sorts them into groups. 96 are extra exact copies of messages already counted, each sent again within an hour through the same channel. 130 are resubmissions: the same sender writes again after ten days and adds a new detail. 420 belong to a campaign: almost identical messages from many senders about one blocked drain, over five days. The rest are distinct complaints. The office publishes two monthly figures, complaints received and issues reported. The head of the office asks how to count May. Which rule is best supported?",
       "options": [
         "Remove all 646 near-duplicates, so that May shows 594 complaints received and 594 issues",
         "Keep all 1,240 messages, because each one was written by a resident and deserves a count",
@@ -943,7 +943,7 @@
       "correct": [
         3
       ],
-      "explanation": "Copies are the same message twice, so 1,240 − 96 = 1,144 messages were really received. A resubmission adds a detail and stays. The 420 campaign messages are one issue for the issue count, and the report says how many messages it had, so nothing is hidden.",
+      "explanation": "Each of the 96 copies repeats a message already in the count, so 1,240 − 96 = 1,144 messages were really received. A resubmission adds a detail and stays. The 420 campaign messages are one issue for the issue count, and the report says how many messages it had, so nothing is hidden.",
       "misconceptions": [
         "Treats copies, resubmissions and a campaign as one kind of duplicate",
         "Counts the same message twice and lets the campaign set the issue count",
@@ -1234,7 +1234,7 @@
     {
       "id": "q-recall-by-district",
       "type": "single",
-      "prompt": "A complaints centre measures its labelling model on a gold set, by language variety. For sewage complaints, the model's recall is 0.94 on formal Arabic and English, and 0.70 on Gulf dialect. District North writes 70% of its complaints in Gulf dialect. District South writes 10% of its complaints in Gulf dialect. Both districts truly send 500 sewage complaints a quarter. The quarterly report counts the sewage complaints that the model finds. The director wants to compare the two districts. About how many sewage complaints will the report show for each?",
+      "prompt": "A complaints centre measures its labelling model on a gold set, by language variety. For sewage complaints, the model's recall is 0.94 on formal Arabic and English, and 0.70 on Gulf dialect. District North writes 70% of its complaints in Gulf dialect. District South writes 10% of its complaints in Gulf dialect. In each district, sewage complaints follow the same dialect mix as all its complaints. Both districts truly send 500 sewage complaints a quarter. The quarterly report counts the sewage complaints that the model finds. The director wants to compare the two districts. About how many sewage complaints will the report show for each?",
       "options": [
         "North about 386 and South about 458, so two equal districts appear to differ",
         "Both about 410, because the model's average recall over the two groups is 0.82",
@@ -1386,7 +1386,7 @@
       "type": "single",
       "prompt": "A district has 6,000 complaints in a quarter, and the model labels 540 of them as sewage. A human gold sample gives one rectifier per variety: the model's share minus the true share.\nFormal Arabic: 3,000 complaints in the district; rectifier −0.010.\nGulf dialect: 2,000 complaints; rectifier −0.080.\nEnglish: 1,000 complaints; rectifier +0.020.\nThe corrected count is the model's count minus complaints × rectifier, summed over varieties. What is the corrected sewage count?",
       "options": [
-        "About 370, because each rectifier is subtracted from the model's count with its sign",
+        "About 370, because a negative rectifier means the model over-counts, so 170 comes off the count",
         "About 680, using one rectifier, the simple mean of the three, for all 6,000 complaints",
         "About 540, because rectifiers widen the interval but do not change the count",
         "About 710, because the Gulf rectifier adds 160 and the other two add 10 together"
@@ -1396,7 +1396,7 @@
       ],
       "explanation": "Formal Arabic: −(3,000 × −0.010) = +30. Gulf: −(2,000 × −0.080) = +160. English: −(1,000 × 0.020) = −20. The sum is +170, so 540 + 170 = 710. A negative rectifier means the model under-counts, so the count rises.",
       "misconceptions": [
-        "Applies the correction in the wrong direction",
+        "Reads a negative rectifier as over-counting and corrects in the wrong direction",
         "Uses an unweighted mean that ignores the district's language mix",
         "Thinks the correction changes only the interval",
         ""
@@ -1448,14 +1448,14 @@
       "prompt": "A model fails as a second coder: on Gulf dialect its kappa is 0.17 below the human pair's. A manager proposes two uses. First, label every new complaint and route it to a field team without review. Second, count sewage complaints per district each quarter. The centre has an adjudicated gold set of 300 complaints with the model's labels on it, and the error differs by variety. A routing error delays a repair by about three days. Which recommendation follows from the evidence?",
       "options": [
         "Use the labels for routing, since an error costs only three days, but not for published counts",
-        "Use the labels for quarterly counts corrected with the gold set by variety, and keep a review for routing",
-        "Use the labels for both, since the model agrees with people on most complaints",
+        "Use them for counts after removing their measured error, but keep a person checking routing",
+        "Use the labels for both uses, since the model agrees with the human coders on most complaints",
         "Use the labels for neither, since a model that fails as a coder cannot feed any estimate"
       ],
       "correct": [
         1
       ],
-      "explanation": "Routing uses each label alone, so a Gulf complaint misread is a repair delayed: that use fails with the coder test. A count can be corrected for errors measured on the gold set, by variety, and reported with an interval.",
+      "explanation": "Routing uses each label alone, so a Gulf complaint misread is a repair delayed: that use fails with the coder test. A count can be corrected for the error measured on the 300 adjudicated complaints, separately for each variety, and reported with an interval.",
       "misconceptions": [
         "Accepts per-complaint errors where the model is weakest",
         "",
