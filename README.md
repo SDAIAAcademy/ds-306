@@ -68,22 +68,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Profile the corpus | [`D1_1_profile.ipynb`](labs/D1_1_profile.ipynb) |
-| 1.2 | Day 1 · Session 2 | Normalise Arabic text | [`D1_2_normalise.ipynb`](labs/D1_2_normalise.ipynb) |
-| 1.3 | Day 1 · Session 3 | Find near-duplicates | [`D1_3_near_duplicates.ipynb`](labs/D1_3_near_duplicates.ipynb) |
-| 1.4 | Day 1 · Session 4 | Redact and measure misses | [`D1_4_redaction.ipynb`](labs/D1_4_redaction.ipynb) |
-| 2.1 | Day 2 · Session 1 | Agreement with a partner | [`D2_1_agreement.ipynb`](labs/D2_1_agreement.ipynb) |
-| 2.2 | Day 2 · Session 2 | A character n-gram classifier | [`D2_2_sparse.ipynb`](labs/D2_2_sparse.ipynb) |
-| 2.3 | Day 2 · Session 3 | An embedding classifier | [`D2_3_embeddings.ipynb`](labs/D2_3_embeddings.ipynb) |
-| 2.4 | Day 2 · Session 4 | Compare classifiers fairly | [`D2_4_paired_bootstrap.ipynb`](labs/D2_4_paired_bootstrap.ipynb) |
-| 3.1 | Day 3 · Session 1 | Prompted classification | [`D3_1_prompted.ipynb`](labs/D3_1_prompted.ipynb) |
-| 3.2 | Day 3 · Session 2 | Ask it twice | [`D3_2_stability.ipynb`](labs/D3_2_stability.ipynb) |
-| 3.3 | Day 3 · Session 3 | Dialect gaps | [`D3_3_dialect_gaps.ipynb`](labs/D3_3_dialect_gaps.ipynb) |
-| 3.4 | Day 3 · Session 4 | A good annotator? | [`D3_4_annotator.ipynb`](labs/D3_4_annotator.ipynb) |
-| 4.1 | Day 4 · Session 1 | Six fields, validated | [`D4_1_extraction.ipynb`](labs/D4_1_extraction.ipynb) |
-| 4.2 | Day 4 · Session 2 | Field-level validation | [`D4_2_field_validation.ipynb`](labs/D4_2_field_validation.ipynb) |
-| 4.3 | Day 4 · Session 3 | Structure in text | [`D4_3_clusters.ipynb`](labs/D4_3_clusters.ipynb) |
-| 4.4 | Day 4 · Session 4 | Corrected rates | [`D4_4_corrected_rates.ipynb`](labs/D4_4_corrected_rates.ipynb) |
+| 1.1 | Day 1 · Session 1 | Profile the corpus | [`D1_1_profile.ipynb`](labs/D1_1_profile.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_1_profile.ipynb) |
+| 1.2 | Day 1 · Session 2 | Normalise Arabic text | [`D1_2_normalise.ipynb`](labs/D1_2_normalise.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_2_normalise.ipynb) |
+| 1.3 | Day 1 · Session 3 | Find near-duplicates | [`D1_3_near_duplicates.ipynb`](labs/D1_3_near_duplicates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_3_near_duplicates.ipynb) |
+| 1.4 | Day 1 · Session 4 | Redact and measure misses | [`D1_4_redaction.ipynb`](labs/D1_4_redaction.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_4_redaction.ipynb) |
+| 2.1 | Day 2 · Session 1 | Agreement with a partner | [`D2_1_agreement.ipynb`](labs/D2_1_agreement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_agreement.ipynb) |
+| 2.2 | Day 2 · Session 2 | A character n-gram classifier | [`D2_2_sparse.ipynb`](labs/D2_2_sparse.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_2_sparse.ipynb) |
+| 2.3 | Day 2 · Session 3 | An embedding classifier | [`D2_3_embeddings.ipynb`](labs/D2_3_embeddings.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_3_embeddings.ipynb) |
+| 2.4 | Day 2 · Session 4 | Compare classifiers fairly | [`D2_4_paired_bootstrap.ipynb`](labs/D2_4_paired_bootstrap.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_4_paired_bootstrap.ipynb) |
+| 3.1 | Day 3 · Session 1 | Prompted classification | [`D3_1_prompted.ipynb`](labs/D3_1_prompted.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_1_prompted.ipynb) |
+| 3.2 | Day 3 · Session 2 | Ask it twice | [`D3_2_stability.ipynb`](labs/D3_2_stability.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_stability.ipynb) |
+| 3.3 | Day 3 · Session 3 | Dialect gaps | [`D3_3_dialect_gaps.ipynb`](labs/D3_3_dialect_gaps.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_3_dialect_gaps.ipynb) |
+| 3.4 | Day 3 · Session 4 | A good annotator? | [`D3_4_annotator.ipynb`](labs/D3_4_annotator.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_4_annotator.ipynb) |
+| 4.1 | Day 4 · Session 1 | Six fields, validated | [`D4_1_extraction.ipynb`](labs/D4_1_extraction.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_1_extraction.ipynb) |
+| 4.2 | Day 4 · Session 2 | Field-level validation | [`D4_2_field_validation.ipynb`](labs/D4_2_field_validation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_2_field_validation.ipynb) |
+| 4.3 | Day 4 · Session 3 | Structure in text | [`D4_3_clusters.ipynb`](labs/D4_3_clusters.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_3_clusters.ipynb) |
+| 4.4 | Day 4 · Session 4 | Corrected rates | [`D4_4_corrected_rates.ipynb`](labs/D4_4_corrected_rates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_4_corrected_rates.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
