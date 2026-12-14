@@ -5,9 +5,9 @@
 
 Data Science Track · SDAIA Academy · DS-306 · Level 300
 
-Turn Arabic and English text into measurements you can defend: clean and redact a corpus, score sparse, embedding and prompted classifiers on one gold set, test a language model as an annotator and correct the estimates its labels feed
+Turn Arabic and English text into measurements you can defend: clean and redact a corpus, score word lists, sparse, embedding and prompted classifiers on one gold set, test a language model with minimal pairs and as an annotator, and correct the estimates its labels feed
 
-Participants turn text into measurements they can defend. For the Sada Citizen Voice Centre, a fictional agency receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, stability across runs and prompts, gaps between dialects and the bias it carries into estimates. Writing labelling guidelines and adjudication are in DS-311.
+Participants turn text into measurements they can defend. For the Sada Citizen Voice Centre, a fictional agency receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -19,10 +19,10 @@ Participants turn text into measurements they can defend. For the Sada Citizen V
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
 | LO1 | Prepare a bilingual corpus by normalising script, removing near-duplicates and redacting personal data, given 20,000 raw complaints with mixed scripts and embedded phone numbers | Applied | a cleaning script and a profile report with the redaction miss rate |
-| LO2 | Implement sparse, embedding-based and prompted classifiers and score them on one held-out gold set, given a training pool and a fixed budget of model calls | Applied | results with intervals by language and cost per thousand documents |
+| LO2 | Implement word-list, sparse, embedding-based and prompted classifiers and score them by language on one held-out gold set, given a training pool and a fixed budget of model calls | Applied | results with intervals by language, the word list's precision and recall, and cost per thousand documents |
 | LO3 | Implement schema-constrained field extraction and measure field-level precision and recall, given 500 synthetic inspection reports with reference extractions | Applied | an extraction script and a per-field validation report |
 | LO4 | Compute a district complaint rate from model labels corrected with a human-labelled sample and compare it with the uncorrected rate, given model labels for all complaints and a 300-document human gold set with measured agreement | Applied | a table of naive and corrected rates with intervals |
-| LO5 | Evaluate a language model as an annotator and decide whether its labels can feed a downstream estimate, given labels from two prompts and three runs over the gold set | Performance | a reliability memo on agreement, stability, dialect gaps and the decision |
+| LO5 | Evaluate a language model as an annotator from its agreement with people, minimal-pair tests and dialect gaps, and decide whether its labels can feed a downstream estimate, given recorded labels over the gold set and over perturbed texts | Performance | a minimal-pair test table and a reliability memo on agreement, the tests, dialect gaps and the decision |
 | LO6 | Design a text-measurement pipeline for a stakeholder question and defend each measurement choice, given a supplied corpus and a written brief | Performance | a repository and report defended live |
 
 <!-- academy:units -->
@@ -31,8 +31,8 @@ Participants turn text into measurements they can defend. For the Sada Citizen V
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
 | Day 1 | Text into clean data | Text as a data source; Preparing Arabic text; Near-duplicates; Redacting personal data | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Labels you can trust | Gold sets and agreement; Sparse baselines; Embeddings as features; Comparing classifiers fairly | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Language models as instruments | Prompted classification; Ask it twice; Dialect gaps; Is the model a good annotator | [`slides/day3.html`](slides/day3.html) |
+| Day 2 | From word lists to learned classifiers | Counting with word lists; Sparse baselines; Embeddings as features; Comparing classifiers fairly | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | Language models as instruments | Prompted classification; Testing with minimal pairs; Dialect gaps; Is the model a good annotator | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | From documents to tables | Schema-constrained extraction; Field-level validation; Structure in text; Errors downstream | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: a text measurement defended live |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
@@ -57,7 +57,7 @@ The recorded model runs are synthetic too: they imitate behaviours the course me
 
 Four teaching days of four 50-minute sessions: about 20 to 25 minutes of ideas, a checkpoint, then a 25-minute lab. Every lab starts from a supplied file, so none depends on another lab of the same day. Pre-work (two hours) is the notebook `labs/00_prework_metrics.ipynb` on classification metrics, with an entry quiz on the practice page; the follow-up task is the audit of one labelling process (`labs/followup/README.md`).
 
-**AI policy.** AI-off for the supervised checks and for the human gold labels (Lab 2.1). An AI tutor may hint at cleaning and classifier code without writing it. Language models are what the labs measure. AI is allowed in full in the capstone, which is defended live.
+**AI policy.** AI-off for the supervised checks and for the word lists of Lab 2.1. An AI tutor may hint at cleaning and classifier code without writing it. Language models are what the labs measure. AI is allowed in full in the capstone, which is defended live.
 
 **Responsible use.** Identifiers are redacted before any text reaches a model; the classification of the data decides whether text may go to a hosted model at all (the labs only send synthetic text); dialect gaps are reported so that no group is under-counted; model and prompt versions are kept with every label set.
 
@@ -72,12 +72,12 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 1.2 | Day 1 · Session 2 | Normalise Arabic text | [`D1_2_normalise.ipynb`](labs/D1_2_normalise.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_2_normalise.ipynb) |
 | 1.3 | Day 1 · Session 3 | Find near-duplicates | [`D1_3_near_duplicates.ipynb`](labs/D1_3_near_duplicates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_3_near_duplicates.ipynb) |
 | 1.4 | Day 1 · Session 4 | Redact and measure misses | [`D1_4_redaction.ipynb`](labs/D1_4_redaction.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_4_redaction.ipynb) |
-| 2.1 | Day 2 · Session 1 | Agreement with a partner | [`D2_1_agreement.ipynb`](labs/D2_1_agreement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_agreement.ipynb) |
+| 2.1 | Day 2 · Session 1 | Counting with word lists | [`D2_1_word_lists.ipynb`](labs/D2_1_word_lists.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_word_lists.ipynb) |
 | 2.2 | Day 2 · Session 2 | A character n-gram classifier | [`D2_2_sparse.ipynb`](labs/D2_2_sparse.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_2_sparse.ipynb) |
 | 2.3 | Day 2 · Session 3 | An embedding classifier | [`D2_3_embeddings.ipynb`](labs/D2_3_embeddings.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_3_embeddings.ipynb) |
 | 2.4 | Day 2 · Session 4 | Compare classifiers fairly | [`D2_4_paired_bootstrap.ipynb`](labs/D2_4_paired_bootstrap.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_4_paired_bootstrap.ipynb) |
 | 3.1 | Day 3 · Session 1 | Prompted classification | [`D3_1_prompted.ipynb`](labs/D3_1_prompted.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_1_prompted.ipynb) |
-| 3.2 | Day 3 · Session 2 | Ask it twice | [`D3_2_stability.ipynb`](labs/D3_2_stability.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_stability.ipynb) |
+| 3.2 | Day 3 · Session 2 | Testing with minimal pairs | [`D3_2_minimal_pairs.ipynb`](labs/D3_2_minimal_pairs.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_minimal_pairs.ipynb) |
 | 3.3 | Day 3 · Session 3 | Dialect gaps | [`D3_3_dialect_gaps.ipynb`](labs/D3_3_dialect_gaps.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_3_dialect_gaps.ipynb) |
 | 3.4 | Day 3 · Session 4 | A good annotator? | [`D3_4_annotator.ipynb`](labs/D3_4_annotator.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_4_annotator.ipynb) |
 | 4.1 | Day 4 · Session 1 | Six fields, validated | [`D4_1_extraction.ipynb`](labs/D4_1_extraction.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_1_extraction.ipynb) |
@@ -101,7 +101,9 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 ## Prerequisites
 
 - DS-202 Data Acquisition, Preparation and Quality
-- DS-204 Machine Learning for Tabular Data: Baselines and Validation
+- AE-201 Machine Learning Foundations and Model Evaluation
+- DS-311 Data Quality, Labelling and Pipelines for Analysis
+- DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce
 - Calls a web API from Python and parses JSON
 
 <!-- academy:tools -->
@@ -151,6 +153,8 @@ Each line is a capability; the examples are interchangeable.
 
 - [scikit-learn: cohen_kappa_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html)
 - [scikit-learn: TfidfVectorizer](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html)
+- [Grimmer and Stewart (2013): Text as Data: The Promise and Pitfalls of Automatic Content Analysis Methods for Political Texts, Political Analysis 21(3)](https://doi.org/10.1093/pan/mps028)
+- [Ribeiro, Wu, Guestrin and Singh (2020): Beyond Accuracy: Behavioral Testing of NLP Models with CheckList, ACL 2020](https://aclanthology.org/2020.acl-main.442/)
 - [scikit-learn: clustering](https://scikit-learn.org/stable/modules/clustering.html)
 - [Sentence Transformers documentation](https://www.sbert.net/)
 - [BERTopic documentation](https://maartengr.github.io/BERTopic/)
