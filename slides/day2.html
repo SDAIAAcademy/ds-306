@@ -74,7 +74,7 @@
     <tr><td>pipe</td><td><span class="ar">أنبوب</span></td><td><span class="ar">ماسورة</span></td><td>pipe</td></tr>
     <tr><td>leak</td><td><span class="ar">تسرب</span></td><td><span class="ar">تسريب</span></td><td>leak</td></tr>
   </table>
-  <p class="small mt-s">The starter list has only the formal Arabic and English words. A match counts with or without the article and the prefixes <span class="ar">و ب ف ل</span>.</p>
+  <p class="small mt-s">The starter list has only the formal Arabic and English words. Matching ignores the article and the one-letter prefixes in front of a word.</p>
   <aside class="notes"><p>Ask the room for Gulf words before showing the third column. The matching runs after the Day 1 normalisation and spelling map, so ة and ه, or أ and ا, do not matter. The Gulf words are not in the spelling map: they are different words, not different spellings.</p></aside>
 </section>
 
@@ -106,11 +106,11 @@
   <div class="kicker">Lab 2.1, step 3</div>
   <h2>Three things defeat a word list: missing words, other meanings and negation</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>Missing words</h4><p class="small mb0">All 32 misses are Gulf complaints: <span class="ar">مجاري، طافحة، ماي</span> are not on the list.</p></div>
-    <div class="card c-cyan"><h4>Other meanings</h4><p class="small mb0">10 false alarms: 6 complaints about another problem with a second sentence about water, 4 about park toilets, <span class="ar">دورات المياه</span>.</p></div>
-    <div class="card c-purple"><h4>Negation</h4><p class="small mb0">"<span class="ar">عادت المياه إلى منزلنا والحمد لله، لكن</span> …": 70 of 105 such sentences are flagged.</p></div>
+    <div class="card c-coral"><h4>Missing words</h4><p class="small mb0">All 32 misses are Gulf complaints. Gulf words such as <span class="ar">مجاري</span> and <span class="ar">طافحة</span> are not on the list.</p></div>
+    <div class="card c-cyan"><h4>Other meanings</h4><p class="small mb0">10 false alarms: 6 complaints about another problem with a second sentence about water, and 4 about the toilets of a park.</p></div>
+    <div class="card c-purple"><h4>Negation</h4><p class="small mb0">Sentences that say the water is working again, then name another problem: 70 of 105 are flagged.</p></div>
   </div>
-  <aside class="notes"><p>From Lab 2.1. The negated sentences come from data/minimal_pairs.csv: each says the water is working again, then complains about something else, so none is a water complaint. The 35 that escape are the Gulf ones, which use <span class="ar">الماي</span>: they escape for the wrong reason. The two-problem rule of the codebook (the main problem is the label) is what turns a second sentence about water into a false alarm.</p></aside>
+  <aside class="notes"><p>From Lab 2.1. The toilets are "دورات المياه", literally "rooms of water". The negated sentences come from data/minimal_pairs.csv, for example "عادت المياه إلى منزلنا والحمد لله، لكن …": each says the water is working again, then complains about something else, so none is a water complaint. The 35 that escape are the Gulf ones, which use <span class="ar">الماي</span>: they escape for the wrong reason. The two-problem rule of the codebook (the main problem is the label) is what turns a second sentence about water into a false alarm.</p></aside>
 </section>
 
 <section class="slide" id="grow-from-pool" data-lo="LO2">
@@ -168,9 +168,9 @@
   <div class="kicker">Checkpoint</div>
   <h2>What must come before a list is used in a new place?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">A sewage word list scores precision 0.90 and recall 0.95 on the formal Arabic complaints of a gold set. A manager wants to use it in two districts where most complaints are in Gulf dialect. What should come first?</p>
+    <p class="lead">A sewage word list scores precision 0.90 and recall 0.95 on formal Arabic gold complaints. A manager wants to use it in two districts that write mostly in Gulf dialect. What comes first?</p>
     <div class="opts">
-      <div class="opt" data-why="Carries a score from one variety to another: today's starter list had recall 1.000 on formal Arabic and 0.000 on Gulf">Nothing: recall of 0.95 is high enough for any district</div>
+      <div class="opt" data-why="Carries a score from one variety to another: the starter list had recall 1.000 on formal Arabic, 0.000 on Gulf">Nothing: recall of 0.95 is high enough for any district</div>
       <div class="opt" data-why="Adds words without reading them: the top candidates include a campaign's words and grammar">Add the 25 words the pool ranks highest, then use it</div>
       <div class="opt" data-ok>Measure its precision and recall on the Gulf complaints of the gold set</div>
       <div class="opt" data-why="Uses the test set to build the list: its scores would no longer describe complaints it has not seen">Add Gulf words from the gold set until Gulf recall reaches 1.0</div>
