@@ -10,7 +10,7 @@
         "The audited sample was marked carelessly",
         "The numbers are typed in Arabic-Indic digits, which the digit class does not cover",
         "Arabic complaints are longer, so numbers are harder to find",
-        "The pattern needs a word boundary before the number"
+        "The pattern needs a word boundary before the number, so numbers joined to a word are missed"
       ],
       "correct": [
         1
@@ -36,7 +36,7 @@
       "type": "single",
       "prompt": "Why does the cleaning script write normalised text to a new column instead of replacing the raw text?",
       "options": [
-        "Because the Personal Data Protection Law requires it",
+        "Because the Personal Data Protection Law requires the raw text of each complaint to be kept as received",
         "Because normalised text takes less storage",
         "Because models cannot read the raw text",
         "Because each rule loses information on purpose, and a wrong rule must be reversible"
@@ -124,7 +124,7 @@
       "prompt": "An analyst compares the share of \"English complaints\" across channels using the form's language field and finds the app has twice the English share of the web form. What should be checked first?",
       "options": [
         "Whether English complaints are longer",
-        "Whether app users are more often English speakers",
+        "Whether app users are more often English speakers than the users of the web form",
         "Whether the field agrees with the script of the text in each channel",
         "Whether the app received more complaints overall"
       ],
@@ -155,7 +155,7 @@
         "All three scored on the same held-out gold set, labelled by people",
         "Each scored on the routing labels of the training pool",
         "Each scored by the number of documents it labels per second",
-        "Each scored on its own random test split"
+        "Each scored on its own random test split, drawn from the same corpus of complaints"
       ],
       "correct": [
         0
@@ -182,7 +182,7 @@
       "prompt": "Why do character n-grams suit a sparse classifier on Arabic complaints?",
       "options": [
         "They need no training data",
-        "They translate dialect into formal Arabic",
+        "They translate dialect spellings into formal Arabic before the classifier sees the text",
         "They ignore the order of letters",
         "Words with a prefix, suffix or spelling variant still share most of their n-grams"
       ],
@@ -210,7 +210,7 @@
       "type": "single",
       "prompt": "Two classifiers reach 0.81 and 0.78 accuracy on the same 300 gold documents. Their separate 95% intervals overlap. What do you conclude?",
       "options": [
-        "The difference is not real, since the intervals overlap",
+        "The difference is not real, since the two separate 95% intervals overlap on the same scale",
         "Compute the interval of the paired difference over the same documents before concluding",
         "The first classifier is better, since 0.81 is higher",
         "Collect a new gold set for each classifier"
@@ -270,7 +270,7 @@
       "options": [
         "One request per document, 3,300 requests",
         "Embed only the gold set and train on it",
-        "Skip embeddings and report the sparse classifier only",
+        "Skip embeddings and report the sparse classifier only, since the budget is too small",
         "53 requests over two days, or a subsample of the pool, with the vectors cached"
       ],
       "correct": [
@@ -300,7 +300,7 @@
         "Make the field optional and instruct the model to return null when the report does not state it",
         "Set a default of 14 days in the schema",
         "Drop the field from the schema",
-        "Nothing: the model will pick a typical deadline"
+        "Nothing: when the report is silent, the model will pick a typical deadline for that kind of defect"
       ],
       "correct": [
         0
@@ -355,7 +355,7 @@
       "type": "single",
       "prompt": "Errors in the inspection date field occur only in reports that write dates as 05/03/2026, and only when the day is 12 or less. What is happening?",
       "options": [
-        "Arabic-Indic digits confuse the model",
+        "Arabic-Indic digits in these reports confuse the model when it reads the date",
         "The schema type for dates is wrong",
         "The model reads dd/mm dates as mm/dd when both readings are possible",
         "The reference extraction is wrong"
@@ -387,7 +387,7 @@
         "That each value has an allowed type and range, not that it matches the report",
         "That the model did not invent values",
         "That precision and recall are 1",
-        "That the extracted values are correct"
+        "That the extracted values are correct, because every one of them passed the schema"
       ],
       "correct": [
         0
@@ -471,7 +471,7 @@
       "type": "single",
       "prompt": "You correct a model-label rate with a human-labelled gold set. Why must the gold set be a random sample of the same corpus?",
       "options": [
-        "Because a random sample has no labelling errors",
+        "Because a random sample has no labelling errors, unlike documents chosen by the analyst",
         "Because the correction estimates the model's errors on the documents being counted",
         "Because random samples are larger",
         "Because the model was trained on it"
@@ -502,7 +502,7 @@
       "options": [
         "Drop Gulf complaints from the rate",
         "Use only the gold set to compute district rates",
-        "Apply one overall correction factor to every district",
+        "Apply one overall correction factor, estimated on the whole gold set, to every district",
         "Estimate the correction separately by variety and apply it to each district's mix"
       ],
       "correct": [
@@ -532,7 +532,7 @@
         "Because the correction adds the uncertainty of an error rate estimated on a few hundred documents",
         "Because the corrected rate is always larger",
         "Because the naive rate has no uncertainty",
-        "Because bootstrap intervals are wider than formula intervals"
+        "Because bootstrap intervals are always wider than intervals computed from a formula for a proportion"
       ],
       "correct": [
         0
@@ -558,7 +558,7 @@
       "type": "single",
       "prompt": "A rate computed from model labels is published. Which record must travel with the labels so the number can be reproduced?",
       "options": [
-        "The number of complaints only",
+        "The number of complaints only, since the same complaints always give the same labels",
         "A screenshot of the dashboard",
         "The model identifier, the prompt version, the settings and the date of the run",
         "The name of the analyst"
