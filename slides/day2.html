@@ -1,9 +1,9 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Yesterday ended with a cleaned, redacted corpus and its miss rate. Today the question changes from "is the text clean?" to "are the labels right?". Same rhythm: concepts, one checkpoint, a 25-minute lab. Breaks are yours: press B.</p></aside>
+  <aside class="notes"><p>Yesterday ended with a cleaned, redacted corpus and its miss rate. Today the question changes from "is the text clean?" to "can we count it?". Same rhythm: concepts, one checkpoint, a 25-minute lab. Breaks are yours: press B.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>Session 1 is AI-off: participants label with a partner. Sessions 2 to 4 build two classifiers and compare them fairly. Every lab starts from the supplied redacted files, so nobody needs yesterday's outputs.</p></aside>
+  <aside class="notes"><p>Session 1 measures a word list, the simplest classifier. Sessions 2 to 4 build two learned classifiers and compare them fairly. Every lab starts from the supplied redacted files, so nobody needs yesterday's outputs.</p></aside>
 </section>
 
 <section class="slide" id="review-day1" data-lo="LO1">
@@ -25,128 +25,163 @@
 <!-- Session 1 -->
 
 <section class="slide section" id="s1" data-auto="section" data-session="1">
-  <aside class="notes"><p>This session is AI-off. Phones away for the labelling: the labels must be yours, because they are the measuring stick for everything after.</p></aside>
+  <aside class="notes"><p>The first classifier of the day has no training and no model: a list of words. It is the oldest method for counting texts, and it is still the first idea most managers have. The session measures it like any other classifier.</p></aside>
 </section>
 
-<section class="slide" id="why-gold" data-lo="LO2 LO5">
-  <div class="kicker">The measuring stick</div>
-  <h2>Every score this week is a comparison with labels people made</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>Codebook</b>Categories, what each includes and excludes</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Random sample</b>300 complaints from the cleaned corpus</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Two coders</b>Independently, AI-off</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Adjudication</b>Disagreements resolved against the codebook</div>
-  </div>
-  <p class="small mt">At Sada the codebook and the adjudicated gold set are supplied. Writing a labelling guideline and running adjudication are taught in DS-311.</p>
-  <aside class="notes"><p>The handover to DS-311 is deliberate: this course uses a gold set; DS-311 teaches how to build one at scale (guidelines, pilots, golden questions, review queues). What this session adds is how to read agreement as a measurement.</p></aside>
-</section>
-
-<section class="slide" id="codebook-boundary" data-lo="LO5">
-  <div class="kicker">The codebook</div>
-  <h2>Most disagreements live in the "does not include" column</h2>
-  <table class="t small">
-    <tr><th>Code</th><th>Includes</th><th>Does not include</th></tr>
-    <tr><td><code>water_sewage</code></td><td>A street flooded by sewage or a burst pipe</td><td>Rain on a damaged road, no pipe named (<code>roads</code>)</td></tr>
-    <tr><td><code>permits</code></td><td>Applications, renewals, rejections</td><td>Rude staff at a permits counter (<code>staff_service</code>)</td></tr>
-    <tr><td><code>lighting</code></td><td>Street lights and poles</td><td>Lighting inside a park (<code>parks</code>)</td></tr>
-  </table>
-  <p class="small mt-s">One rule decides complaints with two problems: the main one is described first and at more length.</p>
-  <aside class="notes"><p>From data/codebook.md, version 3, owned by the head of complaint intake. Ask the room to find a complaint in pair40.csv that tests each boundary. The two-problem rule matters: a quarter of the complaints mention a second problem.</p></aside>
-</section>
-
-<section class="slide" id="gold-sample" data-lo="LO2 LO4">
-  <div class="kicker">Who is in the gold set</div>
-  <h2>The gold set is a random sample, so it carries the corpus's mix of varieties</h2>
-  <div class="bars">
-    <div class="row"><span>Gulf dialect</span><div class="bar c-coral" style="--w:100%"></div><span class="val">120</span></div>
-    <div class="row"><span>Modern Standard Arabic</span><div class="bar c-teal" style="--w:95%"></div><span class="val">114</span></div>
-    <div class="row"><span>English</span><div class="bar c-cyan" style="--w:55%"></div><span class="val">66</span></div>
-  </div>
-  <ul class="bullets mt">
-    <li>Random: on Day 4 its errors can be carried to the whole corpus</li>
-    <li>Small groups get wide intervals: 66 English complaints is the limit of what it can say about English</li>
-  </ul>
-  <aside class="notes"><p>Counts from data/gold.csv. A stratified gold set (equal numbers per variety) gives tighter intervals per group but needs weights to estimate anything about the corpus; the course keeps it simple and random. Mention the trade-off; the capstone may choose either if it says so.</p></aside>
-</section>
-
-<section class="slide" id="percent-agreement" data-lo="LO5">
-  <div class="kicker">Lab 2.1, the reference pair</div>
-  <h2>Two careful coders agree on three complaints in four</h2>
+<section class="slide" id="recall-gold" data-lo="LO2">
+  <div class="kicker">Recall from DS-311</div>
+  <h2>You built gold sets in DS-311; here one is supplied with its agreement measured</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">0.750</div><div class="lbl">percent agreement of the two reference coders on the 40 complaints</div></div>
+    <div class="flow">
+      <div class="step c-teal"><b>Codebook</b>Eight categories</div>
+      <div class="arrow">→</div>
+      <div class="step c-cyan"><b>Two coders</b>Kappa 0.829</div>
+      <div class="arrow">→</div>
+      <div class="step c-purple"><b>Adjudicated</b>300 gold labels</div>
+    </div>
+    <div class="bars">
+      <div class="row"><span>Gulf dialect</span><div class="bar c-coral" style="--w:100%"></div><span class="val">120</span></div>
+      <div class="row"><span>Formal Arabic</span><div class="bar c-teal" style="--w:95%"></div><span class="val">114</span></div>
+      <div class="row"><span>English</span><div class="bar c-cyan" style="--w:55%"></div><span class="val">66</span></div>
+    </div>
+  </div>
+  <p class="small mt">Every score today is computed against the adjudicated label. The gold set is a random sample, so small groups get wide intervals.</p>
+  <aside class="notes"><p>One recall slide, no lab step. Guidelines, coder training, agreement and adjudication are DS-311's; this course uses the result. Kappa 0.829 is the two coders' agreement before adjudication, from data/gold.csv; it is the bar Fahim meets on Day 3. Gulf 120, formal Arabic 114, English 66: 66 English complaints is the limit of what the gold set can say about English. Codebook boundaries are in data/codebook.md, version 3.</p></aside>
+</section>
+
+<section class="slide" id="oldest-instrument" data-lo="LO2">
+  <div class="kicker">Dictionary methods</div>
+  <h2>A word list is the oldest text classifier: a complaint with a listed word is counted</h2>
+  <div class="cols cols-2">
     <ul class="bullets">
-      <li>Two-problem complaints cause most disagreements</li>
-      <li>Some agreement happens by chance: two coders who both say <code>roads</code> often agree without reading</li>
-      <li>Percent agreement cannot tell the two apart</li>
+      <li><b>Readable</b>: anyone can print the list and audit it</li>
+      <li><b>Cheap</b>: no training data, no model call, no text leaves the computer</li>
+      <li><b>Untested</b> until someone scores it: a list that works on one kind of text can fail on another</li>
     </ul>
+    <div class="card c-teal"><h4>You have met one</h4><p class="small mb0">The pre-work scored a supplied keyword list: accuracy 0.857 on the gold set. Today you write a list for one category and measure it by language.</p></div>
   </div>
-  <aside class="notes"><p>From Lab 2.1 with the reference coders. Your room's pairs will vary: collect three or four kappas on the board after the lab and compare. Pairs usually land between 0.6 and 0.85.</p></aside>
+  <aside class="notes"><p>Grimmer and Stewart (2013) review dictionary methods for political texts: a dictionary built for one domain can perform poorly in another, so it must be validated on the texts where it is used. The course turns that advice into numbers: precision and recall per language on the gold set. Sources: Grimmer and Stewart (2013), Political Analysis.</p></aside>
 </section>
 
-<section class="slide" id="kappa" data-lo="LO5">
-  <div class="kicker">Correcting for chance</div>
-  <h2>Kappa is the agreement beyond chance, as a share of what was possible beyond chance</h2>
+<section class="slide" id="three-vocabularies" data-lo="LO2">
+  <div class="kicker">Lab 2.1, step 2</div>
+  <h2>One category needs three vocabularies: formal Arabic, Gulf and English</h2>
+  <table class="t">
+    <tr><th>Meaning</th><th>Formal Arabic</th><th>Gulf spelling</th><th>English</th></tr>
+    <tr><td>water</td><td><span class="ar">مياه</span></td><td><span class="ar">ماي، مويه</span></td><td>water</td></tr>
+    <tr><td>sewage</td><td><span class="ar">صرف صحي</span></td><td><span class="ar">مجاري</span></td><td>sewage</td></tr>
+    <tr><td>overflowing</td><td><span class="ar">طفح</span></td><td><span class="ar">طافحة</span></td><td>overflowing</td></tr>
+    <tr><td>pipe</td><td><span class="ar">أنبوب</span></td><td><span class="ar">ماسورة</span></td><td>pipe</td></tr>
+    <tr><td>leak</td><td><span class="ar">تسرب</span></td><td><span class="ar">تسريب</span></td><td>leak</td></tr>
+  </table>
+  <p class="small mt-s">The starter list has only the formal Arabic and English words. A match counts with or without the article and the prefixes <span class="ar">و ب ف ل</span>.</p>
+  <aside class="notes"><p>Ask the room for Gulf words before showing the third column. The matching runs after the Day 1 normalisation and spelling map, so ة and ه, or أ and ا, do not matter. The Gulf words are not in the spelling map: they are different words, not different spellings.</p></aside>
+</section>
+
+<section class="slide" id="starter-scores" data-lo="LO2">
+  <div class="kicker">Lab 2.1, step 2</div>
+  <h2>The starter list finds every formal and English water complaint, and no Gulf one</h2>
+  <table class="t">
+    <tr><th>Variety</th><th class="num">Water complaints</th><th class="num">Flagged</th><th class="num">Precision</th><th class="num">Recall</th></tr>
+    <tr><td>Formal Arabic</td><td class="num">24</td><td class="num">31</td><td class="num">0.774</td><td class="num">1.000</td></tr>
+    <tr class="hl"><td>Gulf dialect</td><td class="num">32</td><td class="num">0</td><td class="num">none</td><td class="num">0.000</td></tr>
+    <tr><td>English</td><td class="num">8</td><td class="num">11</td><td class="num">0.727</td><td class="num">1.000</td></tr>
+    <tr><td>All</td><td class="num">64</td><td class="num">42</td><td class="num">0.762</td><td class="num">0.500</td></tr>
+  </table>
+  <aside class="notes"><p>From Lab 2.1 on the gold set. Precision is "none" for Gulf because nothing was flagged: there is nothing to be right about. The pooled recall of 0.500 hides two perfect rows and one empty one. This is why every score in the course is read by variety.</p></aside>
+</section>
+
+<section class="slide" id="precision-recall-plain" data-lo="LO2">
+  <div class="kicker">Reading the two numbers</div>
+  <h2>Precision asks about the flagged complaints; recall asks about the water complaints</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">(p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)</div><div class="lbl">p<sub>e</sub>: the sum over categories of each coder's share in it, multiplied</div></div>
-    <table class="t">
-      <tr><th>Reference pair</th><th class="num">Value</th></tr>
-      <tr><td>Observed agreement p<sub>o</sub></td><td class="num">0.750</td></tr>
-      <tr><td>Chance agreement p<sub>e</sub></td><td class="num">0.144</td></tr>
-      <tr class="hl"><td>Cohen's kappa</td><td class="num">0.708</td></tr>
+    <div class="card c-teal"><h4>Precision = 32 / 42 = 0.762</h4><p class="small mb0">The list flagged 42 complaints. The gold label says 32 of them are about water. One flag in four is a false alarm.</p></div>
+    <div class="card c-coral"><h4>Recall = 32 / 64 = 0.500</h4><p class="small mb0">The gold set has 64 water complaints. The list flagged 32 of them. Half of the water complaints are missed.</p></div>
+  </div>
+  <p class="small mt">The two errors pull a count in opposite directions: false alarms add complaints, misses remove them.</p>
+  <aside class="notes"><p>A worked example for the room: read each fraction aloud, numerator first. Then ask which error matters more for a count of water complaints per district. Both do, and they do not cancel district by district, which step 5 shows.</p></aside>
+</section>
+
+<section class="slide" id="what-defeats" data-lo="LO2">
+  <div class="kicker">Lab 2.1, step 3</div>
+  <h2>Three things defeat a word list: missing words, other meanings and negation</h2>
+  <div class="cols cols-3">
+    <div class="card c-coral"><h4>Missing words</h4><p class="small mb0">All 32 misses are Gulf complaints: <span class="ar">مجاري، طافحة، ماي</span> are not on the list.</p></div>
+    <div class="card c-cyan"><h4>Other meanings</h4><p class="small mb0">10 false alarms: 6 complaints about another problem with a second sentence about water, 4 about park toilets, <span class="ar">دورات المياه</span>.</p></div>
+    <div class="card c-purple"><h4>Negation</h4><p class="small mb0">"<span class="ar">عادت المياه إلى منزلنا والحمد لله، لكن</span> …": 70 of 105 such sentences are flagged.</p></div>
+  </div>
+  <aside class="notes"><p>From Lab 2.1. The negated sentences come from data/minimal_pairs.csv: each says the water is working again, then complains about something else, so none is a water complaint. The 35 that escape are the Gulf ones, which use <span class="ar">الماي</span>: they escape for the wrong reason. The two-problem rule of the codebook (the main problem is the label) is what turns a second sentence about water into a false alarm.</p></aside>
+</section>
+
+<section class="slide" id="grow-from-pool" data-lo="LO2">
+  <div class="kicker">Lab 2.1, step 4</div>
+  <h2>New words come from the training pool, and a person decides which to keep</h2>
+  <table class="t small">
+    <tr><th>Candidate</th><th class="num">In water complaints</th><th class="num">Elsewhere</th><th>Decision</th></tr>
+    <tr><td><span class="ar">طافحه</span> (overflowing)</td><td class="num">147</td><td class="num">20</td><td>keep</td></tr>
+    <tr><td><span class="ar">مجاري</span> (sewers)</td><td class="num">130</td><td class="num">19</td><td>keep</td></tr>
+    <tr class="hl"><td><span class="ar">اسبوعين</span> (two weeks)</td><td class="num">79</td><td class="num">6</td><td>leave out: one campaign</td></tr>
+    <tr><td><span class="ar">لا</span> (no)</td><td class="num">80</td><td class="num">14</td><td>leave out: grammar</td></tr>
+    <tr><td><span class="ar">مويه</span> (water)</td><td class="num">124</td><td class="num">28</td><td>keep</td></tr>
+  </table>
+  <p class="small mt-s">Never take words from the gold set: it is the test. Ten words were kept from the top 25.</p>
+  <aside class="notes"><p>From the candidates() table of Lab 2.1: words ranked by their share in complaints the intake team routed to water over their share elsewhere, among words in at least 20 water complaints. The ranking is a suggestion. The top word belongs to the Al-Naseem campaign, which repeats the same sentence hundreds of times.</p></aside>
+</section>
+
+<section class="slide" id="grown-scores" data-lo="LO2">
+  <div class="kicker">Lab 2.1, step 4</div>
+  <h2>Ten Gulf words take recall to 1.000 and precision to 0.831</h2>
+  <table class="t">
+    <tr><th>Grown list</th><th class="num">Precision</th><th class="num">Recall</th></tr>
+    <tr class="hl"><td>Gulf dialect</td><td class="num">0.914</td><td class="num">1.000</td></tr>
+    <tr><td>Formal Arabic</td><td class="num">0.774</td><td class="num">1.000</td></tr>
+    <tr><td>English</td><td class="num">0.727</td><td class="num">1.000</td></tr>
+    <tr><td>All</td><td class="num">0.831</td><td class="num">1.000</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> The grown list now flags all 105 negated sentences, the Gulf ones too. It finds more and still cannot read "but".</div>
+  <aside class="notes"><p>From Lab 2.1. The formal Arabic and English rows do not change: their false alarms are second sentences and park toilets, which no added word removes. The stretch adds a rule that drops a match before "but"; it fixes 103 of the 105 negated sentences and none of the second sentences.</p></aside>
+</section>
+
+<section class="slide" id="list-rate" data-lo="LO2 LO4">
+  <div class="kicker">Lab 2.1, step 5</div>
+  <h2>A list that misses Gulf complaints ranks the districts by how people write</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Share flagged, gold set</th><th class="num">Value</th></tr>
+      <tr><td>Gold label</td><td class="num">0.213</td></tr>
+      <tr><td>Starter list</td><td class="num">0.140</td></tr>
+      <tr><td>Grown list</td><td class="num">0.257</td></tr>
+    </table>
+    <table class="t small">
+      <tr><th>Per 10,000 residents</th><th class="num">Starter</th><th class="num">Grown</th></tr>
+      <tr class="hl"><td>Al-Naseem</td><td class="num">23.1</td><td class="num">61.7</td></tr>
+      <tr><td>Al-Jazira</td><td class="num">19.9</td><td class="num">51.5</td></tr>
+      <tr><td>Al-Khalij</td><td class="num">26.7</td><td class="num">32.5</td></tr>
+      <tr><td>Al-Shati</td><td class="num">25.7</td><td class="num">30.0</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Work p_e out loud for two categories so the formula is concrete. With eight fairly balanced categories chance agreement is low, so kappa is close to agreement. The next slide is the case where it is not. Sources: scikit-learn, cohen_kappa_score.</p></aside>
+  <p class="small mt-s">The starter list puts Al-Naseem below Al-Khalij. The grown list reverses the order, and over-counts.</p>
+  <aside class="notes"><p>From Lab 2.1, on all counted complaints (copies removed, the campaign set aside). The gold share has a 95% interval of 0.171 to 0.263, so the grown list's 0.257 looks fine overall while it counts every second sentence about water. On Day 4 the corrected rates for the same districts come from model labels and the gold set; keep these columns for comparison.</p></aside>
 </section>
 
-<section class="slide" id="prevalence-trap" data-lo="LO5">
-  <div class="kicker">Lab 2.1, step 4</div>
-  <h2>For a rare category, high agreement can hide a weak kappa</h2>
-  <table class="t">
-    <tr><th>"This category or not"</th><th class="num">Share</th><th class="num">Agreement</th><th class="num">Kappa</th></tr>
-    <tr class="hl"><td>Parks</td><td class="num">4.7%</td><td class="num">0.957</td><td class="num">0.644</td></tr>
-    <tr><td>Street lighting</td><td class="num">7.7%</td><td class="num">0.970</td><td class="num">0.775</td></tr>
-    <tr><td>Waste</td><td class="num">15.3%</td><td class="num">0.977</td><td class="num">0.911</td></tr>
-    <tr><td>Water and sewage</td><td class="num">21.3%</td><td class="num">0.967</td><td class="num">0.900</td></tr>
-  </table>
-  <p class="small mt-s">Gold set, two coders, 300 complaints. Over all eight categories: agreement 0.853, kappa 0.829.</p>
-  <aside class="notes"><p>From Lab 2.1, step 4. Parks: the coders agree on 96% of complaints, almost all of them "not parks". Kappa shows the agreement on the parks complaints themselves is weaker. The overall kappa of 0.829 is the bar Fahim meets on Day 3.</p></aside>
-</section>
-
-<section class="slide" id="labelling-bias" data-lo="LO5">
-  <div class="kicker">What agreement cannot show</div>
-  <h2>Two coders can agree and both be wrong in the same way</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Kappa measures consistency, not correctness</li>
-      <li>Coders trained together share their blind spots</li>
-      <li>SDAIA's AI Bias Reference Guide names this <b>labelling bias</b>: labels shaped by the annotators' own interpretations</li>
-    </ul>
-    <div class="card c-teal"><h4>What the guide recommends</h4><p class="small mb0">Clear, objective criteria; annotators of diverse backgrounds; several annotators per item with disagreements resolved by consensus or expert review.</p></div>
-  </div>
-  <aside class="notes"><p>Read from the guide's entry on labelling bias, in our own words. At Sada this is why the coders include speakers of Gulf dialect: a coder who reads Gulf text slowly makes systematic errors that a second coder of the same background repeats. Sources: AI Bias Reference Guide, first edition (SDAIA, May 2026).</p></aside>
-</section>
-
-<section class="slide" id="check-kappa" data-lo="LO5">
+<section class="slide" id="check-wordlist" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
-  <h2>Which pair of coders is more reliable?</h2>
-  <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Pair A agrees on 94% of complaints for "staff conduct or not", with kappa 0.52. Pair B agrees on 88% for "water and sewage or not", with kappa 0.71. Staff conduct is rare. Which statement holds?</p>
+  <h2>What must come before a list is used in a new place?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">A sewage word list scores precision 0.90 and recall 0.95 on the formal Arabic complaints of a gold set. A manager wants to use it in two districts where most complaints are in Gulf dialect. What should come first?</p>
     <div class="opts">
-      <div class="opt" data-why="Ranks by raw agreement, which a rare category inflates with easy negatives">Pair A, since they agree more often</div>
-      <div class="opt" data-why="Treats kappa as accuracy: neither number says who is right">Pair B labels water and sewage more correctly</div>
-      <div class="opt" data-why="Thinks different categories make the numbers incomparable in every way: kappa is designed to compare beyond chance">They cannot be compared at all</div>
-      <div class="opt" data-ok>Pair B agrees more beyond chance; Pair A's 94% is mostly agreement on "no"</div>
+      <div class="opt" data-why="Carries a score from one variety to another: today's starter list had recall 1.000 on formal Arabic and 0.000 on Gulf">Nothing: recall of 0.95 is high enough for any district</div>
+      <div class="opt" data-why="Adds words without reading them: the top candidates include a campaign's words and grammar">Add the 25 words the pool ranks highest, then use it</div>
+      <div class="opt" data-ok>Measure its precision and recall on the Gulf complaints of the gold set</div>
+      <div class="opt" data-why="Uses the test set to build the list: its scores would no longer describe complaints it has not seen">Add Gulf words from the gold set until Gulf recall reaches 1.0</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> With a rare category most agreement is on the negative and would happen by chance; kappa removes it.</div>
+    <div class="callout tip why"><b>Why.</b> A score belongs to the texts it was measured on. A new variety needs its own precision and recall before the list counts anything there.</div>
   </div>
-  <aside class="notes"><p>Answer: the fourth option. The second option is the subtle trap: kappa is reliability, not validity.</p></aside>
+  <aside class="notes"><p>Answer: the third option. The fourth option is the subtle one: tuning on the test set is the same leak as fitting a vectoriser on it.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes"><p>Pairs label in the spreadsheet written to artifacts/day2/pair40_to_label.csv; enforce AI-off. If the file is not completed, the notebook uses the two reference coders and says so. Common errors: typing a category name in Arabic or with a capital letter; the check rejects anything outside the codebook. Collect three pairs' kappas for the board.</p></aside>
+  <aside class="notes"><p>AI-off for the list: the words must be the participants' own. No model calls. Reading the 20,000 complaints for step 5 takes about 20 seconds. Common errors: adding words found by reading the gold set; adding the campaign's "two weeks"; forgetting that a list entry is matched after normalisation, so writing ة or أ makes no difference. Ask two participants to read their added words aloud before step 5.</p></aside>
 </section>
 
 <!-- Session 2 -->
@@ -163,7 +198,7 @@
     <div class="card c-cyan"><h4>Local</h4><p class="small mb0">No text leaves the computer: no classification question to settle.</p></div>
     <div class="card c-coral"><h4>Readable</h4><p class="small mb0">Each weight belongs to a piece of text you can print.</p></div>
   </div>
-  <aside class="notes"><p>DS-204's baseline ladder applies unchanged: a model that cannot beat the simple rung is not a model the centre needs. Here the rung is not trivial: for topic labels on short complaints, character n-grams are strong.</p></aside>
+  <aside class="notes"><p>The baseline ladder from AE-201 applies unchanged: a model that cannot beat the simple rung is not a model the centre needs. The word list of session 1 is the rung below this one. Here the rung is not trivial: for topic labels on short complaints, character n-grams are strong.</p></aside>
 </section>
 
 <section class="slide" id="char-ngrams" data-lo="LO2">
@@ -381,13 +416,13 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
 </section>
 
 <section class="slide" id="recap-pairing" data-lo="LO2">
-  <div class="kicker">Recap from DS-204</div>
-  <h2>In DS-204 you paired models by fold; here you pair them by document</h2>
+  <div class="kicker">Recall from AE-201</div>
+  <h2>In AE-201 you compared a challenger with a champion on the same folds; here you pair them by document</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>DS-204</h4><p class="small mb0">Champion and challenger scored on the same five folds: five paired differences, an interval on their mean.</p></div>
+    <div class="card c-teal"><h4>AE-201</h4><p class="small mb0">Champion and challenger scored on the same folds: paired differences, an interval on their mean.</p></div>
     <div class="card c-coral"><h4>Here</h4><p class="small mb0">Both classifiers labelled the same 300 gold complaints: 300 paired differences of right minus right.</p></div>
   </div>
-  <aside class="notes"><p>One slide: the idea is DS-204 Day 2 session 4. What is new is the unit (documents) and the breakdown by language.</p></aside>
+  <aside class="notes"><p>One recall slide: the paired challenger comparison is taught in AE-201. What is new here is the unit (documents) and the breakdown by language.</p></aside>
 </section>
 
 <section class="slide" id="two-by-two" data-lo="LO2">
@@ -473,7 +508,7 @@ low, high = np.percentile(means, [2.5, 97.5])</code></pre>
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Agreement beyond chance</h4><p class="small mb0">Kappa, by category, with the rare categories read carefully. It measures consistency, not truth.</p></div>
+    <div class="card c-teal"><h4>A list is a classifier</h4><p class="small mb0">Score it like one: precision and recall by language, on gold, with words taken only from the pool.</p></div>
     <div class="card c-coral"><h4>Score on gold</h4><p class="small mb0">Train on the labels you have; score on the labels people checked, with intervals by language.</p></div>
     <div class="card c-purple"><h4>Pair the comparison</h4><p class="small mb0">Same documents, paired differences, an interval, then cost and risk.</p></div>
   </div>
@@ -484,5 +519,5 @@ low, high = np.percentile(means, [2.5, 97.5])</code></pre>
   <div class="kicker">Next</div>
   <h2>Day 3: Language models as instruments</h2>
   <p class="lead">Tomorrow Fahim, a prompted open-weight model, labels the gold set. Read data/prompts/fahim_p1.md and note one sentence you would change.</p>
-  <aside class="notes"><p>Day 3 works mostly from the recorded runs, so a key is optional; with one, participants run ten complaints live in Lab 3.1 and twenty in the stretch of Lab 3.2.</p></aside>
+  <aside class="notes"><p>Day 3 works mostly from the recorded runs, so a key is optional; with one, participants run ten complaints live in Lab 3.1 and ten more in its stretch. Lab 3.2 makes no model call.</p></aside>
 </section>

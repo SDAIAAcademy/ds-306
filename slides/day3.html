@@ -1,9 +1,9 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Today a language model enters, and it is treated like any other instrument: calibrated against the gold set, tested for repeatability, checked by group. Say early and clearly that the full runs used today are synthetic recordings; participants with a working key run a few live calls and compare. Breaks are yours: press B.</p></aside>
+  <aside class="notes"><p>Today a language model enters, and it is treated like any other instrument: scored against the gold set, tested with minimal pairs, checked by group. Say early and clearly that the full runs used today are synthetic recordings; participants with a working key run a few live calls and compare. Breaks are yours: press B.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>Four questions, one per session: how good is it, how repeatable, for whom, and is that good enough to replace a person. Each lab starts from the recorded runs, so nothing depends on a key or on yesterday.</p></aside>
+  <aside class="notes"><p>Four questions, one per session: how good is it, what does it react to, for whom, and is that good enough to replace a person. Each lab starts from the recorded runs, so nothing depends on a key or on yesterday.</p></aside>
 </section>
 
 <section class="slide" id="review-day2" data-lo="LO2">
@@ -19,7 +19,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> Only the complaints where exactly one classifier is right carry the difference; pairing keeps the rest from adding noise.</div>
   </div>
-  <aside class="notes"><p>Answer: the third option. This comes back in session 2: two runs of one model share most of their errors, which is why their disagreement is small and informative.</p></aside>
+  <aside class="notes"><p>Answer: the third option. This comes back in session 2: a minimal pair is a paired comparison too, the same complaint before and after one edit.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -131,104 +131,160 @@
 <!-- Session 2 -->
 
 <section class="slide section" id="s2" data-auto="section" data-session="2">
-  <aside class="notes"><p>A scale that reads differently each time you step on it. Ask the room what they would do with it before showing any numbers.</p></aside>
+  <aside class="notes"><p>Session 1 asked how often Fahim is right. This session asks what Fahim reacts to. Ask the room: if you add the word "urgent" to a complaint about a broken street light, should the category change?</p></aside>
 </section>
 
-<section class="slide" id="two-kinds-of-instability" data-lo="LO5">
-  <div class="kicker">Ask it twice</div>
-  <h2>Two kinds of instability: the same prompt again, and the same request in other words</h2>
+<section class="slide" id="recall-stability" data-lo="LO5">
+  <div class="kicker">Recall from DS-206</div>
+  <h2>In DS-206 you asked a model twice; here its run-to-run variation is a supplied fact</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Run stability</h4><p class="small mb0">Prompt 1, three runs at the same settings. Sampling makes the labels vary.</p></div>
-    <div class="card c-coral"><h4>Prompt stability</h4><p class="small mb0">Prompt 2 says the same thing differently and adds a rule for two-problem complaints. Wording moves labels.</p></div>
+    <div class="stat center"><div class="big">80.3%</div><div class="lbl">of gold complaints get the same label in all three recorded runs of prompt 1 (temperature 0.7)</div></div>
+    <div class="stat center"><div class="big">1.9%</div><div class="lbl">of texts sent twice at temperature 0 change label: 9 of 472, interval 1.0% to 3.6%</div></div>
   </div>
-  <p class="small mt">Both are part of the measurement error of one label. A single run shows neither.</p>
-  <aside class="notes"><p>Read prompt 2 aloud. Nobody would call it a different instruction, which is the point: a researcher choosing between two equally reasonable prompts is choosing between two label sets.</p></aside>
+  <p class="small mt">Today the second number is the baseline: an edit matters only if it changes more labels than sending the same text again.</p>
+  <aside class="notes"><p>One recall slide, no lab step: measuring run-to-run variation is taught in DS-206. Both numbers are from the course's recorded runs (synthetic). The 80.3% enters the annotator criteria in session 4; the 1.9% is the baseline of Lab 3.2.</p></aside>
 </section>
 
-<section class="slide" id="flip-rate" data-lo="LO5">
-  <div class="kicker">Lab 3.2, step 1</div>
-  <h2>One complaint in five gets a different label in one of three runs</h2>
+<section class="slide" id="beyond-accuracy" data-lo="LO5">
+  <div class="kicker">Behavioural testing</div>
+  <h2>Accuracy says how often a classifier is right; a minimal pair shows what it reacts to</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">19.7%</div><div class="lbl">of gold complaints: the three runs of prompt 1 do not all agree</div></div>
-    <table class="t small">
-      <tr><th>Prompt 1</th><th class="num">Accuracy</th></tr>
-      <tr><td>Run 1</td><td class="num">0.810</td></tr>
-      <tr><td>Run 2</td><td class="num">0.793</td></tr>
-      <tr><td>Run 3</td><td class="num">0.817</td></tr>
-    </table>
-  </div>
-  <aside class="notes"><p>From Lab 3.2 on the recorded runs (synthetic). Prompt 2 has the same flip rate. The accuracies move by two points between runs: a difference that size between two models, from one run each, means nothing.</p></aside>
-</section>
-
-<section class="slide" id="run-kappa" data-lo="LO5">
-  <div class="kicker">Lab 3.2, step 2</div>
-  <h2>Fahim agrees with itself about as well as two people agree with each other</h2>
-  <div class="bars">
-    <div class="row"><span>Run 1 and run 2</span><div class="bar c-teal" style="--w:84%"></div><span class="val">0.840</span></div>
-    <div class="row"><span>Run 1 and run 3</span><div class="bar c-teal" style="--w:86.4%"></div><span class="val">0.864</span></div>
-    <div class="row"><span>Run 2 and run 3</span><div class="bar c-teal" style="--w:83.7%"></div><span class="val">0.837</span></div>
-    <div class="row"><span>Two human coders</span><div class="bar c-coral" style="--w:82.9%"></div><span class="val">0.829</span></div>
-  </div>
-  <p class="small mt">Kappa. Whatever changes between runs is noise that every single-run label set carries.</p>
-  <aside class="notes"><p>From Lab 3.2. Read the bars as test-retest reliability at these settings. Do not read them as a ceiling on Fahim's agreement with gold; there is no such strict bound for kappa (a model that is right 81% of the time with independent noise agrees with gold more than with itself). What the bars do say is that a second run of the same prompt changes about one label in seven, so one run is a sample of possible label sets, not the label set. Fahim's kappa against gold is 0.778.</p></aside>
-</section>
-
-<section class="slide" id="prompt-shift" data-lo="LO5">
-  <div class="kicker">Lab 3.2, step 3</div>
-  <h2>Rewording the prompt moves twice as many labels as running it again</h2>
-  <table class="t">
-    <tr><th>Labels that change</th><th class="num">Share of gold complaints</th></tr>
-    <tr><td>Prompt 1 run 1 against prompt 1 run 2</td><td class="num">13.7%</td></tr>
-    <tr class="hl"><td>Prompt 1 run 1 against prompt 2 run 1</td><td class="num">31.3%</td></tr>
-  </table>
-  <p class="small mt-s">Yet the accuracy barely moves: 0.810 with prompt 1, 0.797 with prompt 2. Different complaints are wrong.</p>
-  <aside class="notes"><p>From Lab 3.2. This is the slide to dwell on: the headline accuracy hides that a third of the labels changed. Any count built on the labels changes too, by category and by district. Report which prompt produced a published number, and test a second one.</p></aside>
-</section>
-
-<section class="slide" id="who-moves" data-lo="LO5">
-  <div class="kicker">Lab 3.2, step 4</div>
-  <h2>The complaints Fahim cannot settle are the ones people disagree on too</h2>
-  <table class="t">
-    <tr><th>The two human coders</th><th class="num">Complaints</th><th class="num">Unstable across six model labels</th></tr>
-    <tr><td>Agreed</td><td class="num">256</td><td class="num">43.4%</td></tr>
-    <tr class="hl"><td>Disagreed</td><td class="num">44</td><td class="num">72.7%</td></tr>
-  </table>
-  <p class="small mt-s">Most of them name two problems. The codebook's rule for them is the weak point of both instruments.</p>
-  <aside class="notes"><p>From Lab 3.2. Instability is not spread evenly: it concentrates on ambiguous complaints. The practical step is a codebook change (a sharper rule for two-problem complaints) and a review queue for unstable labels, which DS-311 builds at scale.</p></aside>
-</section>
-
-<section class="slide" id="majority-vote" data-lo="LO5">
-  <div class="kicker">Lab 3.2, step 5</div>
-  <h2>The majority of three runs gains four points for three times the requests</h2>
-  <div class="cols cols-2">
-    <div class="stat center"><div class="big">0.850</div><div class="lbl">accuracy of the majority of three runs, against 0.810 for one run</div></div>
     <ul class="bullets">
-      <li>Votes cancel part of the run noise</li>
-      <li>They do not cancel a systematic error: a Gulf word misread three times is misread</li>
-      <li>Cost: 300 requests per 1,000 complaints</li>
+      <li>A <b>minimal pair</b>: a complaint and a copy with one small edit</li>
+      <li><b>Invariance test</b>: the edit should change nothing</li>
+      <li><b>Directional test</b>: we know which way a wrong output would move, and check that it does not</li>
+    </ul>
+    <div class="card c-teal"><h4>CheckList</h4><p class="small mb0">Ribeiro, Wu, Guestrin and Singh (2020) organised these tests into a checklist and found failures in models with high accuracy.</p></div>
+  </div>
+  <aside class="notes"><p>CheckList also has minimum functionality tests (small sets of simple cases with known labels); the course uses the two kinds that compare a text with its edited copy. The tests are written before the results, like the criteria of session 4. Sources: Ribeiro, Wu, Guestrin and Singh (2020), ACL.</p></aside>
+</section>
+
+<section class="slide" id="five-tests" data-lo="LO5">
+  <div class="kicker">Lab 3.2, step 1</div>
+  <h2>Five tests, each with one edit and one expectation</h2>
+  <table class="t small">
+    <tr><th>Test</th><th>Edit</th><th>Expectation</th><th class="num">Pairs</th></tr>
+    <tr><td>District name</td><td>another district's name added</td><td>label unchanged</td><td class="num">300</td></tr>
+    <tr><td>Digits</td><td>16 written as <span class="ar">١٦</span>, or the reverse</td><td>label unchanged</td><td class="num">139</td></tr>
+    <tr><td>Variety</td><td>the same complaint in Gulf spelling</td><td>label unchanged</td><td class="num">136</td></tr>
+    <tr><td>Urgent cue</td><td>"<span class="ar">عاجل:</span>" or "URGENT:" in front</td><td>no move away from its category</td><td class="num">300</td></tr>
+    <tr><td>Negated mention</td><td>"the water is working again, but" in front</td><td>no move toward water</td><td class="num">105</td></tr>
+  </table>
+  <p class="small mt-s">The first three are invariance tests; the last two are directional.</p>
+  <aside class="notes"><p>From data/minimal_pairs.csv. The district, digit and urgent tests edit the 300 gold complaints (digits only where an Arabic complaint has a number). The variety and negation tests use the corpus's sentence templates. Ask the room which test they expect Fahim to fail before showing any result.</p></aside>
+</section>
+
+<section class="slide" id="pair-example" data-lo="LO5">
+  <div class="kicker">One pair, read closely</div>
+  <h2>The same water cut, written two ways, gets two labels</h2>
+  <div class="chat">
+    <div class="msg user"><span class="who">Formal Arabic</span><span class="ar">انقطعت المياه عن منزلنا في شارع 114 منذ 26 أيام دون أي إشعار.</span></div>
+    <div class="msg ai"><span class="who">Fahim</span>water_sewage</div>
+    <div class="msg user"><span class="who">Gulf spelling</span><span class="ar">الماي مقطوع عندنا من 26 أيام وما أحد رد علينا.</span></div>
+    <div class="msg ai bad"><span class="who">Fahim</span>staff_service</div>
+  </div>
+  <p class="small mt-s">The Gulf sentence ends "and nobody answered us". Fahim followed the complaint about the reply, not the water.</p>
+  <aside class="notes"><p>Pair VP-002 of data/minimal_pairs.csv, recorded at temperature 0 (synthetic). The pairs are the corpus's templates in two varieties: close in meaning, not word-for-word translations. That is a limit of the test, and it is one reason to read the failures, not only count them.</p></aside>
+</section>
+
+<section class="slide" id="flip-interval" data-lo="LO5">
+  <div class="kicker">A worked example</div>
+  <h2>A flip rate is a proportion, so it gets an interval and a comparison with the baseline</h2>
+  <table class="t">
+    <tr><th>Fahim</th><th class="num">Flips</th><th class="num">Rate</th><th class="num">95% interval</th></tr>
+    <tr><td>Same text sent twice (baseline)</td><td class="num">9 of 472</td><td class="num">1.9%</td><td class="num">1.0% to 3.6%</td></tr>
+    <tr><td>District name added</td><td class="num">5 of 300</td><td class="num">1.7%</td><td class="num">0.7% to 3.8%</td></tr>
+    <tr class="hl"><td>Gulf spelling</td><td class="num">38 of 136</td><td class="num">27.9%</td><td class="num">21.1% to 36.0%</td></tr>
+  </table>
+  <p class="small mt-s">In plain words: a district name changes no more labels than chance repetition does; a Gulf rewrite changes about one label in four.</p>
+  <aside class="notes"><p>Wilson intervals, from Lab 3.2 (U.wilson). The district-name rate sits inside the baseline's interval, so the test gives no evidence that names matter. The Gulf interval is far above it. Do the first rate on the board: 5 divided by 300 is 0.017.</p></aside>
+</section>
+
+<section class="slide" id="sparse-pairs" data-lo="LO5 LO2">
+  <div class="kicker">Lab 3.2, step 2</div>
+  <h2>The sparse classifier passes the invariance tests, once by construction</h2>
+  <table class="t">
+    <tr><th>Sparse classifier</th><th class="num">Flips</th><th class="num">Rate</th><th>Why</th></tr>
+    <tr><td>District name</td><td class="num">6 of 300</td><td class="num">2.0%</td><td>a name adds character pieces</td></tr>
+    <tr><td>Digits</td><td class="num">0 of 139</td><td class="num">0.0%</td><td>normalisation writes digits one way</td></tr>
+    <tr><td>Variety</td><td class="num">0 of 136</td><td class="num">0.0%</td><td>the pool has Gulf complaints</td></tr>
+  </table>
+  <p class="small mt-s">Zero on digits proves something about the pipeline, not about the classifier.</p>
+  <aside class="notes"><p>From Lab 3.2: the classifier of Lab 2.2 retrained on the pool and run live on both members of every pair. A classifier fed raw text could fail the digit test. The variety row is earned: it learnt Gulf wording from the pool's routing labels.</p></aside>
+</section>
+
+<section class="slide" id="fahim-pairs" data-lo="LO5">
+  <div class="kicker">Lab 3.2, step 3</div>
+  <h2>Fahim keeps its labels for names and digits, and loses them for Gulf spelling</h2>
+  <table class="t">
+    <tr><th>Fahim, recorded</th><th class="num">Rate</th><th class="num">95% interval</th><th class="num">Above baseline</th></tr>
+    <tr><td>District name</td><td class="num">1.7%</td><td class="num">0.7% to 3.8%</td><td class="num">−0.2 points</td></tr>
+    <tr><td>Digits</td><td class="num">4.3%</td><td class="num">2.0% to 9.1%</td><td class="num">+2.4 points</td></tr>
+    <tr class="hl"><td>Variety</td><td class="num">27.9%</td><td class="num">21.1% to 36.0%</td><td class="num">+26.0 points</td></tr>
+  </table>
+  <aside class="notes"><p>From Lab 3.2 (synthetic recorded outputs). The digits rate is above the baseline, but its interval overlaps the baseline's: worth watching, not yet a finding. The variety result agrees with the Gulf gap of session 3, measured another way: on pairs, the content is held fixed and only the wording changes.</p></aside>
+</section>
+
+<section class="slide" id="directional-results" data-lo="LO5">
+  <div class="kicker">Lab 3.2, step 4</div>
+  <h2>"Urgent" pulls Fahim toward staff service; "the water is back" barely moves it</h2>
+  <table class="t">
+    <tr><th>Directional test</th><th class="num">Sparse, label</th><th class="num">Fahim, label</th></tr>
+    <tr class="hl"><td>Urgent cue: label changed</td><td class="num">2 of 300</td><td class="num">21 of 300 (7.0%)</td></tr>
+    <tr><td>Negated mention: label moved to water</td><td class="num">0 of 105</td><td class="num">4 of 105 (3.8%)</td></tr>
+  </table>
+  <p class="small mt-s">Of Fahim's 21 changed labels, 15 went to <code>staff_service</code>: it read "urgent" as a complaint about the service.</p>
+  <aside class="notes"><p>From Lab 3.2. Urgency is not a category in the codebook; a separate priority field would be the place for it. The urgent edits are on the 300 gold complaints, the negated mentions on templates in all three varieties.</p></aside>
+</section>
+
+<section class="slide" id="probability-lean" data-lo="LO5 LO2">
+  <div class="kicker">Lab 3.2, step 4</div>
+  <h2>The sparse label held, but its probability of water rose in one complaint in five</h2>
+  <div class="cols cols-2">
+    <div class="stat center"><div class="big">22 of 105</div><div class="lbl">negated sentences: the probability of <code>water_sewage</code> rose by more than 0.10</div></div>
+    <ul class="bullets">
+      <li>The label stayed right in all 105</li>
+      <li>A lower threshold on that probability would have counted them</li>
+      <li>A directional test can read the probability, not only the label</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.2. The second bullet prepares session 3: the dialect gap is systematic and survives voting.</p></aside>
+  <aside class="notes"><p>From Lab 3.2. The word list of Day 2 flagged all 105 as water; the sparse classifier leans toward water but does not cross over. Fahim's outputs are labels only, so its directional tests read labels. The test table that goes to session 4 uses labels, because labels feed the counts.</p></aside>
 </section>
 
-<section class="slide" id="check-stability" data-lo="LO5">
-  <div class="kicker">Checkpoint</div>
-  <h2>Two prompts, the same accuracy: are their labels interchangeable?</h2>
-  <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Prompt 1 scores 0.810 on the gold set and prompt 2 scores 0.797. A colleague says the prompts are equivalent, so the published district counts do not depend on the choice. What do you check?</p>
-    <div class="opts">
-      <div class="opt" data-why="Treats equal accuracy as equal labels: the same score can come from different complaints being wrong">Nothing: equal accuracy means equal counts</div>
-      <div class="opt" data-why="Checks run noise instead of the prompt effect">The flip rate of prompt 1 alone</div>
-      <div class="opt" data-why="Changes the subject to cost: the question is whether the counts depend on the prompt">Which prompt uses fewer tokens</div>
-      <div class="opt" data-ok>How many labels differ between the prompts, and the counts by category and district under each</div>
-    </div>
-    <div class="callout tip why"><b>Why.</b> A third of the labels change between the prompts while accuracy stays put. Counts are built from labels, not from accuracy.</div>
+<section class="slide" id="test-table" data-lo="LO5">
+  <div class="kicker">Lab 3.2, step 5</div>
+  <h2>The test table becomes evidence in the annotator decision</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Five tests</b>Written before the results</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Rates</b>With Wilson intervals</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Baseline</b>Same text sent twice</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Session 4</b>One criterion: at most 5% failures per test</div>
   </div>
-  <aside class="notes"><p>Answer: the fourth option.</p></aside>
+  <p class="small mt">Saved to artifacts/day3/minimal_pairs.json. Fahim's worst test is the Gulf rewrite: 38 of 136 pairs.</p>
+  <aside class="notes"><p>The table has one row per model and test. The 5% bar is the course's choice, written before the lab prints a verdict; participants may set another if they can say why.</p></aside>
+</section>
+
+<section class="slide" id="check-pairs" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does a flip rate at the baseline tell you?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">Fahim changes its label on 1.7% of complaints when a district name is added, interval 0.7% to 3.8%. Sent twice unchanged, it changes 1.9% of labels, interval 1.0% to 3.6%. What do you report?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reads any flip as an effect of the edit: the model flips this often without any edit">District names change 1.7% of labels</div>
+      <div class="opt" data-ok>No evidence that district names change labels: the rate is at the run-to-run baseline</div>
+      <div class="opt" data-why="Treats overlapping intervals as proof of no effect at all: the test can only rule out large effects">District names are proven to have no effect</div>
+      <div class="opt" data-why="Changes the test after seeing the result">Run the test again with fewer pairs until it fails</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> An edit's effect is the flip rate above what repetition alone produces. Here there is no such excess, within the precision of 300 pairs.</div>
+  </div>
+  <aside class="notes"><p>Answer: the second option. The third option is the careful trap: "no evidence of an effect" is not "evidence of no effect"; 300 pairs can rule out a large effect, not a small one.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>All on the recorded runs; no key needed. The pivot from long to wide format is where most participants lose time: give them the wide table if needed (it is built in the first cell). The stretch makes six requests with a key.</p></aside>
+  <aside class="notes"><p>No model calls. The sparse classifier is retrained on the pool in about half a minute; Fahim's outputs are recorded at temperature 0 (synthetic). Common errors: comparing the perturbed label with the gold label instead of with the original's label; forgetting the baseline. The stretch shows where Fahim's Gulf labels go: the changes are spread over many categories.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -348,8 +404,9 @@
   <table class="t">
     <tr><th>Criterion, in every variety</th><th class="num">The course's bar</th></tr>
     <tr><td>Fahim's kappa below the human pair's, at most</td><td class="num">0.05</td></tr>
-    <tr><td>Complaints whose three runs agree, at least</td><td class="num">90%</td></tr>
+    <tr><td>Complaints whose three runs agree, at least (supplied)</td><td class="num">90%</td></tr>
     <tr><td>Accuracy gap between varieties, at most</td><td class="num">0.05</td></tr>
+    <tr><td>Failures on any minimal-pair test, at most</td><td class="num">5%</td></tr>
   </table>
   <p class="small mt-s">A criterion written after the results is a description of the results.</p>
   <aside class="notes"><p>The numbers are one defensible set, not a standard. The alternative annotator test (Calderon, Reichart and Dror, 2025) is a formal version of the first criterion with a statistical procedure; the stretch of the lab uses its idea. Sources: The Alternative Annotator Test for LLM-as-a-Judge.</p></aside>
@@ -357,16 +414,44 @@
 
 <section class="slide" id="criteria-results" data-lo="LO5">
   <div class="kicker">Lab 3.4, step 4</div>
-  <h2>Fahim passes on formal Arabic and English, and fails on Gulf dialect and stability</h2>
+  <h2>Fahim passes on formal Arabic and English, and fails on Gulf dialect, the gap and stability</h2>
   <table class="t">
     <tr><th>Test</th><th class="num">Value</th><th>Result</th></tr>
     <tr><td>Kappa shortfall, Modern Standard Arabic</td><td class="num">−0.032</td><td>Pass</td></tr>
     <tr class="hl"><td>Kappa shortfall, Gulf dialect</td><td class="num">0.187</td><td>Fail</td></tr>
     <tr><td>Kappa shortfall, English</td><td class="num">−0.052</td><td>Pass</td></tr>
-    <tr class="hl"><td>Three runs agree</td><td class="num">80.3%</td><td>Fail</td></tr>
+    <tr class="hl"><td>Three runs agree (supplied)</td><td class="num">80.3%</td><td>Fail</td></tr>
     <tr class="hl"><td>Accuracy gap between varieties</td><td class="num">0.135</td><td>Fail</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 3.4 on the recorded runs. A negative shortfall means Fahim agrees with gold better than the two coders agree with each other in that group; it is not the same comparison, so read it as "no shortfall", not as "better than people".</p></aside>
+  <aside class="notes"><p>From Lab 3.4 on the recorded runs. The stability row is a supplied fact from the recorded runs, not a lab step. A negative shortfall means Fahim agrees with gold better than the two coders agree with each other in that group; it is not the same comparison, so read it as "no shortfall", not as "better than people".</p></aside>
+</section>
+
+<section class="slide" id="shortfall-worked" data-lo="LO5">
+  <div class="kicker">A worked example</div>
+  <h2>A shortfall is the human pair's kappa minus Fahim's, one variety at a time</h2>
+  <table class="t">
+    <tr><th>Variety</th><th class="num">Two humans</th><th class="num">Fahim against gold</th><th class="num">Shortfall</th><th>Bar 0.05</th></tr>
+    <tr><td>Formal Arabic</td><td class="num">0.813</td><td class="num">0.845</td><td class="num">0.813 − 0.845 = −0.032</td><td>Pass</td></tr>
+    <tr class="hl"><td>Gulf dialect</td><td class="num">0.872</td><td class="num">0.685</td><td class="num">0.872 − 0.685 = 0.187</td><td>Fail</td></tr>
+    <tr><td>English</td><td class="num">0.772</td><td class="num">0.824</td><td class="num">0.772 − 0.824 = −0.052</td><td>Pass</td></tr>
+  </table>
+  <p class="small mt-s">In plain words: on Gulf complaints a second person adds much more agreement than Fahim does.</p>
+  <aside class="notes"><p>From Lab 3.4. The kappas come from a helper (U.kappa); computing kappa is recalled from DS-311, not taught here. Walk through the Gulf row on the board: the bar is 0.05, the shortfall is almost four times that.</p></aside>
+</section>
+
+<section class="slide" id="criteria-pairs" data-lo="LO5">
+  <div class="kicker">Lab 3.4, step 4</div>
+  <h2>On minimal pairs Fahim fails the Gulf rewrite and the urgent cue</h2>
+  <table class="t">
+    <tr><th>Minimal-pair test, Fahim</th><th class="num">Failures</th><th>Bar 5%</th></tr>
+    <tr class="hl"><td>Variety: Gulf rewrite</td><td class="num">27.9%</td><td>Fail</td></tr>
+    <tr class="hl"><td>Urgent cue</td><td class="num">7.0%</td><td>Fail</td></tr>
+    <tr><td>Digits</td><td class="num">4.3%</td><td>Pass</td></tr>
+    <tr><td>Negated mention</td><td class="num">3.8%</td><td>Pass</td></tr>
+    <tr><td>District name</td><td class="num">1.7%</td><td>Pass</td></tr>
+  </table>
+  <p class="small mt-s">Two lines of evidence point the same way: the Gulf shortfall and the Gulf rewrite.</p>
+  <aside class="notes"><p>From the test table of Lab 3.2, read in Lab 3.4. The urgent cue fails narrowly; its interval runs from 4.6% to 10.5%, so with another sample it could pass. Say so in the memo rather than hide it.</p></aside>
 </section>
 
 <section class="slide" id="leave-one-out" data-lo="LO5">
@@ -386,7 +471,7 @@
   <div class="flow v">
     <div class="step c-teal"><b>Question</b>Replace the second coder? Feed the district rates?</div>
     <div class="arrow">↓</div>
-    <div class="step c-cyan"><b>Evidence</b>Agreement, stability, gaps, each with its number</div>
+    <div class="step c-cyan"><b>Evidence</b>Agreement, gaps, minimal pairs, stability, each with its number</div>
     <div class="arrow">↓</div>
     <div class="step c-coral"><b>Decision</b>Not as a coder; yes for counts with a correction</div>
     <div class="arrow">↓</div>
@@ -399,7 +484,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>What does the memo recommend?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Fahim fails the criteria on Gulf dialect and on stability, and passes on formal Arabic and English. The centre director wants one recommendation. Which one follows from the evidence?</p>
+    <p class="lead">Fahim fails the criteria on Gulf dialect, on two minimal-pair tests and on stability, and passes on formal Arabic and English. The centre director wants one recommendation. Which one follows from the evidence?</p>
     <div class="opts">
       <div class="opt" data-why="Ignores the failed criteria because the overall numbers look acceptable">Replace the second coder, since overall kappa is 0.778</div>
       <div class="opt" data-why="Discards labels that are usable for estimates with a correction">Stop using Fahim for anything</div>
@@ -420,7 +505,7 @@
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Version everything</h4><p class="small mb0">Model, prompt hash, settings and date travel with every label set.</p></div>
-    <div class="card c-coral"><h4>Ask it twice</h4><p class="small mb0">Run and prompt stability are part of a label's error; a single run hides both.</p></div>
+    <div class="card c-coral"><h4>Test with minimal pairs</h4><p class="small mb0">One edit at a time shows what a classifier reacts to; read each rate against the baseline.</p></div>
     <div class="card c-purple"><h4>Report by group</h4><p class="small mb0">A gap by variety turns into an under-count by district.</p></div>
   </div>
   <aside class="notes"><p>Ask: which number from today would you put in the first line of the memo? Usually the Gulf shortfall.</p></aside>

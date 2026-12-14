@@ -10,7 +10,7 @@
   <div class="kicker">Review of Day 3</div>
   <h2>What did the criteria decide?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Fahim failed the criteria on Gulf dialect (kappa 0.187 below the human pair) and on stability (80.3% of complaints with three agreeing runs). What did the reliability memo recommend?</p>
+    <p class="lead">Fahim failed the criteria on Gulf dialect (kappa 0.187 below the human pair), on the Gulf rewrite of the minimal pairs (27.9% of labels changed) and on stability (80.3% of complaints with three agreeing runs). What did the reliability memo recommend?</p>
     <div class="opts">
       <div class="opt" data-why="Treats a failed annotator test as a ban on any use: counts can be corrected">Stop using Fahim's labels altogether</div>
       <div class="opt" data-ok>Keep the second coder; use Fahim's labels for counts, corrected with the gold set by variety</div>
@@ -89,6 +89,18 @@
   <aside class="notes"><p>From Lab 4.1 on the recorded run (synthetic). A missing value is visible and gets checked; an invented one enters the repair schedule. The grounding rule is plain code: a number followed by the word for days, in either digit system.</p></aside>
 </section>
 
+<section class="slide" id="grounding-rule" data-lo="LO3">
+  <div class="kicker">One rule, two reports</div>
+  <h2>The grounding rule keeps a deadline only when the report writes the number of days</h2>
+  <table class="t small">
+    <tr><th>Report says</th><th class="num">Model gave</th><th class="num">After the rule</th></tr>
+    <tr><td><span class="ar">يجب الإصلاح خلال 10 أيام</span> (repair within 10 days)</td><td class="num">10</td><td class="num">10: the days are in the text</td></tr>
+    <tr class="hl"><td>"The repair date will be set later."</td><td class="num">14</td><td class="num">null: no days in the text</td></tr>
+  </table>
+  <p class="small mt-s">In plain words: the model may read the number, but it may not supply one. In the recorded run, 14 was the commonest invented deadline.</p>
+  <aside class="notes"><p>The first row is IR-0005 from the opening slide. The second is an example in the style of the reports without a deadline; in Lab 4.2 "empty filled with 14" is the commonest deadline error (18 reports). The rule looks for a number followed by the word for days, in either digit system and in both languages.</p></aside>
+</section>
+
 <section class="slide" id="check-extraction" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>What should come back for a field the report does not state?</h2>
@@ -144,6 +156,17 @@
   <aside class="notes"><p>From Lab 4.2 over 500 reports (synthetic run). The deadline's precision has a 95% interval of 0.834 to 0.903 (stretch). Only 73% of empty deadlines stayed empty. The pooled 94% is the number a vendor quotes.</p></aside>
 </section>
 
+<section class="slide" id="deadline-worked" data-lo="LO3">
+  <div class="kicker">A worked example</div>
+  <h2>For the deadline, the empty reports decide whether the field can be trusted</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Empty kept empty: 130 / 177 = 0.734</h4><p class="small mb0">177 reports give no deadline. In 130 the model left the field empty. In 47 it wrote a number.</p></div>
+    <div class="card c-coral"><h4>Precision 0.870</h4><p class="small mb0">The 47 invented deadlines count as wrong answers, next to deadlines read wrongly. Recall stays high, 0.972, because invention adds answers.</p></div>
+  </div>
+  <p class="small mt">In plain words: about one report in four without a deadline gets one anyway, and the schedule cannot tell which.</p>
+  <aside class="notes"><p>From Labs 4.1 and 4.2 on the recorded run (synthetic): 47 of 177 is 26.6%, and 130 of 177 is 0.734. Recall does not see invented values at all, because it only looks at reports that state a deadline. That is why the checkpoint of this session asks for precision with the empty share.</p></aside>
+</section>
+
 <section class="slide" id="error-patterns" data-lo="LO3">
   <div class="kicker">Lab 4.2, step 4</div>
   <h2>Each field fails in its own way, and most failures follow the text's form</h2>
@@ -157,6 +180,24 @@
     <tr><td>repair_deadline_days</td><td>empty filled with 14</td><td class="num">18</td><td>Arabic 12%</td></tr>
   </table>
   <aside class="notes"><p>From Lab 4.2. A swap is only possible when the day is 12 or less, which is why the error concentrates in one date style rather than one language.</p></aside>
+</section>
+
+<section class="slide" id="date-swap" data-lo="LO3">
+  <div class="kicker">One error, explained</div>
+  <h2>A date can be swapped only when its day is 12 or less</h2>
+  <div class="cols cols-2">
+    <div class="chat">
+      <div class="msg user"><span class="who">Report</span>07/06/2026</div>
+      <div class="msg ai"><span class="who">Day first</span>7 June 2026</div>
+      <div class="msg ai bad"><span class="who">Month first</span>6 July 2026</div>
+    </div>
+    <ul class="bullets">
+      <li>"19/09/2026" has one reading: there is no month 19</li>
+      <li>All 17 swaps are in the dd/mm/yyyy style, 15% of those dates</li>
+      <li>Dates in words, such as "19 September 2026", are never swapped</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From Lab 4.2. The fix is not a better prompt: parse slashed dates in code, day first, and use the model's date only for dates in words. This is the first rule on the next slide.</p></aside>
 </section>
 
 <section class="slide" id="rules-in-code" data-lo="LO3">
@@ -198,6 +239,21 @@
 
 <section class="slide section" id="s3" data-auto="section" data-session="3">
   <aside class="notes"><p>The centre director asks what people write about that the eight categories do not show. Clustering looks without a codebook, and shows what the vectors see.</p></aside>
+</section>
+
+<section class="slide" id="silhouette-plain" data-lo="LO2">
+  <div class="kicker">The score, in plain words</div>
+  <h2>The silhouette asks: is a complaint closer to its own cluster than to the next one?</h2>
+  <div class="cols cols-2">
+    <div class="stat center"><div class="big">(b − a) / max(a, b)</div><div class="lbl">a: mean distance to its own cluster; b: mean distance to the nearest other cluster</div></div>
+    <ul class="bullets">
+      <li>Near 1: clearly in its own cluster</li>
+      <li>Near 0: on the border between two clusters</li>
+      <li>Below 0: closer to another cluster than to its own</li>
+    </ul>
+  </div>
+  <p class="small mt-s">The course reports the mean over 1,000 complaints, with cosine distance.</p>
+  <aside class="notes"><p>Work one complaint on the board: a = 0.80, b = 0.88 gives (0.88 − 0.80) / 0.88 = 0.09, about the course's values. Such a complaint is barely closer to its own cluster. Sources: scikit-learn, clustering.</p></aside>
 </section>
 
 <section class="slide" id="choosing-k" data-lo="LO2">
@@ -284,6 +340,20 @@
   <aside class="notes"><p>The rectifier is the core of prediction-powered inference (Angelopoulos, Bates, Fannjiang, Jordan and Zrnic, Science, 2023): the model labels everything, a human sample measures its bias. Stratifying by variety is the course's choice because the bias differs by variety. The variety is guessed on the gold set too, so strata match. Sources: Prediction-powered inference.</p></aside>
 </section>
 
+<section class="slide" id="correction-worked" data-lo="LO4">
+  <div class="kicker">A worked example</div>
+  <h2>The Gulf rectifier adds about 93 water complaints for every 1,000 Gulf complaints</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Model's share</b>0.187 of Gulf gold complaints</div>
+    <div class="arrow">−</div>
+    <div class="step c-cyan"><b>True share</b>0.280 by the gold label</div>
+    <div class="arrow">=</div>
+    <div class="step c-coral"><b>Rectifier</b>−0.093</div>
+  </div>
+  <p class="small mt">Corrected count = model's count − complaints × rectifier. For 1,000 Gulf complaints: model's count + 1,000 × 0.093 = model's count + 93.</p>
+  <aside class="notes"><p>From Lab 4.4: −0.0935 before rounding. Each variety gets its own rectifier, and each district's corrected count is the sum over its varieties. A district with many Gulf complaints gains most; Al-Khalij, mostly formal Arabic and English, gains almost nothing because the other two rectifiers nearly cancel.</p></aside>
+</section>
+
 <section class="slide" id="corrected-rates" data-lo="LO4">
   <div class="kicker">Lab 4.4, steps 3 and 4</div>
   <h2>The Gulf-speaking districts move up; Al-Khalij does not move</h2>
@@ -322,6 +392,20 @@
   </table>
   <p class="small mt-s">Every choice from Day 1 reaches the published number: copies, the campaign rule, redaction, the variety guess.</p>
   <aside class="notes"><p>From the stretch of Lab 4.4. This is the slide that ties the course together for the capstone defence: every measurement choice is a line in the rate's version record.</p></aside>
+</section>
+
+<section class="slide" id="four-counts" data-lo="LO4 LO2">
+  <div class="kicker">The week in one table</div>
+  <h2>Four instruments count the same complaints, and only one comes with an interval</h2>
+  <table class="t">
+    <tr><th>Per 10,000 residents</th><th class="num">Al-Naseem</th><th class="num">Al-Khalij</th></tr>
+    <tr><td>Starter word list (Day 2)</td><td class="num">23.1</td><td class="num">26.7</td></tr>
+    <tr><td>Grown word list (Day 2)</td><td class="num">61.7</td><td class="num">32.5</td></tr>
+    <tr><td>Fahim's labels, naive</td><td class="num">46.5</td><td class="num">23.8</td></tr>
+    <tr class="hl"><td>Fahim's labels, corrected</td><td class="num">56.4 (49.6 to 63.7)</td><td class="num">23.8 (18.2 to 28.1)</td></tr>
+  </table>
+  <p class="small mt-s">Only in a course do we know the truth: Al-Naseem's true rate is 55.0.</p>
+  <aside class="notes"><p>All four rows count the same complaints: copies removed, the campaign set aside as one issue. The word-list rows are from Lab 2.1, the others from Lab 4.4. The starter list ranks the districts the wrong way round; the grown list over-counts because it counts second sentences about water. The corrected rate is the only one measured against a human sample.</p></aside>
 </section>
 
 <section class="slide" id="check-corrected" data-lo="LO4">
