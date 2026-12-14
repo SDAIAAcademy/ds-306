@@ -20,6 +20,7 @@
   "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
   "prerequisites": [
     "DS-202 Data Acquisition, Preparation and Quality",
+    "DS-203 Exploratory Analysis and Visualisation",
     "AE-201 Machine Learning Foundations and Model Evaluation",
     "DS-311 Data Quality, Labelling and Pipelines for Analysis",
     "DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce",
@@ -692,7 +693,7 @@
         {
           "title": "Structure in text",
           "outcomes": [
-            "Cluster document vectors and choose a number of clusters",
+            "Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k",
             "Name clusters from their terms and examples",
             "Compare clusters with codebook categories and say what each shows"
           ],
@@ -712,8 +713,8 @@
                 "minutes": 5
               },
               {
-                "text": "k-means for several k, with silhouette",
-                "minutes": 6
+                "text": "k-means for several k, as in DS-203 (supplied)",
+                "minutes": 4
               },
               {
                 "text": "Five clusters: terms and examples",
@@ -721,7 +722,7 @@
               },
               {
                 "text": "Name them and compare with the categories",
-                "minutes": 7
+                "minutes": 9
               }
             ],
             "stretch": "Find the campaign: which cluster is it, and what would it do to a topic count?"

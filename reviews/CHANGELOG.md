@@ -18,6 +18,9 @@ Alignment with the Data Science track: each concept has one owning course, and t
 - Day 3 Session 4 and Lab 3.4: the criteria include the minimal-pair tests; the recorded runs' stability enters as a
   supplied fact.
 - Recalls of DS-204 now point to AE-201 by topic.
+- Day 4 Session 3: DS-203 Exploratory Analysis and Visualisation is added as a prerequisite; k-means and choosing k
+  are recalled from it on one slide, and the k sweep in Lab 4.3 is supplied, so the session's time goes to
+  comparing clusters with the categories.
 - Outcomes LO2 (word lists) and LO5 (agreement, minimal-pair tests, dialect gaps) reworded.
 - Day 4 gains worked examples: the grounding rule, the deadline's precision, the date swap, the silhouette, the
   rectifier and the four counts of one district.

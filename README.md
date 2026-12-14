@@ -101,6 +101,7 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 ## Prerequisites
 
 - DS-202 Data Acquisition, Preparation and Quality
+- DS-203 Exploratory Analysis and Visualisation
 - AE-201 Machine Learning Foundations and Model Evaluation
 - DS-311 Data Quality, Labelling and Pipelines for Analysis
 - DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce

@@ -241,23 +241,22 @@
   <aside class="notes"><p>The centre director asks what people write about that the eight categories do not show. Clustering looks without a codebook, and shows what the vectors see.</p></aside>
 </section>
 
-<section class="slide" id="silhouette-plain" data-lo="LO2">
-  <div class="kicker">The score, in plain words</div>
-  <h2>The silhouette asks: is a complaint closer to its own cluster than to the next one?</h2>
+<section class="slide" id="recall-kmeans" data-lo="LO2">
+  <div class="kicker">Recall from DS-203</div>
+  <h2>You met k-means and choosing k in DS-203; here the vectors are complaints and the question is whether a cluster is a category</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">(b − a) / max(a, b)</div><div class="lbl">a: mean distance to its own cluster; b: mean distance to the nearest other cluster</div></div>
+    <div class="stat center"><div class="big">(b − a) / max(a, b)</div><div class="lbl">the silhouette of one complaint: a to its own cluster, b to the nearest other cluster</div></div>
     <ul class="bullets">
-      <li>Near 1: clearly in its own cluster</li>
-      <li>Near 0: on the border between two clusters</li>
-      <li>Below 0: closer to another cluster than to its own</li>
+      <li>Same method as DS-203: k-means, a sweep of k, the mean silhouette</li>
+      <li>New input: 1,000 complaint vectors, with cosine distance</li>
+      <li>New question: does a cluster match a codebook category, or something else?</li>
     </ul>
   </div>
-  <p class="small mt-s">The course reports the mean over 1,000 complaints, with cosine distance.</p>
-  <aside class="notes"><p>Work one complaint on the board: a = 0.80, b = 0.88 gives (0.88 − 0.80) / 0.88 = 0.09, about the course's values. Such a complaint is barely closer to its own cluster. Sources: scikit-learn, clustering.</p></aside>
+  <aside class="notes"><p>One minute: participants fitted k-means and chose k with the silhouette in DS-203, so do not teach it again. If someone asks, a = 0.80 and b = 0.88 give (0.88 − 0.80) / 0.88 = 0.09, about the course's values: a complaint barely closer to its own cluster. The session's time goes to the comparison with the categories. Sources: scikit-learn, clustering.</p></aside>
 </section>
 
 <section class="slide" id="choosing-k" data-lo="LO2">
-  <div class="kicker">Lab 4.3, step 2</div>
+  <div class="kicker">Lab 4.3, step 2 (supplied)</div>
   <h2>The silhouette barely moves with k: complaints have no sharp borders</h2>
   <div class="bars">
     <div class="row"><span>k = 3</span><div class="bar c-teal" style="--w:50%"></div><span class="val">0.100</span></div>
