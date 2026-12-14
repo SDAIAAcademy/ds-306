@@ -151,7 +151,7 @@ Lab 2.1 · 25 min
 
 Label 40 complaints with a partner from the supplied codebook, compute percent agreement and Cohen's kappa by hand, and meet the prevalence trap.
 
-[D2_1_agreement.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D2_1_agreement.ipynb)
+[D2_1_agreement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_agreement.ipynb)
 
 - [ ] Read the codebook (5 min)
 - [ ] Label 40 complaints with a partner (AI-off) (10 min)
@@ -264,7 +264,7 @@ Lab 2.2 · 25 min
 
 Train a character n-gram classifier on the 3,000-document pool and score it on the 300-document gold set, with intervals by language.
 
-[D2_2_sparse.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D2_2_sparse.ipynb)
+[D2_2_sparse.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_2_sparse.ipynb)
 
 - [ ] Load the pool and the gold set (3 min)
 - [ ] Character n-grams with TF-IDF (6 min)
@@ -368,7 +368,7 @@ Lab 2.3 · 25 min
 
 Embed the pool and the gold set with a free hosted model within a call budget, train a classifier on the vectors and score it per language.
 
-[D2_3_embeddings.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D2_3_embeddings.ipynb)
+[D2_3_embeddings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_3_embeddings.ipynb)
 
 - [ ] Embed the pool and the gold set within the budget (7 min)
 - [ ] A logistic head on the vectors (5 min)
@@ -469,7 +469,7 @@ Lab 2.4 · 25 min
 
 Compare the sparse and embedding classifiers on the gold set with paired bootstrap intervals, overall and by language, and write the decision.
 
-[D2_4_paired_bootstrap.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D2_4_paired_bootstrap.ipynb)
+[D2_4_paired_bootstrap.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_4_paired_bootstrap.ipynb)
 
 - [ ] Load both classifiers' predictions on the gold set (4 min)
 - [ ] Paired differences per document (5 min)

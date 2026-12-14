@@ -122,7 +122,7 @@ Lab 4.1 · 25 min
 
 Extract six fields from inspection reports into a validated schema, repair replies that fail and keep a null where the report states nothing.
 
-[D4_1_extraction.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D4_1_extraction.ipynb)
+[D4_1_extraction.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_1_extraction.ipynb)
 
 - [ ] The schema with Pydantic (6 min)
 - [ ] The prompt and three reports (6 min)
@@ -207,7 +207,7 @@ Lab 4.2 · 25 min
 
 Compute per-field precision and recall of the recorded extraction run over 500 reports, list the commonest errors and write the validation report.
 
-[D4_2_field_validation.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D4_2_field_validation.ipynb)
+[D4_2_field_validation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_2_field_validation.ipynb)
 
 - [ ] Load the run and the reference (3 min)
 - [ ] Matching rules per field (5 min)
@@ -280,7 +280,7 @@ Lab 4.3 · 25 min
 
 Cluster complaint embeddings, name five clusters from their terms and examples, and compare them with the codebook categories.
 
-[D4_3_clusters.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D4_3_clusters.ipynb)
+[D4_3_clusters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_3_clusters.ipynb)
 
 - [ ] Vectors for a sample of complaints (5 min)
 - [ ] k-means for several k, with silhouette (6 min)
@@ -369,7 +369,7 @@ Lab 4.4 · 25 min
 
 Correct model-label complaint rates with the human sample, compare naive and corrected rates by district with intervals, and choose the capstone corpus.
 
-[D4_4_corrected_rates.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D4_4_corrected_rates.ipynb)
+[D4_4_corrected_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_4_corrected_rates.ipynb)
 
 - [ ] Naive rates per district from model labels (5 min)
 - [ ] The correction from the gold set, by language (6 min)

@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-306/slides/day1.md
   - Describe how a complaint corpus samples the people affected
   - Profile a corpus by language, length and channel
   - Measure the exact duplicate rate and say what it does to a count
-  - [Lab 1.1: Profile the corpus (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D1_1_profile.ipynb)
+  - [Lab 1.1: Profile the corpus (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_1_profile.ipynb)
 - **Session 2: Preparing Arabic text**
   - Identify the script variants in an Arabic corpus
   - Write a normalisation function in named layers
   - Measure the vocabulary change of each layer and name what it merges
-  - [Lab 1.2: Normalise Arabic text (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D1_2_normalise.ipynb)
+  - [Lab 1.2: Normalise Arabic text (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_2_normalise.ipynb)
 - **Session 3: Near-duplicates**
   - Compute the Jaccard similarity of two texts from character shingles
   - Find near-duplicate candidates with MinHash and banding
   - Write a keep rule that separates resubmissions from a campaign
-  - [Lab 1.3: Find near-duplicates (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D1_3_near_duplicates.ipynb)
+  - [Lab 1.3: Find near-duplicates (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_3_near_duplicates.ipynb)
 - **Session 4: Redacting personal data**
   - Explain why identifiers are removed before text reaches a hosted model
   - Write patterns for phone and identity numbers in both digit systems
   - Measure a redaction miss rate by type and language on an audited sample
-  - [Lab 1.4: Redact and measure misses (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D1_4_redaction.ipynb)
+  - [Lab 1.4: Redact and measure misses (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_4_redaction.ipynb)
 
 ### Day 2: Labels you can trust
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-306/slides/day2.md
   - Label complaints from a codebook without AI help
   - Compute percent agreement and Cohen's kappa from a confusion table
   - Explain why a rare category can show high agreement and low kappa
-  - [Lab 2.1: Agreement with a partner (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D2_1_agreement.ipynb)
+  - [Lab 2.1: Agreement with a partner (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_agreement.ipynb)
 - **Session 2: Sparse baselines**
   - Build character n-gram features for Arabic and English text
   - Train a linear classifier on a noisy training pool
   - Score it on the gold set with bootstrap intervals by language
-  - [Lab 2.2: A character n-gram classifier (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D2_2_sparse.ipynb)
+  - [Lab 2.2: A character n-gram classifier (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_2_sparse.ipynb)
 - **Session 3: Embeddings as features**
   - Explain what an embedding vector keeps and loses
   - Train a classifier on embeddings fetched within a call budget
   - Report scores per language with the cost of the vectors
-  - [Lab 2.3: An embedding classifier (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D2_3_embeddings.ipynb)
+  - [Lab 2.3: An embedding classifier (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_3_embeddings.ipynb)
 - **Session 4: Comparing classifiers fairly**
   - Explain why scores on the same documents are compared in pairs
   - Compute a paired bootstrap interval for a difference in accuracy
   - Decide between classifiers by language with cost in view
-  - [Lab 2.4: Compare classifiers fairly (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D2_4_paired_bootstrap.ipynb)
+  - [Lab 2.4: Compare classifiers fairly (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_4_paired_bootstrap.ipynb)
 
 ### Day 3: Language models as instruments
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-306/slides/day3.md
   - Write a classification prompt from a codebook with a fixed output format
   - Classify documents in batches within a call budget and parse every reply
   - Record model, prompt version and settings with every label set
-  - [Lab 3.1: Prompted classification (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D3_1_prompted.ipynb)
+  - [Lab 3.1: Prompted classification (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_1_prompted.ipynb)
 - **Session 2: Ask it twice**
   - Measure how often labels change between runs of one prompt
   - Measure the shift caused by rewording a prompt
   - Name the documents that move and why
-  - [Lab 3.2: Ask it twice (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D3_2_stability.ipynb)
+  - [Lab 3.2: Ask it twice (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_stability.ipynb)
 - **Session 3: Dialect gaps**
   - Measure agreement by language variety with intervals
   - Find the confusion that drives a dialect gap
   - Estimate how a gap under-counts a category in some districts
-  - [Lab 3.3: Dialect gaps (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D3_3_dialect_gaps.ipynb)
+  - [Lab 3.3: Dialect gaps (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_3_dialect_gaps.ipynb)
 - **Session 4: Is the model a good annotator**
   - Compare model-human agreement with human-human agreement
   - Set decision criteria before reading the results
   - Write a reliability memo with a decision and its limits
-  - [Lab 3.4: A good annotator? (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D3_4_annotator.ipynb)
+  - [Lab 3.4: A good annotator? (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_4_annotator.ipynb)
 
 ### Day 4: From documents to tables
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ds-306/slides/day4.md
   - Define a schema with types, ranges and allowed values for six fields
   - Request schema-constrained output and validate every reply
   - Return a null for a field the text does not state
-  - [Lab 4.1: Six fields, validated (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D4_1_extraction.ipynb)
+  - [Lab 4.1: Six fields, validated (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_1_extraction.ipynb)
 - **Session 2: Field-level validation**
   - Define precision and recall for a field that may be empty
   - Compute them per field over 500 reports
   - List the commonest errors per field and the rule that would catch each
-  - [Lab 4.2: Field-level validation (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D4_2_field_validation.ipynb)
+  - [Lab 4.2: Field-level validation (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_2_field_validation.ipynb)
 - **Session 3: Structure in text**
   - Cluster document vectors and choose a number of clusters
   - Name clusters from their terms and examples
   - Compare clusters with codebook categories and say what each shows
-  - [Lab 4.3: Structure in text (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D4_3_clusters.ipynb)
+  - [Lab 4.3: Structure in text (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_3_clusters.ipynb)
 - **Session 4: Errors downstream**
   - Compute a naive district rate from model labels
   - Correct it with the gold set, stratified by language
   - Report naive and corrected rates with intervals and a version record
-  - [Lab 4.4: Corrected rates (25 min)](https://sdaiaacademy.github.io/ds-306/labs/D4_4_corrected_rates.ipynb)
+  - [Lab 4.4: Corrected rates (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_4_corrected_rates.ipynb)
 
 ### Capstone: Capstone: a text measurement defended live
 
@@ -219,4 +219,4 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 
 SDAIA Academy · Data Science Track · Text and Unstructured Data for Data Science
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 3b6bfc2
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit ae6f8f7

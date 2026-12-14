@@ -147,7 +147,7 @@ Lab 3.1 · 25 min
 
 Classify the gold set with Fahim, a prompted open-weight model: ten documents live, the full recorded run scored with intervals by language and costed.
 
-[D3_1_prompted.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D3_1_prompted.ipynb)
+[D3_1_prompted.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_1_prompted.ipynb)
 
 - [ ] The prompt: codebook, labels, JSON (6 min)
 - [ ] Classify a batch of ten (5 min)
@@ -249,7 +249,7 @@ Lab 3.2 · 25 min
 
 Repeat one prompt three times, reword it once and measure label stability: flip rate, kappa between runs and the documents that move.
 
-[D3_2_stability.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D3_2_stability.ipynb)
+[D3_2_stability.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_stability.ipynb)
 
 - [ ] Three runs of one prompt: the flip rate (6 min)
 - [ ] Kappa between runs (5 min)
@@ -339,7 +339,7 @@ Lab 3.3 · 25 min
 
 Measure Fahim's agreement on Modern Standard Arabic, Gulf dialect and English subsets, find the confusion behind the gap and its effect on a count.
 
-[D3_3_dialect_gaps.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D3_3_dialect_gaps.ipynb)
+[D3_3_dialect_gaps.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_3_dialect_gaps.ipynb)
 
 - [ ] Agreement by variety with intervals (7 min)
 - [ ] The confusion table of Gulf complaints (6 min)
@@ -425,7 +425,7 @@ Lab 3.4 · 25 min
 
 Decide whether Fahim's labels can replace a second human coder, against criteria written first, and draft the reliability memo.
 
-[D3_4_annotator.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D3_4_annotator.ipynb)
+[D3_4_annotator.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_4_annotator.ipynb)
 
 - [ ] Agreement between the two human coders (4 min)
 - [ ] Fahim against each coder and the gold label (6 min)

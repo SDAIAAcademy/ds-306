@@ -159,7 +159,7 @@ Lab 1.1 · 25 min
 
 Profile the corpus by language, length, channel and duplicate rate, and test the form's language field against the text itself.
 
-[D1_1_profile.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D1_1_profile.ipynb)
+[D1_1_profile.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_1_profile.ipynb)
 
 - [ ] Load the complaints and count what arrived (4 min)
 - [ ] Language from the script against the form field (6 min)
@@ -290,7 +290,7 @@ Lab 1.2 · 25 min
 
 Normalise letter variants and diacritics in named layers, measure the vocabulary change of each, and apply the course's Gulf spelling rules.
 
-[D1_2_normalise.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D1_2_normalise.ipynb)
+[D1_2_normalise.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_2_normalise.ipynb)
 
 - [ ] Find the variants: forms, marks, letters, digits (5 min)
 - [ ] Write normalise() in layers (8 min)
@@ -403,7 +403,7 @@ Lab 1.3 · 25 min
 
 Find near-duplicate complaints with character shingles and MinHash, group them, and decide which to keep and which to flag as a campaign.
 
-[D1_3_near_duplicates.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D1_3_near_duplicates.ipynb)
+[D1_3_near_duplicates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_3_near_duplicates.ipynb)
 
 - [ ] Shingles and Jaccard on two complaints (5 min)
 - [ ] MinHash signatures for the corpus (7 min)
@@ -526,7 +526,7 @@ Lab 1.4 · 25 min
 
 Mask phone numbers, identity numbers, emails and names, measure the misses on 500 audited complaints, and write the profile report.
 
-[D1_4_redaction.ipynb](https://sdaiaacademy.github.io/ds-306/labs/D1_4_redaction.ipynb)
+[D1_4_redaction.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_4_redaction.ipynb)
 
 - [ ] Read what leaks in the audited sample (4 min)
 - [ ] Phone numbers in every format (7 min)
