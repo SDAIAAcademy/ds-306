@@ -59,7 +59,8 @@ U.check(not missing, "packages installed" + (f" (missing: {', '.join(missing)})"
 
 # %%
 files = ["complaints.csv.gz", "districts.csv", "gold.csv", "pool.csv", "pair40.csv", "redaction_audit.csv",
-         "model_runs_gold.csv", "model_labels_all.csv.gz", "inspections.jsonl", "inspections_reference.jsonl",
+         "model_runs_gold.csv", "model_labels_all.csv.gz", "minimal_pairs.csv", "inspections.jsonl",
+         "inspections_reference.jsonl",
          "inspection_runs.jsonl", "codebook.md", "prompts/fahim_p1.md", "prompts/extract_v1.md"]
 absent = [f for f in files if not (U.DATA / f).exists()]
 U.check(not absent, "course data present" + (f" (missing: {', '.join(absent)})" if absent else ""))

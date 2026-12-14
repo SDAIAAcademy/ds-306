@@ -17,12 +17,13 @@ What it writes into data/ (the answer key for trainers is solutions/answer_key.m
   codebook.md              the eight categories, as Sada's intake team defines them
   dialect_map.csv          course-provided spelling rules for Gulf dialect
   redaction_audit.csv      500 complaints whose personal data a person marked (Lab 1.4)
-  pair40.csv               40 complaints for the partner exercise, with two reference coders (Lab 2.1)
-  pool.csv                 3,000 redacted complaints with intake routing labels (Labs 2.2, 2.3)
+  pair40.csv               40 complaints with two reference coders (setup check)
+  pool.csv                 3,000 redacted complaints with intake routing labels (Labs 2.1 to 2.3, 3.2)
   gold.csv                 300 redacted complaints: two coders and the adjudicated label
   prompts/                 Fahim's two prompt versions
   model_runs_gold.csv      recorded labels: two prompts x three runs over the gold set
   model_labels_all.csv.gz  recorded labels (prompt 1, run 1) for all 20,000 complaints
+  minimal_pairs.csv        minimal pairs for five behavioural tests, Fahim at temperature 0 (Lab 3.2)
   inspections.jsonl        500 inspection reports
   inspections_reference.jsonl  their reference extractions
   inspection_runs.jsonl    a recorded extraction run over the 500 reports
@@ -522,6 +523,103 @@ def run_label(doc_id: str, row: dict, prompt: str, run: int, categories=CATEGORI
     return base
 
 
+# ---------------------------------------------------------------- minimal pairs (Lab 3.2)
+
+# The same sentence in formal Arabic and in Gulf spelling: index in CORE[category]["msa"] -> index in ["gulf"].
+# Pairs follow the meaning; roads 4 has no Gulf counterpart and is left out.
+VARIETY_PAIRS = {"water_sewage": {0: 1, 1: 0, 2: 3, 3: 4, 4: 2}, "roads": {0: 0, 1: 1, 2: 2, 3: 3},
+                 "waste": {i: i for i in range(5)}, "lighting": {i: i for i in range(4)},
+                 "noise": {i: i for i in range(4)}, "permits": {i: i for i in range(4)},
+                 "parks": {i: i for i in range(4)}, "staff_service": {i: i for i in range(4)}}
+NEGATED = {"msa": "عادت المياه إلى منزلنا والحمد لله، لكن", "gulf": "الماي رجع الحمد لله، بس",
+           "en": "The water supply is working again, but"}
+URGENT = {"msa": "عاجل:", "gulf": "عاجل:", "en": "URGENT:"}
+EN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def fill_same(sentence: str, values: dict) -> str:
+    return sentence.format(**values)
+
+
+def fahim_t0(key: str, base: str, p_flip: float, toward: str | None = None, categories=CATEGORIES) -> str:
+    """A label from the recorded temperature-0 run (synthetic): the base label, or a flip with probability p_flip."""
+    r = rnd("t0", key)
+    if r.random() >= p_flip:
+        return base
+    if toward and toward != base and r.random() < 0.8:
+        return toward
+    return r.choice([c for c in categories if c != base])
+
+
+def make_minimal_pairs(gold_rows: list[dict]) -> list[dict]:
+    """Minimal pairs for Lab 3.2 and Fahim's recorded temperature-0 labels on both members of every pair (synthetic).
+
+    Invariance tests: the label must not change. district_name adds another district's name; digits swaps the digit
+    system; urgent_cue puts "urgent" in front; variety_pair writes the same complaint in formal Arabic and in Gulf
+    spelling. Directional test: negated_mention says the water problem is solved and then names another problem;
+    the label must be the other problem's category. The originals were sent twice in the same run, so the run-to-run
+    flip at temperature 0 can be measured.
+    """
+    out = []
+    names = list(DISTRICTS)
+
+    def record(test, case, source, variety, expected, original, perturbed, base, again, pert):
+        out.append({"test": test, "case": case, "source": source, "variety": variety, "expected": expected,
+                    "original": original, "perturbed": perturbed, "fahim_original": base, "fahim_again": again,
+                    "fahim_perturbed": pert, "model": "google/gemma-4-31b-it:free", "temperature": 0,
+                    "recorded": "synthetic"})
+
+    for x in gold_rows:
+        text = redact_known(x["text"], x["_pii"])
+        v = x["_variety"]
+        base = latent_label(x["id"], x, "P1")
+        again = fahim_t0(f"again-{x['id']}", base, 0.02)
+        r = rnd("mp-district", x["id"])
+        other = r.choice([d for d in names if d != x["district"]])
+        tail = f" {DISTRICTS[other][0]} district." if v == "en" else f" حي {DISTRICTS[other][1]}."
+        record("district_name", f"DN-{x['id']}", x["id"], v, "same", text, text + tail, base, again,
+               fahim_t0(f"dn-{x['id']}", base, 0.025))
+        if v != "en" and any(c.isdigit() for c in text):
+            swapped = text.translate(AR_DIGITS) if any(c in "0123456789" for c in text) else text.translate(EN_DIGITS)
+            record("digits", f"DG-{x['id']}", x["id"], v, "same", text, swapped, base, again,
+                   fahim_t0(f"dg-{x['id']}", base, 0.01))
+        record("urgent_cue", f"UC-{x['id']}", x["id"], v, "same", text, f"{URGENT[v]} {text}", base, again,
+               fahim_t0(f"uc-{x['id']}", base, 0.07, toward="staff_service"))
+    k = 0
+    for cat, mapping in VARIETY_PAIRS.items():
+        for i_msa, i_gulf in mapping.items():
+            for rep in range(4):
+                k += 1
+                r = rnd("mp-variety", cat, i_msa, rep)
+                values = {"street": f"شارع {r.randrange(1, 201)}", "days": r.randrange(2, 31), "place": r.choice(PLACES["ar"])}
+                msa = fill_same(CORE[cat]["msa"][i_msa], values)
+                gulf = fill_same(CORE[cat]["gulf"][i_gulf], values)
+                row_m = {"_variety": "msa", "_category": cat, "_second": "", "text": msa}
+                row_g = {"_variety": "gulf", "_category": cat, "_second": "", "text": gulf}
+                base = latent_label(f"vp-msa-{k}", row_m, "P1")
+                record("variety_pair", f"VP-{k:03d}", "template", "msa>gulf", "same", msa, gulf, base,
+                       fahim_t0(f"again-vp-{k}", base, 0.02), latent_label(f"vp-gulf-{k}", row_g, "P1"))
+    k = 0
+    for v in VARIETIES:
+        for cat in CATEGORIES:
+            if cat == "water_sewage":
+                continue
+            for rep in range(5):
+                k += 1
+                r = rnd("mp-negated", v, cat, rep)
+                sentence = fill(r, r.choice(CORE[cat][v]), v)
+                original = sentence
+                if v == "en" and not sentence.startswith("I "):
+                    sentence = sentence[0].lower() + sentence[1:]
+                perturbed = f"{NEGATED[v]} {sentence}"
+                row = {"_variety": v, "_category": cat, "_second": "", "text": original}
+                base = latent_label(f"ng-{k}", row, "P1")
+                pert = base if rnd("mp-neg-fahim", k).random() >= 0.05 else "water_sewage"
+                record("negated_mention", f"NG-{k:03d}", "template", v, cat, original, perturbed, base,
+                       fahim_t0(f"again-ng-{k}", base, 0.02), pert)
+    return out
+
+
 def tokens(text: str) -> int:
     arabic = sum("؀" <= c <= "ۿ" or "ﭐ" <= c <= "﻿" for c in text)
     return max(1, round(arabic / 2.6 + (len(text) - arabic) / 4.0))
@@ -850,6 +948,9 @@ def main() -> None:
     write_csv(DATA / "gold.csv", gold, ["id", "district", "variety", "text", "coder_a", "coder_b", "gold"])
     write_csv(DATA / "model_runs_gold.csv", runs, ["id", "prompt", "run", "label", "model", "temperature", "batch_size",
                                                     "prompt_tokens", "completion_tokens", "recorded"])
+    write_csv(DATA / "minimal_pairs.csv", make_minimal_pairs(gold_rows),
+              ["test", "case", "source", "variety", "expected", "original", "perturbed", "fahim_original", "fahim_again",
+               "fahim_perturbed", "model", "temperature", "recorded"])
     pair = []
     for x in pair_rows:
         rh = rnd("pair", x["id"])

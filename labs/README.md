@@ -71,12 +71,12 @@ the labs say where a live call would change a result.
 | 1 | Normalise Arabic text | [`D1_2_normalise.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_2_normalise.ipynb) | 0 |
 | 1 | Find near-duplicates | [`D1_3_near_duplicates.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_3_near_duplicates.ipynb) | 0 |
 | 1 | Redact and measure misses | [`D1_4_redaction.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_4_redaction.ipynb) | 0 |
-| 2 | Agreement with a partner | [`D2_1_agreement.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_agreement.ipynb) | 0 |
+| 2 | Counting with word lists | [`D2_1_word_lists.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_word_lists.ipynb) | 0 |
 | 2 | A character n-gram classifier | [`D2_2_sparse.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_2_sparse.ipynb) | 0 |
 | 2 | An embedding classifier | [`D2_3_embeddings.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_3_embeddings.ipynb) | 25 (embeddings) |
 | 2 | Compare classifiers fairly | [`D2_4_paired_bootstrap.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_4_paired_bootstrap.ipynb) | 0 |
 | 3 | Prompted classification | [`D3_1_prompted.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_1_prompted.ipynb) | 1, stretch 10 |
-| 3 | Ask it twice | [`D3_2_stability.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_stability.ipynb) | stretch 6 |
+| 3 | Testing with minimal pairs | [`D3_2_minimal_pairs.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_minimal_pairs.ipynb) | 0 |
 | 3 | Dialect gaps | [`D3_3_dialect_gaps.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_3_dialect_gaps.ipynb) | 0 |
 | 3 | A good annotator? | [`D3_4_annotator.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_4_annotator.ipynb) | 0 |
 | 4 | Six fields, validated | [`D4_1_extraction.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_1_extraction.ipynb) | about 16, stretch 12 |
@@ -107,9 +107,10 @@ in the complaints are invented: names, phone numbers, identity numbers and email
 | Dialect map | `data/dialect_map.csv` | Gulf spelling variants and their canonical forms (Lab 1.2) |
 | Redaction audit | `data/redaction_audit.csv` | 500 complaints with every personal value marked (Lab 1.4) |
 | Gold set | `data/gold.csv` | 300 redacted complaints: variety, two coders and the adjudicated label |
-| Partner sample | `data/pair40.csv` | 40 redacted complaints with two reference coders (Lab 2.1) |
+| Partner sample | `data/pair40.csv` | 40 redacted complaints with two reference coders (setup check) |
 | Training pool | `data/pool.csv` | 3,000 redacted complaints with the intake team's routing labels (noisy) |
 | Recorded model runs | `data/model_runs_gold.csv`, `data/model_labels_all.csv.gz` | Fahim on the gold set (two prompts, three runs) and on all complaints (**synthetic**) |
+| Minimal pairs | `data/minimal_pairs.csv` | 980 pairs for five behavioural tests, with Fahim's recorded labels at temperature 0 on both members and on the original sent twice (**synthetic**; Lab 3.2) |
 | Inspection reports | `data/inspections.jsonl`, `data/inspections_reference.jsonl`, `data/inspection_runs.jsonl` | 500 reports in Arabic and English, their reference fields and a recorded extraction run (**synthetic**) |
 | Reference results | `data/reference/` | the results the safety nets load, and the paid prices of the default model read on 2026-11-15 |
 | Capstone corpora | `data/capstone/nadwa/`, `data/capstone/raafid/` | two corpora of 2,575 documents each with a brief, a codebook, a 200-document gold set and recorded runs |
@@ -123,6 +124,8 @@ intervals, one cached call to a chat or embedding model with the stand-in, and t
 |---|---|
 | `complaints()`, `gold()`, `pool()`, `runs_gold()`, `labels_all()`, `jsonl(name)` | load the case data |
 | `normalise(text, layers)`, `dialect(text)` | the course's Arabic normalisation rules and the Gulf spelling map |
+| `words(text)`, `listed(text, entries)` | the words of a complaint after normalisation; whether it holds a listed word, with or without a prefix (Lab 2.1) |
+| `minimal_pairs()`, `wilson(k, n)` | the minimal pairs of Lab 3.2; a Wilson 95% interval for a rate |
 | `guess_variety(text)` | English by script, Gulf by marker words, else formal Arabic: measured in Lab 3.3 |
 | `misses(redacted, pii)` | the marked personal values still readable after redaction |
 | `boot_ci(y, p, metric, groups)` | a metric with a 95% bootstrap interval, overall and per group |

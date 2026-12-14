@@ -8,19 +8,21 @@
 # Day 3 · Session 4 (Is the model a good annotator) · 25 min.
 #
 # The senior coder's team codes every complaint of the monthly sample twice. The centre director asks whether Fahim can
-# replace the second coder. You write the criteria **before** looking at the results, apply them to agreement,
-# stability and the dialect gap, and draft the reliability memo that answers her.
+# replace the second coder. You write the criteria **before** looking at the results, apply them to agreement, the
+# dialect gap and the minimal-pair tests of Lab 3.2, with the recorded runs' stability as a supplied fact, and draft
+# the reliability memo that answers her.
 #
 # **AI policy: models are measured here; the memo is yours.**
 #
-# **Reference state.** `data/gold.csv` (two coders and the adjudicated label) and `data/model_runs_gold.csv`
-# (recorded; synthetic). Nothing from earlier labs.
+# **Reference state.** `data/gold.csv` (two coders and the adjudicated label), `data/model_runs_gold.csv`
+# (recorded; synthetic) and the minimal-pair table of Lab 3.2 (`artifacts/day3/minimal_pairs.json`, or the course's
+# reference table when it is missing).
 #
 # **Tasks**
 # - [ ] 1 · Agreement between the two human coders (4')
 # - [ ] 2 · Fahim against each coder and the gold label (6')
 # - [ ] 3 · Write the criteria before looking (4')
-# - [ ] 4 · Apply them: agreement, stability, gaps (6')
+# - [ ] 4 · Apply them: agreement, gaps, minimal pairs and the supplied stability (6')
 # - [ ] 5 · Draft the reliability memo (5')
 # - [ ] ✱ Stretch · Leave one coder out: how often does Fahim agree with the other coder as often as a human does?
 
@@ -52,6 +54,13 @@ runs = U.runs_gold()
 w = runs.pivot_table(index="id", columns=["prompt", "run"], values="label", aggfunc="first")
 w.columns = [f"{p}_r{r}" for p, r in w.columns]
 w = gold.set_index("id").join(w)
+# Supplied: the recorded runs' stability, the share of complaints whose three runs of prompt 1 agree (DS-206's measure).
+STABILITY = round(float(((w.P1_r1 == w.P1_r2) & (w.P1_r1 == w.P1_r3)).mean()), 3)
+mp_file = OUT / "minimal_pairs.json"
+pairs = pd.DataFrame(json.loads(mp_file.read_text(encoding="utf-8"))["table"] if mp_file.exists() else U.reference("d3_mp_table"))
+pairs = pairs[pairs.model == "Fahim"].set_index("test")
+print("supplied: three runs agree on", f"{STABILITY:.1%}", "of gold complaints")
+print(pairs[["kind", "n", "failures", "rate", "low", "high"]].to_string())
 
 # %% [markdown]
 # ## 1 · Agreement between the two human coders (4')
@@ -99,26 +108,29 @@ print(mv.to_string(index=False))
 #
 # ✏️ **Exercise** · Fill `CRITERIA`: the largest allowed shortfall of Fahim's kappa (against the gold label) below
 # the human pair's kappa, in every variety; the smallest share of complaints whose three runs agree; the largest
-# allowed accuracy gap between varieties.
+# allowed accuracy gap between varieties; the largest failure rate allowed on any minimal-pair test.
 
 # %%
 def criteria() -> dict:
     # BEGIN SOLUTION
-    return {"max_kappa_shortfall": 0.05, "min_three_run_agreement": 0.90, "max_accuracy_gap": 0.05}
+    return {"max_kappa_shortfall": 0.05, "min_three_run_agreement": 0.90, "max_accuracy_gap": 0.05,
+            "max_pair_failure": 0.05}
     # END SOLUTION
 
 
 try:
     CRITERIA = criteria()
 except NotImplementedError:
-    CRITERIA = {"max_kappa_shortfall": 0.05, "min_three_run_agreement": 0.90, "max_accuracy_gap": 0.05}
+    CRITERIA = {"max_kappa_shortfall": 0.05, "min_three_run_agreement": 0.90, "max_accuracy_gap": 0.05,
+                "max_pair_failure": 0.05}
     print("↩️  Using the course's criteria.")
 print(CRITERIA)
 
 # %% [markdown]
-# ## 4 · Apply them: agreement, stability, gaps (6')
+# ## 4 · Apply them: agreement, gaps, minimal pairs and the supplied stability (6')
 #
-# ✏️ **Exercise** · Compute each measure and whether it passes.
+# ✏️ **Exercise** · Compute each measure and whether it passes. Stability is the supplied `STABILITY`; the
+# minimal-pair rates are in `pairs`, one row per test.
 
 # %%
 def apply_criteria() -> list[dict]:
@@ -128,11 +140,12 @@ def apply_criteria() -> list[dict]:
         d = w[w.variety == v]
         short = humans[v] - U.kappa(d.P1_r1, d.gold)
         rows.append({"test": f"kappa shortfall, {v}", "value": round(short, 3), "pass": short <= CRITERIA["max_kappa_shortfall"]})
-    agree3 = float(((w.P1_r1 == w.P1_r2) & (w.P1_r1 == w.P1_r3)).mean())
-    rows.append({"test": "three runs agree", "value": round(agree3, 3), "pass": agree3 >= CRITERIA["min_three_run_agreement"]})
+    rows.append({"test": "three runs agree (supplied)", "value": STABILITY, "pass": STABILITY >= CRITERIA["min_three_run_agreement"]})
     acc = {v: U.accuracy(d.gold, d.P1_r1) for v, d in w.groupby("variety")}
     gap = max(acc.values()) - min(acc.values())
     rows.append({"test": "accuracy gap between varieties", "value": round(gap, 3), "pass": gap <= CRITERIA["max_accuracy_gap"]})
+    for t, x in pairs.iterrows():
+        rows.append({"test": f"minimal pairs, {t}", "value": float(x.rate), "pass": bool(x.rate <= CRITERIA["max_pair_failure"])})
     return rows
     # END SOLUTION
 
@@ -146,7 +159,7 @@ print("Fahim can replace the second coder:", replace_ok)
 # ## 5 · Draft the reliability memo (5')
 #
 # ✏️ **Exercise** · Write the memo for the centre director in five short paragraphs: the question; the evidence
-# (agreement, stability, gaps, each with its number); the decision; what the labels **can** still be used for, and
+# (agreement, gaps, minimal pairs and stability, each with its number); the decision; what the labels **can** still be used for, and
 # with what safeguard; the limits (synthetic recorded runs, the size of each group). It is saved to
 # `artifacts/day3/reliability_memo.md` and is the draft of the LO5 evidence.
 
@@ -161,11 +174,13 @@ def memo() -> str:
         f"**Evidence.** On the 300-complaint gold set the two coders reach kappa {humans['all']}; Fahim reaches "
         f"{mv.iloc[0].vs_gold} against the adjudicated label. The shortfall is {r.loc['kappa shortfall, msa', 'value']} "
         f"on formal Arabic, {r.loc['kappa shortfall, gulf', 'value']} on Gulf dialect and "
-        f"{r.loc['kappa shortfall, en', 'value']} on English. Its three runs agree on "
-        f"{r.loc['three runs agree', 'value']:.0%} of complaints; the accuracy gap between varieties is "
-        f"{r.loc['accuracy gap between varieties', 'value']}.",
+        f"{r.loc['kappa shortfall, en', 'value']} on English; the accuracy gap between varieties is "
+        f"{r.loc['accuracy gap between varieties', 'value']}. Rewriting a complaint in Gulf spelling changes its "
+        f"label in {r.loc['minimal pairs, variety_pair', 'value']:.0%} of pairs, and an urgent cue in "
+        f"{r.loc['minimal pairs, urgent_cue', 'value']:.0%}; district names and digits stay near the run-to-run "
+        f"baseline. The recorded runs agree three times out of three on {STABILITY:.0%} of complaints.",
         "**Decision.** Not as a replacement for the second coder: it fails the criteria set in advance on Gulf "
-        "dialect and on stability.",
+        "dialect, on two minimal-pair tests and on stability.",
         "**What the labels can do.** Label all complaints for the monthly counts, provided each count is corrected "
         "with the human gold sample, stratified by variety, and reported with its interval (Lab 4.4).",
         "**Limits.** The model runs in this course are synthetic recordings; the English group has 66 gold "
@@ -217,5 +232,6 @@ except NotImplementedError:
 # 1. The task's own difficulty sets what is achievable: the human pair shows what a second careful reader adds on
 #    these complaints.
 # 2. An estimate can be corrected with a human sample; a per-complaint decision cannot. Day 4 does the correction.
-# 3. The whole test: agreement, stability and gaps on the gold set, with a new version record.
+# 3. The whole test: agreement, gaps and the minimal pairs on the same files, the stability of the new runs, and a
+#    new version record.
 # </details>

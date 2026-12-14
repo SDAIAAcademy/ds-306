@@ -1,0 +1,26 @@
+[
+ {
+  "test": "district_name",
+  "n": 300,
+  "failures": 6,
+  "rate": 0.02,
+  "low": 0.009,
+  "high": 0.043
+ },
+ {
+  "test": "digits",
+  "n": 139,
+  "failures": 0,
+  "rate": 0.0,
+  "low": 0.0,
+  "high": 0.027
+ },
+ {
+  "test": "variety_pair",
+  "n": 136,
+  "failures": 0,
+  "rate": 0.0,
+  "low": 0.0,
+  "high": 0.027
+ }
+]

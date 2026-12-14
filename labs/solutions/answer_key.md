@@ -17,9 +17,10 @@ complaint.
 | complaints | Persian letter forms, diacritics, tatweel, Arabic-Indic digits, repeated letters, Gulf spellings | Lab 1.2 |
 | complaints | 555 exact copies, 369 resubmissions with small edits, and a campaign of 600 near-identical sewage messages in Al-Naseem, 3 to 12 June 2026 | Lab 1.3 |
 | complaints | Phone and identity numbers in both digit systems, with spaces and dashes; names written in running text | Lab 1.4 |
-| gold set | A quarter of complaints are ambiguous (two problems); human agreement drops on them | Lab 2.1 |
+| gold set | A quarter of complaints are ambiguous (two problems): a second sentence about water makes a word list raise a false alarm | Lab 2.1 |
 | pool | 12% of routing labels are wrong, most of them to a neighbouring category | Lab 2.2 |
-| recorded runs | Fahim is less accurate on Gulf dialect, varies between runs, and moves with the wording of the prompt | Labs 3.1 to 3.4 |
+| recorded runs | Fahim is less accurate on Gulf dialect, varies between runs, and moves with the wording of the prompt | Labs 3.1, 3.3, 3.4 |
+| minimal pairs | Fahim changes its label when a formal complaint is rewritten in Gulf spelling and, towards staff service, when "urgent" is added; district names and digits stay near its run-to-run baseline | Lab 3.2 |
 | recorded runs | Gulf sewage complaints about a flooded street read as roads | Lab 3.3 |
 | extraction run | Invented deadlines (28% of reports without one), day and month swapped in dd/mm dates, "no risk" read as a risk, pothole and pavement confused, medium read as low in Arabic, district left empty for some spellings | Labs 4.1, 4.2 |
 | all complaints | Sewage under-counted where Gulf dialect is common; the campaign inflates Al-Naseem | Lab 4.4 |
@@ -37,7 +38,12 @@ complaint.
   7.7% of values are missed, all names (26 of 122, about 15% to 29%).
 
 **Day 2**
-- Lab 2.1: reference coders on pair40, observed agreement 0.750, chance 0.144, kappa 0.708; gold coders kappa 0.829.
+- Lab 2.1: gold water share 64 of 300 (21.3%, 0.171 to 0.263); gold coders kappa 0.829 (supplied). Starter list
+  precision 0.762, recall 0.500 (formal Arabic 0.774 and 1.000, English 0.727 and 1.000, Gulf 0 of 32 flagged);
+  10 false alarms (6 with a second sentence about water, 4 with "دورات المياه"), 32 misses, all Gulf; 70 of 105
+  negated sentences flagged. Grown list (10 words added from the pool) precision 0.831, recall 1.000, Gulf 0.914 and
+  1.000; 105 of 105 negated sentences flagged. Share flagged on gold: starter 0.140, grown 0.257. Per 10,000
+  residents: Al-Naseem 23.1 starter, 61.7 grown; Al-Khalij 26.7 and 32.5. Stretch: the negation rule leaves 2 of 105.
 - Lab 2.2: accuracy 0.930 [0.900, 0.957], macro F1 0.917.
 - Lab 2.3 (stand-in vectors): accuracy 0.893 [0.857, 0.927], 25 requests.
 - Lab 2.4: paired difference +0.037 [−0.003, +0.073]; interval width unpaired 0.093, paired 0.077.
@@ -45,11 +51,15 @@ complaint.
 **Day 3**
 - Lab 3.1: accuracy 0.810 [0.763, 0.853]; formal Arabic 0.868, Gulf 0.733, English 0.848; USD 0.027 per 1,000 on
   the paid endpoint.
-- Lab 3.2: flip rate 0.197; run kappas 0.840, 0.864, 0.837; labels changing 13.7% between runs, 31.3% between
-  prompts; majority of three 0.850.
+- Lab 3.2: Fahim's baseline (same text twice, temperature 0) 9 of 472, 1.9% [1.0%, 3.6%]. Sparse invariance:
+  district name 6 of 300 (2.0%), digits 0 of 139, variety pair 0 of 136. Fahim invariance: district name 5 of 300
+  (1.7%), digits 6 of 139 (4.3%), variety pair 38 of 136 (27.9% [21.1%, 36.0%]). Directional: negated mention,
+  sparse label 0 of 105 but water probability up by more than 0.10 in 22 (21.0%), Fahim 4 of 105 (3.8%) moved to
+  water; urgent cue, sparse 2 of 300, Fahim 21 of 300 (7.0%), 15 of them to staff service.
 - Lab 3.3: gap +0.135 [+0.025, +0.236]; 9 of 32 Gulf sewage complaints labelled roads; variety guess agrees on 95.7%;
   expected sewage recall from 0.752 (Al-Naseem) to 0.910 (Al-Khalij).
-- Lab 3.4: Fahim fails on Gulf (shortfall 0.187), on stability (80.3%) and on the gap (0.135).
+- Lab 3.4: Fahim fails on Gulf (shortfall 0.187), on the gap (0.135), on two minimal-pair tests (variety pair
+  0.279, urgent cue 0.070) and on the supplied stability (80.3% of complaints with three agreeing runs).
 
 **Day 4**
 - Lab 4.1: 47 of 177 reports without a deadline got one (26.6%); the grounding rule catches all 47; all six fields

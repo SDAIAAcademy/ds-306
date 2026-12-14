@@ -184,12 +184,26 @@ def normalise(text: str, layers: list[str] | None = None) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+_DIALECT_RULES: list | None = None
+
+
+def _compiled(rules: pd.DataFrame) -> list:
+    return [(re.compile(rf"(?<!\S){re.escape(normalise(v))}(?!\S)"), normalise(c))
+            for v, c in zip(rules.variant, rules.canonical)]
+
+
 def dialect(text: str, rules: pd.DataFrame | None = None) -> str:
     """Collapses letters repeated three times or more, then applies the course's Gulf spelling map."""
-    rules = pd.read_csv(DATA / "dialect_map.csv") if rules is None else rules
+    global _DIALECT_RULES
+    if rules is None:  # the course's map, read and compiled once
+        if _DIALECT_RULES is None:
+            _DIALECT_RULES = _compiled(pd.read_csv(DATA / "dialect_map.csv"))
+        compiled = _DIALECT_RULES
+    else:
+        compiled = _compiled(rules)
     t = re.sub(r"(.)\1{2,}", r"\1", text)
-    for v, c in zip(rules.variant, rules.canonical):
-        t = re.sub(rf"(?<!\S){re.escape(normalise(v))}(?!\S)", normalise(c), t)
+    for pattern, canonical in compiled:
+        t = pattern.sub(canonical, t)
     return t
 
 
@@ -219,6 +233,37 @@ def guess_variety(text: str) -> str:
         return "en"
     words = set(tokens(dialect(normalise(text))))
     return "gulf" if words & {normalise(w) for w in GULF_MARKERS} else "msa"
+
+
+# ---------- word lists (Lab 2.1) and minimal pairs (Lab 3.2) ----------
+
+PREFIXES = ("", "ال", "وال", "بال", "فال", "لل", "و", "ب", "ف", "ل")
+
+
+def words(text: str) -> list[str]:
+    """The words of a complaint after the Day 1 normalisation and dialect map: letters only, lower case."""
+    return re.findall(r"[^\W\d_]+", dialect(normalise(text)).lower())
+
+
+def listed(text: str, entries: list[str]) -> bool:
+    """True when the text holds a listed word, alone or after the article and the one-letter prefixes و ب ف ل."""
+    ws = set(words(text))
+    return any(p + normalise(e).lower() in ws for e in entries for p in PREFIXES)
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """The Wilson 95% interval for k events in n trials (a flip rate, a miss rate)."""
+    if n == 0:
+        return (float("nan"), float("nan"))
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return (round(float(max(0.0, centre - half)), 3), round(float(min(1.0, centre + half)), 3))
+
+
+def minimal_pairs() -> pd.DataFrame:
+    """Minimal pairs over the gold set and templates, with Fahim's recorded temperature-0 labels (synthetic)."""
+    return pd.read_csv(DATA / "minimal_pairs.csv")
 
 
 PII_TAGS = {"phone": "[PHONE]", "national_id": "[ID]", "email": "[EMAIL]", "name": "[NAME]"}
