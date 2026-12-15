@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027.2.1 (15 December 2026)
+
+- Day 1, session 4: the notes of `miss-rate`, the first use of the Wilson interval, now say that DS-309 teaches it and why it suits a proportion (it stays inside 0 to 1 and keeps its coverage with small counts). The interval is used here as a tool; DS-309 is not a prerequisite.
+
 ## 2027.2.0 (14 December 2026)
 
 Alignment with the Data Science track: each concept has one owning course, and this course recalls the others.
