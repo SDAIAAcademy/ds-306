@@ -219,4 +219,4 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 
 SDAIA Academy · Data Science Track · Text and Unstructured Data for Data Science
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit ae6f8f7
+Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit ae6f8f7
