@@ -95,9 +95,9 @@ except NotImplementedError:
     def jaccard(a, b):
         return len(a & b) / len(a | b) if a | b else 0.0
 
-naseem = c[(c.district == "al_naseem") & c.text.str.contains("شارع (?:12|١٢) (?:عند|جنب) المدرسة")].text.iloc[[0, 5]].tolist()
+campaign_pair = c[(c.district == "D-05") & c.text.str.contains("شارع (?:12|١٢) (?:عند|جنب) المدرسة")].text.iloc[[0, 5]].tolist()
 other = c.text.iloc[[10, 11]].tolist()
-for a, b in [naseem, other]:
+for a, b in [campaign_pair, other]:
     print(round(jaccard(shingles(a), shingles(b)), 2), "|", a[:60], "||", b[:60])
 
 # %% [markdown]
@@ -135,8 +135,8 @@ except NotImplementedError:
     for i, s in enumerate(sets):
         h = np.fromiter((zlib.crc32(x.encode("utf-8")) % P for x in s), dtype=np.int64, count=len(s))
         sig[i] = ((np.outer(h, A) + B) % P).min(axis=0)
-i, j = c.index[c.text.isin(naseem)][:2]
-print("estimated similarity of the two Al-Naseem messages:", round(float((sig[i] == sig[j]).mean()), 2))
+i, j = c.index[c.text.isin(campaign_pair)][:2]
+print("estimated similarity of the two District D-05 messages:", round(float((sig[i] == sig[j]).mean()), 2))
 
 # %% [markdown]
 # ## 3 · Bands: candidate pairs, then the true similarity (6')

@@ -23,11 +23,11 @@
   "model": "prompted",
   "kind": "INV",
   "test": "digits",
-  "n": 139,
+  "n": 142,
   "failures": 6,
-  "rate": 0.043,
+  "rate": 0.042,
   "low": 0.02,
-  "high": 0.091
+  "high": 0.089
  },
  {
   "model": "prompted",
@@ -64,30 +64,30 @@
   "kind": "DIR",
   "test": "urgent_cue",
   "n": 300,
-  "failures": 2,
-  "rate": 0.007,
-  "low": 0.002,
-  "high": 0.024
+  "failures": 0,
+  "rate": 0.0,
+  "low": 0.0,
+  "high": 0.013
  },
  {
   "model": "sparse",
   "kind": "INV",
   "test": "digits",
-  "n": 139,
+  "n": 142,
   "failures": 0,
   "rate": 0.0,
   "low": 0.0,
-  "high": 0.027
+  "high": 0.026
  },
  {
   "model": "sparse",
   "kind": "INV",
   "test": "district_name",
   "n": 300,
-  "failures": 6,
-  "rate": 0.02,
-  "low": 0.009,
-  "high": 0.043
+  "failures": 3,
+  "rate": 0.01,
+  "low": 0.003,
+  "high": 0.029
  },
  {
   "model": "sparse",

@@ -161,7 +161,7 @@ for rid in ("IR-0001", "IR-0002", "IR-0005"):
 #    and the number of requests.
 
 # %%
-BROKEN = ('{"district": "Al Marwa", "inspection_date": "07/06/2026", "defect_type": "illegal_dumping", '
+BROKEN = ('{"district": "Dist. D-04", "inspection_date": "07/06/2026", "defect_type": "illegal_dumping", '
           '"severity": "Minor", "hazard_to_public": false, "repair_deadline_days": 30}')
 
 

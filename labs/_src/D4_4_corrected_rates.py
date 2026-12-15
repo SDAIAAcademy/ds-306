@@ -24,7 +24,7 @@
 # - [ ] 3 · Corrected rates per district (6')
 # - [ ] 4 · Bootstrap intervals (5')
 # - [ ] 5 · Choose the capstone corpus (3')
-# - [ ] ✱ Stretch · What does the campaign do to Al-Naseem's rate, with and without it?
+# - [ ] ✱ Stretch · What does the campaign do to District D-05's rate, with and without it?
 
 # %%
 import os, sys, subprocess
@@ -152,7 +152,7 @@ print(rates.sort_values("gulf_share", ascending=False).to_string())
 # The 20,000 complaints are all the complaints received, a census, so the counts carry no sampling error. The
 # correction does: it comes from 300 complaints. ✏️ **Exercise** · Resample the gold set **within each variety**
 # 2,000 times, recompute the rectifiers and the corrected rates, and give the 95% interval of each district's rate.
-# Does the gap between Al-Naseem and Al-Khalij survive?
+# Does the gap between District D-05 and District D-06 survive?
 
 # %%
 def intervals(n: int, seed: int = 306) -> pd.DataFrame:
@@ -193,8 +193,8 @@ if truth_file.exists():
     print(cmp.sort_values("true_rate", ascending=False).to_string())
     print(f"\nmean absolute error: naive {abs(cmp.naive_rate - cmp.true_rate).mean():.1f}, corrected "
           f"{abs(cmp.corrected_rate - cmp.true_rate).mean():.1f} per 10,000 | intervals covering the truth: {int(cmp.covered.sum())} of 12")
-    gap = {k: round(float(cmp.loc["al_naseem", k] - cmp.loc["al_khalij", k]), 1) for k in ("naive_rate", "corrected_rate", "true_rate")}
-    print("Al-Naseem minus Al-Khalij:", gap)
+    gap = {k: round(float(cmp.loc["D-05", k] - cmp.loc["D-06", k]), 1) for k in ("naive_rate", "corrected_rate", "true_rate")}
+    print("District D-05 minus District D-06:", gap)
     U.keep("d4_truth_check", {"mae_naive": round(abs(cmp.naive_rate - cmp.true_rate).mean(), 1),
                               "mae_corrected": round(abs(cmp.corrected_rate - cmp.true_rate).mean(), 1),
                               "covered": int(cmp.covered.sum()), "gap": gap})
@@ -235,9 +235,9 @@ VERSION = {"labels": "model_labels_all.csv.gz (prompted labeller, P1 run 1, reco
 print(mine)
 
 # %% [markdown]
-# ## ✱ Stretch · The campaign and Al-Naseem
+# ## ✱ Stretch · The campaign and District D-05
 #
-# Lab 1.3 set 582 campaign messages aside as one issue. Recompute Al-Naseem's naive and corrected rates with them
+# Lab 1.3 set 582 campaign messages aside as one issue. Recompute District D-05's naive and corrected rates with them
 # counted as separate complaints. How much of the published rate would one organised campaign be?
 
 # %%
@@ -248,10 +248,10 @@ def stretch():
     adj = cells_c["sum"] - cells_c["size"] * cells_c.index.get_level_values("variety").map(delta).to_numpy()
     n = adj.groupby("district").sum()
     naive_c = with_c[with_c.label == TARGET].groupby("district").size()
-    p = pop["al_naseem"]
-    print(f"Al-Naseem, campaign as one issue: naive {rates.loc['al_naseem', 'naive_rate']}, corrected "
-          f"{rates.loc['al_naseem', 'corrected_rate']} | campaign counted: naive {naive_c['al_naseem'] / p * 10000:.1f}, "
-          f"corrected {n['al_naseem'] / p * 10000:.1f} per 10,000")
+    p = pop["D-05"]
+    print(f"District D-05, campaign as one issue: naive {rates.loc['D-05', 'naive_rate']}, corrected "
+          f"{rates.loc['D-05', 'corrected_rate']} | campaign counted: naive {naive_c['D-05'] / p * 10000:.1f}, "
+          f"corrected {n['D-05'] / p * 10000:.1f} per 10,000")
     # END SOLUTION
 
 

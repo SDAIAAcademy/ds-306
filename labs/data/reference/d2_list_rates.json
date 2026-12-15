@@ -6,62 +6,62 @@
  },
  "per_10000": [
   {
-   "district": "al_nuzha",
+   "district": "D-01",
    "starter": 26.8,
    "grown": 37.9
   },
   {
-   "district": "al_rawabi",
+   "district": "D-02",
    "starter": 30.1,
    "grown": 43.8
   },
   {
-   "district": "al_safa",
+   "district": "D-03",
    "starter": 28.0,
    "grown": 38.0
   },
   {
-   "district": "al_marwa",
+   "district": "D-04",
    "starter": 29.8,
    "grown": 41.1
   },
   {
-   "district": "al_naseem",
+   "district": "D-05",
    "starter": 23.1,
    "grown": 61.7
   },
   {
-   "district": "al_khalij",
+   "district": "D-06",
    "starter": 26.7,
    "grown": 32.5
   },
   {
-   "district": "al_wurud",
+   "district": "D-07",
    "starter": 26.1,
    "grown": 36.7
   },
   {
-   "district": "al_shati",
+   "district": "D-08",
    "starter": 25.7,
    "grown": 30.0
   },
   {
-   "district": "al_jazira",
+   "district": "D-09",
    "starter": 19.9,
    "grown": 51.5
   },
   {
-   "district": "al_faisaliya",
+   "district": "D-10",
    "starter": 29.0,
    "grown": 39.9
   },
   {
-   "district": "al_aziziya",
+   "district": "D-11",
    "starter": 29.1,
    "grown": 42.3
   },
   {
-   "district": "al_salam",
+   "district": "D-12",
    "starter": 22.9,
    "grown": 48.6
   }

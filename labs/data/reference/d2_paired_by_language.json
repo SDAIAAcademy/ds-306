@@ -9,15 +9,15 @@
  {
   "variety": "gulf",
   "n": 120,
-  "difference": 0.033,
-  "low": -0.017,
-  "high": 0.092
+  "difference": 0.025,
+  "low": -0.025,
+  "high": 0.083
  },
  {
   "variety": "msa",
   "n": 114,
-  "difference": 0.035,
-  "low": -0.026,
-  "high": 0.096
+  "difference": 0.044,
+  "low": -0.018,
+  "high": 0.105
  }
 ]

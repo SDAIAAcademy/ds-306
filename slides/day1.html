@@ -224,9 +224,9 @@ unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True</code></pre>
     <div class="row"><span>marks</span><div class="bar c-coral" style="--w:85%"></div><span class="val">−2,488</span></div>
     <div class="row"><span>alef</span><div class="bar c-purple" style="--w:1.1%"></div><span class="val">−33</span></div>
     <div class="row"><span>yeh_teh</span><div class="bar c-amber" style="--w:2.3%"></div><span class="val">−68</span></div>
-    <div class="row"><span>digits</span><div class="bar c-green" style="--w:35%"></div><span class="val">−1,018</span></div>
+    <div class="row"><span>digits</span><div class="bar c-green" style="--w:35%"></div><span class="val">−1,027</span></div>
   </div>
-  <p class="small mt">Distinct tokens over the Arabic complaints: 14,158 raw, 7,271 after all six layers.</p>
+  <p class="small mt">Distinct tokens over the Arabic complaints: 14,166 raw, 7,270 after all six layers.</p>
   <aside class="notes"><p>From Lab 1.2. The alef and yeh_teh layers remove few distinct tokens here because both spellings of most words already occur; what they change is how often each token is counted. Ask why digits remove so many: every street number in two digit systems was two tokens.</p></aside>
 </section>
 
@@ -256,7 +256,7 @@ unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True</code></pre>
     <tr><td>شنو, ويش</td><td>وش</td><td>what</td></tr>
     <tr><td>واااايد</td><td>وايد</td><td>a lot (letters repeated three times or more)</td></tr>
   </table>
-  <p class="small mt-s">Lab 1.2: the stretched letters fired in 872 complaints; the map took the vocabulary from 7,271 to 7,212.</p>
+  <p class="small mt-s">Lab 1.2: the stretched letters fired in 872 complaints; the map took the vocabulary from 7,270 to 7,206.</p>
   <div class="callout note mt"><b>Why not translate?</b> وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.</div>
   <aside class="notes"><p>The map in data/dialect_map.csv is the course's own: sixteen rules, each with its meaning. The point to stress is the callout: the dialect is a property of the writer and a group in the analysis. Day 3 asks whether the prompted labeller labels Gulf complaints as well as formal ones; translating them away would make that impossible to see.</p></aside>
 </section>
@@ -353,8 +353,8 @@ unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True</code></pre>
     </ul>
     <table class="t small">
       <tr><th>Step</th><th class="num">Pairs</th></tr>
-      <tr><td>Candidates from the bands</td><td class="num">102,222</td></tr>
-      <tr class="hl"><td>Confirmed</td><td class="num">10,957</td></tr>
+      <tr><td>Candidates from the bands</td><td class="num">102,421</td></tr>
+      <tr class="hl"><td>Confirmed</td><td class="num">10,976</td></tr>
     </table>
   </div>
   <aside class="notes"><p>From Lab 1.3. Without blocking and the window, the first version of this lab chained more than 5,000 unrelated complaints into one group: formulaic text is the norm in complaints. The metadata is part of the definition of a duplicate, not a speed trick.</p></aside>
@@ -362,13 +362,13 @@ unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True</code></pre>
 
 <section class="slide" id="keep-rule" data-lo="LO1">
   <div class="kicker">Lab 1.3, step 4</div>
-  <h2>The keep rule removes 1,000 messages and flags 582 as one campaign</h2>
+  <h2>The keep rule removes 998 messages and flags 582 as one campaign</h2>
   <table class="t">
     <tr><th>Group</th><th>Rule</th><th class="num">Messages</th></tr>
-    <tr><td>Fewer than 20 members</td><td>Keep the earliest; the others are copies</td><td class="num">1,000 removed</td></tr>
+    <tr><td>Fewer than 20 members</td><td>Keep the earliest; the others are copies</td><td class="num">998 removed</td></tr>
     <tr class="hl"><td>20 members or more</td><td>Keep all, flag <code>campaign</code></td><td class="num">582 flagged</td></tr>
   </table>
-  <p class="small mt-s">All 582 flagged messages are from Al-Naseem, sent in ten days of June, about one sewer on Street 12.</p>
+  <p class="small mt-s">All 582 flagged messages are from District D-05, sent in ten days of June, about one sewer on Street 12.</p>
   <aside class="notes"><p>From Lab 1.3. The campaign carries over to Day 4: a rate per message counts 582 residents; a rate per issue counts one. Neither is wrong; the report says which one it gives.</p></aside>
 </section>
 

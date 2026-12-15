@@ -110,7 +110,7 @@ in the complaints are invented: names, phone numbers, identity numbers and email
 | Partner sample | `data/pair40.csv` | 40 redacted complaints with two reference coders (setup check) |
 | Training pool | `data/pool.csv` | 3,000 redacted complaints with the intake team's routing labels (noisy) |
 | Recorded model runs | `data/model_runs_gold.csv`, `data/model_labels_all.csv.gz` | The prompted labeller on the gold set (two prompts, three runs) and on all complaints (**synthetic**) |
-| Minimal pairs | `data/minimal_pairs.csv` | 980 pairs for five behavioural tests, with the prompted labeller's recorded labels at temperature 0 on both members and on the original sent twice (**synthetic**; Lab 3.2) |
+| Minimal pairs | `data/minimal_pairs.csv` | 983 pairs for five behavioural tests, with the prompted labeller's recorded labels at temperature 0 on both members and on the original sent twice (**synthetic**; Lab 3.2) |
 | Inspection reports | `data/inspections.jsonl`, `data/inspections_reference.jsonl`, `data/inspection_runs.jsonl` | 500 reports in Arabic and English, their reference fields and a recorded extraction run (**synthetic**) |
 | Reference results | `data/reference/` | the results the safety nets load, and the paid prices of the default model read on 2026-11-15 |
 | Capstone corpora | `data/capstone/libraries/`, `data/capstone/social_support/` | two corpora of 2,575 documents each (a public libraries network and a social support office, both fictional) with a brief, a codebook, a 200-document gold set and recorded runs |

@@ -125,7 +125,7 @@
     <tr><td><span class="ar">مويه</span> (water)</td><td class="num">124</td><td class="num">28</td><td>keep</td></tr>
   </table>
   <p class="small mt-s">Never take words from the gold set: it is the test. Ten words were kept from the top 25.</p>
-  <aside class="notes"><p>From the candidates() table of Lab 2.1: words ranked by their share in complaints the intake team routed to water over their share elsewhere, among words in at least 20 water complaints. The ranking is a suggestion. The top word belongs to the Al-Naseem campaign, which repeats the same sentence hundreds of times.</p></aside>
+  <aside class="notes"><p>From the candidates() table of Lab 2.1: words ranked by their share in complaints the intake team routed to water over their share elsewhere, among words in at least 20 water complaints. The ranking is a suggestion. The top word belongs to the District D-05 campaign, which repeats the same sentence hundreds of times.</p></aside>
 </section>
 
 <section class="slide" id="grown-scores" data-lo="LO2">
@@ -154,13 +154,13 @@
     </table>
     <table class="t small">
       <tr><th>Per 10,000 residents</th><th class="num">Starter</th><th class="num">Grown</th></tr>
-      <tr class="hl"><td>Al-Naseem</td><td class="num">23.1</td><td class="num">61.7</td></tr>
-      <tr><td>Al-Jazira</td><td class="num">19.9</td><td class="num">51.5</td></tr>
-      <tr><td>Al-Khalij</td><td class="num">26.7</td><td class="num">32.5</td></tr>
-      <tr><td>Al-Shati</td><td class="num">25.7</td><td class="num">30.0</td></tr>
+      <tr class="hl"><td>District D-05</td><td class="num">23.1</td><td class="num">61.7</td></tr>
+      <tr><td>District D-09</td><td class="num">19.9</td><td class="num">51.5</td></tr>
+      <tr><td>District D-06</td><td class="num">26.7</td><td class="num">32.5</td></tr>
+      <tr><td>District D-08</td><td class="num">25.7</td><td class="num">30.0</td></tr>
     </table>
   </div>
-  <p class="small mt-s">The starter list puts Al-Naseem below Al-Khalij. The grown list reverses the order, and over-counts.</p>
+  <p class="small mt-s">The starter list puts District D-05 below District D-06. The grown list reverses the order, and over-counts.</p>
   <aside class="notes"><p>From Lab 2.1, on all counted complaints (copies removed, the campaign set aside). The gold share has a 95% interval of 0.171 to 0.263, so the grown list's 0.257 looks fine overall while it counts every second sentence about water. On Day 4 the corrected rates for the same districts come from model labels and the gold set; keep these columns for comparison.</p></aside>
 </section>
 
@@ -221,7 +221,7 @@
 X_pool = vec.fit_transform(prep(pool.text))   # fit on the pool only
 X_gold = vec.transform(prep(gold.text))
 model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</code></pre>
-  <p class="small mt-s">8,564 features; trained and scored in 6.4 seconds on a laptop.</p>
+  <p class="small mt-s">8,384 features; trained and scored in 6.4 seconds on a laptop.</p>
   <aside class="notes"><p>Point at "fit on the pool only": fitting the vectoriser on the gold set lets the test vocabulary into training. The 6.4 seconds is from the course's run on an ordinary laptop processor. Sources: scikit-learn, TfidfVectorizer.</p></aside>
 </section>
 
@@ -367,9 +367,9 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
   <h2>The stand-in classifier is right on 89% of the gold set</h2>
   <table class="t">
     <tr><th>Gold complaints</th><th class="num">n</th><th class="num">Accuracy</th><th class="num">95% interval</th></tr>
-    <tr class="hl"><td>All</td><td class="num">300</td><td class="num">0.893</td><td class="num">0.857 to 0.927</td></tr>
-    <tr><td>Modern Standard Arabic</td><td class="num">114</td><td class="num">0.886</td><td class="num">0.825 to 0.939</td></tr>
-    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num">0.908</td><td class="num">0.858 to 0.958</td></tr>
+    <tr class="hl"><td>All</td><td class="num">300</td><td class="num">0.893</td><td class="num">0.860 to 0.927</td></tr>
+    <tr><td>Modern Standard Arabic</td><td class="num">114</td><td class="num">0.877</td><td class="num">0.816 to 0.930</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num">0.917</td><td class="num">0.867 to 0.967</td></tr>
     <tr><td>English</td><td class="num">66</td><td class="num">0.879</td><td class="num">0.788 to 0.955</td></tr>
   </table>
   <p class="small mt-s">Trained on 1,280 pool complaints, a little under half the sparse model's 3,000.</p>
@@ -443,8 +443,8 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
   <pre class="code" data-file="lab 2.4"><code class="language-python">diff = ok_sparse - ok_embed            # one value per complaint: -1, 0 or 1
 means = [diff[rng.integers(0, 300, 300)].mean() for _ in range(2000)]
 low, high = np.percentile(means, [2.5, 97.5])</code></pre>
-  <div class="stat center mt"><div class="big">+0.037</div><div class="lbl">sparse minus embedding, 95% interval −0.003 to +0.073</div></div>
-  <aside class="notes"><p>From Lab 2.4. The interval just reaches zero: the gold set leans towards the sparse model but cannot rule out no difference. Read it aloud that way, not as "not significant, so equal".</p></aside>
+  <div class="stat center mt"><div class="big">+0.037</div><div class="lbl">sparse minus embedding, 95% interval 0.000 to +0.073</div></div>
+  <aside class="notes"><p>From Lab 2.4. The interval's lower end is exactly zero: the gold set leans towards the sparse model but cannot rule out no difference. Read it aloud that way, not as "not significant, so equal".</p></aside>
 </section>
 
 <section class="slide" id="paired-by-language" data-lo="LO2">
@@ -452,8 +452,8 @@ low, high = np.percentile(means, [2.5, 97.5])</code></pre>
   <h2>By language, every interval crosses zero</h2>
   <table class="t">
     <tr><th>Variety</th><th class="num">n</th><th class="num">Sparse minus embedding</th><th class="num">95% interval</th></tr>
-    <tr><td>Modern Standard Arabic</td><td class="num">114</td><td class="num">+0.035</td><td class="num">−0.026 to +0.096</td></tr>
-    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num">+0.033</td><td class="num">−0.017 to +0.092</td></tr>
+    <tr><td>Modern Standard Arabic</td><td class="num">114</td><td class="num">+0.044</td><td class="num">−0.018 to +0.105</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num">+0.025</td><td class="num">−0.025 to +0.083</td></tr>
     <tr><td>English</td><td class="num">66</td><td class="num">+0.045</td><td class="num">−0.030 to +0.121</td></tr>
   </table>
   <p class="small mt-s">The same direction in all three; no variety where the gold set can separate them.</p>
@@ -464,8 +464,8 @@ low, high = np.percentile(means, [2.5, 97.5])</code></pre>
   <div class="kicker">Lab 2.4, stretch</div>
   <h2>Pairing narrows the interval because hard complaints are hard for both</h2>
   <div class="bars">
-    <div class="row"><span>Unpaired</span><div class="bar c-coral" style="--w:100%"></div><span class="val">0.093 wide</span></div>
-    <div class="row"><span>Paired</span><div class="bar c-teal" style="--w:83%"></div><span class="val">0.077 wide</span></div>
+    <div class="row"><span>Unpaired</span><div class="bar c-coral" style="--w:100%"></div><span class="val">0.090 wide</span></div>
+    <div class="row"><span>Paired</span><div class="bar c-teal" style="--w:81%"></div><span class="val">0.073 wide</span></div>
   </div>
   <p class="small mt">Resampling the two columns independently counts the shared difficulty of each complaint twice.</p>
   <aside class="notes"><p>From the stretch of Lab 2.4. The gain here is modest because both classifiers are right on most complaints; it grows when two models share many errors, as two prompts of one language model will on Day 3.</p></aside>
@@ -486,16 +486,16 @@ low, high = np.percentile(means, [2.5, 97.5])</code></pre>
 
 <section class="slide" id="check-paired" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
-  <h2>How do you read +0.037 with an interval of −0.003 to +0.073?</h2>
+  <h2>How do you read +0.037 with an interval of 0.000 to +0.073?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The paired difference in gold accuracy, sparse minus embedding, is +0.037 with a 95% interval from −0.003 to +0.073. Which sentence belongs in the report?</p>
+    <p class="lead">The paired difference in gold accuracy, sparse minus embedding, is +0.037 with a 95% interval from 0.000 to +0.073. Which sentence belongs in the report?</p>
     <div class="opts">
       <div class="opt" data-why="Reads an interval that touches zero as proof of equality: absence of evidence is not evidence of no difference">The two classifiers perform the same</div>
       <div class="opt" data-ok>The sparse classifier is probably better by up to seven points, but a difference of zero cannot be ruled out</div>
       <div class="opt" data-why="Ignores the interval entirely and reports the point estimate as certain">The sparse classifier is 3.7 points better</div>
       <div class="opt" data-why="Thinks a slightly negative bound makes the embedding model better: the interval is mostly positive">The embedding classifier may be the better one, since the interval is negative</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The interval states the range of differences the gold set allows: mostly in favour of the sparse model, zero just inside.</div>
+    <div class="callout tip why"><b>Why.</b> The interval states the range of differences the gold set allows: mostly in favour of the sparse model, zero at its lower end.</div>
   </div>
   <aside class="notes"><p>Answer: the second option. Spend a minute on the first option: "same performance" is the most common misreading in written reports.</p></aside>
 </section>

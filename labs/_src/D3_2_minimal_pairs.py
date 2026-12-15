@@ -15,7 +15,7 @@
 #
 # **AI policy: models are measured here.**
 #
-# **Reference state.** `data/minimal_pairs.csv`: 980 pairs with the prompted labeller's labels at temperature 0 on both members,
+# **Reference state.** `data/minimal_pairs.csv`: 983 pairs with the prompted labeller's labels at temperature 0 on both members,
 # and on the original asked a second time (recorded; synthetic). `data/pool.csv` to retrain the sparse classifier
 # (about half a minute). Nothing from earlier labs.
 #

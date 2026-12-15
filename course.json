@@ -768,7 +768,7 @@
                 "minutes": 3
               }
             ],
-            "stretch": "What does the campaign do to Al-Naseem's rate, with and without it?"
+            "stretch": "What does the campaign do to District D-05's rate, with and without it?"
           },
           "summary": "A complaint rate from model labels, corrected with the human sample, with intervals"
         }

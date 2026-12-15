@@ -36,7 +36,7 @@
  },
  {
   "test": "minimal pairs, digits",
-  "value": 0.043,
+  "value": 0.042,
   "pass": true
  },
  {

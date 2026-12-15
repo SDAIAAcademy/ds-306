@@ -10,12 +10,12 @@
  },
  {
   "test": "digits",
-  "n": 139,
+  "n": 142,
   "failures": 6,
-  "rate": 0.043,
+  "rate": 0.042,
   "low": 0.02,
-  "high": 0.091,
-  "above_baseline": 0.024
+  "high": 0.089,
+  "above_baseline": 0.023
  },
  {
   "test": "variety_pair",

@@ -2,18 +2,18 @@
  {
   "test": "district_name",
   "n": 300,
-  "failures": 6,
-  "rate": 0.02,
-  "low": 0.009,
-  "high": 0.043
+  "failures": 3,
+  "rate": 0.01,
+  "low": 0.003,
+  "high": 0.029
  },
  {
   "test": "digits",
-  "n": 139,
+  "n": 142,
   "failures": 0,
   "rate": 0.0,
   "low": 0.0,
-  "high": 0.027
+  "high": 0.026
  },
  {
   "test": "variety_pair",

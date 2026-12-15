@@ -13,7 +13,7 @@ real runs with the labs' live cells and compare.
 What it writes into data/ (the answer key for trainers is solutions/answer_key.md):
 
   complaints.csv.gz        20,000 raw complaints (with personal data, as received)
-  districts.csv            12 districts with population and names
+  districts.csv            12 districts with population and coded labels
   codebook.md              the eight categories, as the centre's intake team defines them
   dialect_map.csv          course-provided spelling rules for Gulf dialect
   redaction_audit.csv      500 complaints whose personal data a person marked (Lab 1.4)
@@ -60,20 +60,21 @@ CATEGORY_NAMES = {
 }
 VARIETIES = ["msa", "gulf", "en"]
 
-# key: (English name, Arabic name, population, variety mix msa/gulf/en, share of water and sewage)
+# key: (English label, Arabic label, population, variety mix msa/gulf/en, share of water and sewage). The districts
+# of the fictional city carry coded labels, not names.
 DISTRICTS = {
-    "al_nuzha": ("Al-Nuzha", "النزهة", 96_000, (0.50, 0.30, 0.20), 0.16),
-    "al_rawabi": ("Al-Rawabi", "الروابي", 74_000, (0.45, 0.35, 0.20), 0.17),
-    "al_safa": ("Al-Safa", "الصفا", 118_000, (0.50, 0.30, 0.20), 0.15),
-    "al_marwa": ("Al-Marwa", "المروة", 61_000, (0.45, 0.35, 0.20), 0.18),
-    "al_naseem": ("Al-Naseem", "النسيم", 88_000, (0.25, 0.65, 0.10), 0.27),
-    "al_khalij": ("Al-Khalij", "الخليج", 52_000, (0.35, 0.15, 0.50), 0.13),
-    "al_wurud": ("Al-Wurud", "الورود", 69_000, (0.50, 0.30, 0.20), 0.16),
-    "al_shati": ("Al-Shati", "الشاطئ", 47_000, (0.35, 0.20, 0.45), 0.12),
-    "al_jazira": ("Al-Jazira", "الجزيرة", 103_000, (0.30, 0.60, 0.10), 0.25),
-    "al_faisaliya": ("Al-Faisaliya", "الفيصلية", 132_000, (0.50, 0.30, 0.20), 0.17),
-    "al_aziziya": ("Al-Aziziya", "العزيزية", 79_000, (0.45, 0.35, 0.20), 0.18),
-    "al_salam": ("Al-Salam", "السلام", 58_000, (0.30, 0.55, 0.15), 0.23),
+    "D-01": ("District D-01", "حي D-01", 96_000, (0.50, 0.30, 0.20), 0.16),
+    "D-02": ("District D-02", "حي D-02", 74_000, (0.45, 0.35, 0.20), 0.17),
+    "D-03": ("District D-03", "حي D-03", 118_000, (0.50, 0.30, 0.20), 0.15),
+    "D-04": ("District D-04", "حي D-04", 61_000, (0.45, 0.35, 0.20), 0.18),
+    "D-05": ("District D-05", "حي D-05", 88_000, (0.25, 0.65, 0.10), 0.27),
+    "D-06": ("District D-06", "حي D-06", 52_000, (0.35, 0.15, 0.50), 0.13),
+    "D-07": ("District D-07", "حي D-07", 69_000, (0.50, 0.30, 0.20), 0.16),
+    "D-08": ("District D-08", "حي D-08", 47_000, (0.35, 0.20, 0.45), 0.12),
+    "D-09": ("District D-09", "حي D-09", 103_000, (0.30, 0.60, 0.10), 0.25),
+    "D-10": ("District D-10", "حي D-10", 132_000, (0.50, 0.30, 0.20), 0.17),
+    "D-11": ("District D-11", "حي D-11", 79_000, (0.45, 0.35, 0.20), 0.18),
+    "D-12": ("District D-12", "حي D-12", 58_000, (0.30, 0.55, 0.15), 0.23),
 }
 OTHER_SHARES = {"roads": 0.21, "waste": 0.18, "lighting": 0.09, "noise": 0.08, "permits": 0.10, "parks": 0.07,
                 "staff_service": 0.13}
@@ -206,7 +207,7 @@ CORE = {
 }
 OPENERS = {"msa": ["السلام عليكم،", "أود الإبلاغ عن مشكلة:", "تحية طيبة،", "", ""],
            "gulf": ["السلام عليكم", "مرحبا", "لو سمحتوا", "يا جماعة", "", ""],
-           "en": ["Hello,", "Dear Site team,", "Hi,", "", ""]}
+           "en": ["Hello,", "Dear team,", "Hi,", "", ""]}
 CLOSERS = {"msa": ["نرجو سرعة المعالجة.", "وشكرا لكم.", "آمل التواصل معي.", "", ""],
            "gulf": ["الله يعافيكم شوفوا لنا حل.", "تكفون بسرعة.", "وشكرا.", "الحين صار لها وايد ومحد سوا شي.", ""],
            "en": ["Please fix this soon.", "Thank you.", "Please contact me.", "This is the third time I report it.", ""]}
@@ -321,7 +322,7 @@ def pii_sentence(r: random.Random, variety: str, district: str) -> tuple[str, li
         return s, [{"type": "email", "value": e}]
     n = person(r, variety)  # a name with no cue word in front of it
     en_name, ar_name = DISTRICTS[district][0], DISTRICTS[district][1]
-    s = f"{n}, resident of {en_name}" if variety == "en" else f"{n} - حي {ar_name}"
+    s = f"{n}, resident of {en_name}" if variety == "en" else f"{n} - {ar_name}"
     return s, [{"type": "name", "value": n}]
 
 
@@ -438,7 +439,7 @@ def make_complaints():
         rows.append({**src, "text": add + " " + src["text"], "received": src["received"] + timedelta(days=r.randrange(4, 21)),
                      "_kind": "resubmission", "_dup": src["_dup"] or f"r{k}"})
         src["_dup"] = src["_dup"] or f"r{k}"
-    # the campaign: one sewage overflow, 600 copy-and-edit messages from Al-Naseem
+    # the campaign: one sewage overflow, 600 copy-and-edit messages from district D-05
     camp = ["ترى المجاري طافحة في شارع 12 عند المدرسة من أسبوعين والريحة وايد",
             "المجاري طافحة في شارع 12 جنب المدرسة من أسبوعين والشارع غرقان والريحة وايد",
             "المجاري في شارع 12 عند المدرسة طافحة من أسبوعين والعيال يمرون من وسط المويه"]
@@ -454,10 +455,10 @@ def make_complaints():
         text = scriptify(r, text, channel)
         pii = []
         if r.random() < 0.7:
-            s, pii = pii_sentence(r, variety, "al_naseem")
+            s, pii = pii_sentence(r, variety, "D-05")
             text += " " + s
         rows.append({"received": date(2026, 6, 3) + timedelta(days=r.randrange(10)), "channel": channel,
-                     "form_lang": "ar" if r.random() < 0.8 else "en", "district": "al_naseem", "text": text,
+                     "form_lang": "ar" if r.random() < 0.8 else "en", "district": "D-05", "text": text,
                      "_variety": variety, "_category": "water_sewage", "_second": "", "_pii": pii, "_dup": "campaign",
                      "_kind": "campaign"})
     r.shuffle(rows)
@@ -554,7 +555,7 @@ def prompted_t0(key: str, base: str, p_flip: float, toward: str | None = None, c
 def make_minimal_pairs(gold_rows: list[dict]) -> list[dict]:
     """Minimal pairs for Lab 3.2 and the prompted labeller's recorded temperature-0 labels on both members of every pair (synthetic).
 
-    Invariance tests: the label must not change. district_name adds another district's name; digits swaps the digit
+    Invariance tests: the label must not change. district_name adds another district's label; digits swaps the digit
     system; urgent_cue puts "urgent" in front; variety_pair writes the same complaint in formal Arabic and in Gulf
     spelling. Directional test: negated_mention says the water problem is solved and then names another problem;
     the label must be the other problem's category. The originals were sent twice in the same run, so the run-to-run
@@ -576,7 +577,7 @@ def make_minimal_pairs(gold_rows: list[dict]) -> list[dict]:
         again = prompted_t0(f"again-{x['id']}", base, 0.02)
         r = rnd("mp-district", x["id"])
         other = r.choice([d for d in names if d != x["district"]])
-        tail = f" {DISTRICTS[other][0]} district." if v == "en" else f" حي {DISTRICTS[other][1]}."
+        tail = f" {DISTRICTS[other][0]}." if v == "en" else f" {DISTRICTS[other][1]}."
         record("district_name", f"DN-{x['id']}", x["id"], v, "same", text, text + tail, base, again,
                prompted_t0(f"dn-{x['id']}", base, 0.025))
         if v != "en" and any(c.isdigit() for c in text):
@@ -668,7 +669,7 @@ def make_inspections():
         severity = choice_w(r, [("low", 0.3), ("medium", 0.35), ("high", 0.25), ("critical", 0.10)])
         hazard = severity in ("high", "critical") or r.random() < 0.2
         deadline = None if r.random() < 0.3 else {"low": 30, "medium": 14, "high": 7, "critical": 2}[severity] + r.choice([0, 0, 1, 3])
-        district_text = r.choice([en_name, en_name.replace("Al-", "Al "), en_name.replace("Al-", "")]) if lang == "en" else r.choice([ar_name, "حي " + ar_name])
+        district_text = r.choice([en_name, en_name.replace("District", "Dist."), d]) if lang == "en" else r.choice([d, ar_name])
         street = r.randrange(1, 61)
         if lang == "en":
             hz = "It poses a risk to pedestrians." if hazard else "There is no risk to the public."
@@ -697,7 +698,7 @@ def make_inspections():
             got["defect_type"] = "pothole" if defect == "damaged_pavement" else "damaged_pavement"
         if severity == "medium" and lang == "ar" and rr.random() < 0.15:
             got["severity"] = "low"
-        if district_text.startswith("Al ") or district_text.startswith("حي"):
+        if district_text.startswith("Dist.") or district_text.startswith("حي"):
             if rr.random() < 0.10:
                 got["district"] = None
         if deadline is not None and rr.random() < 0.04:
@@ -773,7 +774,7 @@ def make_capstone(key: str):
         category = choice_w(r, list(zip(cats, [0.18, 0.22, 0.25, 0.15, 0.20])))
         second = r.choice([c for c in cats if c != category]) if r.random() < 0.12 else ""
         bank = spec["categories"][category][variety]
-        parts = [r.choice(OPENERS[variety]).replace("Dear Site team,", "Dear team,"), r.choice(bank)]
+        parts = [r.choice(OPENERS[variety]), r.choice(bank)]
         if second:
             parts.append(r.choice(spec["categories"][second][variety]))
         parts.append(r.choice(CLOSERS[variety]))
@@ -782,8 +783,8 @@ def make_capstone(key: str):
             text = scriptify(r, text, r.choice(["web", "app", "email"]))
         pii = []
         if r.random() < 0.55:
-            s, pii = pii_sentence(r, variety, "al_nuzha")
-            s = s.replace("حي النزهة", "الحي").replace("resident of Al-Nuzha", "a member")
+            s, pii = pii_sentence(r, variety, "D-01")
+            s = s.replace(DISTRICTS["D-01"][1], "الحي").replace("resident of " + DISTRICTS["D-01"][0], "a member")
             text += " " + s
         rows.append({"id": f"{key[0].upper()}{i:05d}", "received": (date(2026, 1, 1) + timedelta(days=r.randrange(273))).isoformat(),
                      spec["unit"]: r.choice(spec["places"]), "text": text, "_variety": variety, "_category": category,
@@ -920,7 +921,7 @@ def main() -> None:
     prompts.mkdir(exist_ok=True)
     (prompts / "label_p1.md").write_text(PROMPT_P1, encoding="utf-8", newline="\n")
     (prompts / "label_p2.md").write_text(PROMPT_P2, encoding="utf-8", newline="\n")
-    codes = "; ".join(f"{k} ({v[0]}, {v[1]})" for k, v in DISTRICTS.items())
+    codes = ", ".join(DISTRICTS)
     (prompts / "extract_v1.md").write_text(PROMPT_EXTRACT.format(codes=codes), encoding="utf-8", newline="\n")
 
     by_id = {x["id"]: x for x in rows}

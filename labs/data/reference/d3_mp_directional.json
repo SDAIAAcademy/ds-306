@@ -34,10 +34,10 @@
   "test": "urgent_cue",
   "checked_on": "label",
   "n": 300,
-  "failures": 2,
-  "rate": 0.007,
-  "low": 0.002,
-  "high": 0.024
+  "failures": 0,
+  "rate": 0.0,
+  "low": 0.0,
+  "high": 0.013
  },
  {
   "model": "sparse",

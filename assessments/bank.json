@@ -787,7 +787,7 @@
     {
       "id": "q-cluster-language",
       "type": "single",
-      "prompt": "Five clusters of 1,000 complaint vectors agree with the routing labels at an adjusted Rand index of 0.005 and with the guessed language variety at 0.642. What should the report on the clusters say?",
+      "prompt": "Five clusters of 1,000 complaint vectors agree with the routing labels at an adjusted Rand index of 0.005 and with the guessed language variety at 0.643. What should the report on the clusters say?",
       "options": [
         "The clusters group complaints by language more than by topic, so their sizes are not topic counts",
         "The routing labels are wrong, since the clusters disagree with them",
