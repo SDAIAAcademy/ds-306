@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.2.0"
+version: "2027.2.1"
 scope: "course"
 language: "en"
 view: "trainee"
