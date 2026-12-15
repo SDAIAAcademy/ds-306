@@ -175,7 +175,7 @@ Lab 1.1 · 25 min
 
 Profile the corpus by language, length, channel and duplicate rate, and test the form's language field against the text itself.
 
-[D1_1_profile.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_1_profile.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_1_profile.ipynb)
 
 - [ ] Load the complaints and count what arrived (4 min)
 - [ ] Language from the script against the form field (6 min)
@@ -306,7 +306,7 @@ Lab 1.2 · 25 min
 
 Normalise letter variants and diacritics in named layers, measure the vocabulary change of each, and apply the course's Gulf spelling rules.
 
-[D1_2_normalise.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_2_normalise.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_2_normalise.ipynb)
 
 - [ ] Find the variants: forms, marks, letters, digits (5 min)
 - [ ] Write normalise() in layers (8 min)
@@ -419,7 +419,7 @@ Lab 1.3 · 25 min
 
 Find near-duplicate complaints with character shingles and MinHash, group them, and decide which to keep and which to flag as a campaign.
 
-[D1_3_near_duplicates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_3_near_duplicates.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_3_near_duplicates.ipynb)
 
 - [ ] Shingles and Jaccard on two complaints (5 min)
 - [ ] MinHash signatures for the corpus (7 min)
@@ -542,7 +542,7 @@ Lab 1.4 · 25 min
 
 Mask phone numbers, identity numbers, emails and names, measure the misses on 500 audited complaints, and write the profile report.
 
-[D1_4_redaction.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_4_redaction.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_4_redaction.ipynb)
 
 - [ ] Read what leaks in the audited sample (4 min)
 - [ ] Phone numbers in every format (7 min)
@@ -736,7 +736,7 @@ Lab 2.1 · 25 min
 
 Write a word list for water and sewage complaints, score it by language on the gold set, find what defeats it, grow it from the pool and compare the rate it gives.
 
-[D2_1_word_lists.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_word_lists.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_word_lists.ipynb)
 
 - [ ] The gold set, as supplied (3 min)
 - [ ] A starter list: precision and recall by language (7 min)
@@ -850,7 +850,7 @@ Lab 2.2 · 25 min
 
 Train a character n-gram classifier on the 3,000-document pool and score it on the 300-document gold set, with intervals by language.
 
-[D2_2_sparse.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_2_sparse.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_2_sparse.ipynb)
 
 - [ ] Load the pool and the gold set (3 min)
 - [ ] Character n-grams with TF-IDF (6 min)
@@ -954,7 +954,7 @@ Lab 2.3 · 25 min
 
 Embed the pool and the gold set with a free hosted model within a call budget, train a classifier on the vectors and score it per language.
 
-[D2_3_embeddings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_3_embeddings.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_3_embeddings.ipynb)
 
 - [ ] Embed the pool and the gold set within the budget (7 min)
 - [ ] A logistic head on the vectors (5 min)
@@ -1055,7 +1055,7 @@ Lab 2.4 · 25 min
 
 Compare the sparse and embedding classifiers on the gold set with paired bootstrap intervals, overall and by language, and write the decision.
 
-[D2_4_paired_bootstrap.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_4_paired_bootstrap.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_4_paired_bootstrap.ipynb)
 
 - [ ] Load both classifiers' predictions on the gold set (4 min)
 - [ ] Paired differences per document (5 min)
@@ -1214,7 +1214,7 @@ Lab 3.1 · 25 min
 
 Classify the gold set with the prompted labeller, a labelling prompt on an open-weight model: ten documents live, the full recorded run scored with intervals by language and costed.
 
-[D3_1_prompted.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_1_prompted.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_1_prompted.ipynb)
 
 - [ ] The prompt: codebook, labels, JSON (6 min)
 - [ ] Classify a batch of ten (5 min)
@@ -1363,7 +1363,7 @@ Lab 3.2 · 25 min
 
 Run five behavioural tests on the sparse classifier live and on the prompted labeller's recorded outputs, give each failure rate an interval and build the test table.
 
-[D3_2_minimal_pairs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_minimal_pairs.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_minimal_pairs.ipynb)
 
 - [ ] Read the test suite (3 min)
 - [ ] The sparse classifier on both members of every pair (6 min)
@@ -1453,7 +1453,7 @@ Lab 3.3 · 25 min
 
 Measure the prompted labeller's agreement on Modern Standard Arabic, Gulf dialect and English subsets, find the confusion behind the gap and its effect on a count.
 
-[D3_3_dialect_gaps.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_3_dialect_gaps.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_3_dialect_gaps.ipynb)
 
 - [ ] Agreement by variety with intervals (7 min)
 - [ ] The confusion table of Gulf complaints (6 min)
@@ -1566,7 +1566,7 @@ Lab 3.4 · 25 min
 
 Decide whether the prompted labeller's labels can replace a second human coder, against criteria written first that include the minimal-pair tests, and draft the reliability memo.
 
-[D3_4_annotator.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_4_annotator.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_4_annotator.ipynb)
 
 - [ ] Agreement between the two human coders (4 min)
 - [ ] The prompted labeller against each coder and the gold label (6 min)
@@ -1711,7 +1711,7 @@ Lab 4.1 · 25 min
 
 Extract six fields from inspection reports into a validated schema, repair replies that fail and keep a null where the report states nothing.
 
-[D4_1_extraction.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_1_extraction.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_1_extraction.ipynb)
 
 - [ ] The schema with Pydantic (6 min)
 - [ ] The prompt and three reports (6 min)
@@ -1819,7 +1819,7 @@ Lab 4.2 · 25 min
 
 Compute per-field precision and recall of the recorded extraction run over 500 reports, list the commonest errors and write the validation report.
 
-[D4_2_field_validation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_2_field_validation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_2_field_validation.ipynb)
 
 - [ ] Load the run and the reference (3 min)
 - [ ] Matching rules per field (5 min)
@@ -1902,7 +1902,7 @@ Lab 4.3 · 25 min
 
 Cluster complaint embeddings, name five clusters from their terms and examples, and compare them with the codebook categories.
 
-[D4_3_clusters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_3_clusters.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_3_clusters.ipynb)
 
 - [ ] Vectors for a sample of complaints (5 min)
 - [ ] k-means for several k, as in DS-203 (supplied) (4 min)
@@ -2012,7 +2012,7 @@ Lab 4.4 · 25 min
 
 Correct model-label complaint rates with the human sample, compare naive and corrected rates by district with intervals, and choose the capstone corpus.
 
-[D4_4_corrected_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_4_corrected_rates.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_4_corrected_rates.ipynb)
 
 - [ ] Naive rates per district from model labels (5 min)
 - [ ] The correction from the gold set, by language (6 min)

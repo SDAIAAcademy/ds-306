@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T09:59:05Z",
     "version": "2027.2.0",
@@ -123,7 +123,7 @@
       "n": 13,
       "session": 1,
       "title": "Profile the corpus",
-      "text": "Lab 1.1 · 25 min Profile the corpus Profile the corpus by language, length, channel and duplicate rate, and test the form's language field against the text itself. D1_1_profile.ipynb Load the complaints and count what arrived 4 min Language from the script against the form field 6 min Length by language and channel 5 min The exact duplicate rate 5 min The profile table, saved for the report 5 min ✱ Stretch: Complaints per week and channel: find the week that does not look like the others",
+      "text": "Lab 1.1 · 25 min Profile the corpus Profile the corpus by language, length, channel and duplicate rate, and test the form's language field against the text itself. Open in Colab Load the complaints and count what arrived 4 min Language from the script against the form field 6 min Length by language and channel 5 min The exact duplicate rate 5 min The profile table, saved for the report 5 min ✱ Stretch: Complaints per week and channel: find the week that does not look like the others",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "Normalise Arabic text",
-      "text": "Lab 1.2 · 25 min Normalise Arabic text Normalise letter variants and diacritics in named layers, measure the vocabulary change of each, and apply the course's Gulf spelling rules. D1_2_normalise.ipynb Find the variants: forms, marks, letters, digits 5 min Write normalise() in layers 8 min The vocabulary change of each layer 7 min Gulf spellings from the supplied map 5 min ✱ Stretch: Find two different words that one rule merges into one",
+      "text": "Lab 1.2 · 25 min Normalise Arabic text Normalise letter variants and diacritics in named layers, measure the vocabulary change of each, and apply the course's Gulf spelling rules. Open in Colab Find the variants: forms, marks, letters, digits 5 min Write normalise() in layers 8 min The vocabulary change of each layer 7 min Gulf spellings from the supplied map 5 min ✱ Stretch: Find two different words that one rule merges into one",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -303,7 +303,7 @@
       "n": 33,
       "session": 3,
       "title": "Find near-duplicates",
-      "text": "Lab 1.3 · 25 min Find near-duplicates Find near-duplicate complaints with character shingles and MinHash, group them, and decide which to keep and which to flag as a campaign. D1_3_near_duplicates.ipynb Shingles and Jaccard on two complaints 5 min MinHash signatures for the corpus 7 min Bands: candidate pairs, then the true similarity 6 min Groups and the keep rule 7 min ✱ Stretch: Count the campaign as one issue: which district's count changes most?",
+      "text": "Lab 1.3 · 25 min Find near-duplicates Find near-duplicate complaints with character shingles and MinHash, group them, and decide which to keep and which to flag as a campaign. Open in Colab Shingles and Jaccard on two complaints 5 min MinHash signatures for the corpus 7 min Bands: candidate pairs, then the true similarity 6 min Groups and the keep rule 7 min ✱ Stretch: Count the campaign as one issue: which district's count changes most?",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -393,7 +393,7 @@
       "n": 43,
       "session": 4,
       "title": "Redact and measure misses",
-      "text": "Lab 1.4 · 25 min Redact and measure misses Mask phone numbers, identity numbers, emails and names, measure the misses on 500 audited complaints, and write the profile report. D1_4_redaction.ipynb Read what leaks in the audited sample 4 min Phone numbers in every format 7 min Identity numbers and emails 4 min Names after cue words 5 min The miss rate and the profile report 5 min ✱ Stretch: Names with no cue word: how many are there, and what would catch them?",
+      "text": "Lab 1.4 · 25 min Redact and measure misses Mask phone numbers, identity numbers, emails and names, measure the misses on 500 audited complaints, and write the profile report. Open in Colab Read what leaks in the audited sample 4 min Phone numbers in every format 7 min Identity numbers and emails 4 min Names after cue words 5 min The miss rate and the profile report 5 min ✱ Stretch: Names with no cue word: how many are there, and what would catch them?",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -546,7 +546,7 @@
       "n": 15,
       "session": 1,
       "title": "Counting with word lists",
-      "text": "Lab 2.1 · 25 min Counting with word lists Write a word list for water and sewage complaints, score it by language on the gold set, find what defeats it, grow it from the pool and compare the rate it gives. D2_1_word_lists.ipynb The gold set, as supplied 3 min A starter list: precision and recall by language 7 min What defeats a list 5 min Grow the list from the training pool and measure again 6 min The rate a list gives 4 min ✱ Stretch: A negation rule: what does it fix, and what does it leave?",
+      "text": "Lab 2.1 · 25 min Counting with word lists Write a word list for water and sewage complaints, score it by language on the gold set, find what defeats it, grow it from the pool and compare the rate it gives. Open in Colab The gold set, as supplied 3 min A starter list: precision and recall by language 7 min What defeats a list 5 min Grow the list from the training pool and measure again 6 min The rate a list gives 4 min ✱ Stretch: A negation rule: what does it fix, and what does it leave?",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -636,7 +636,7 @@
       "n": 25,
       "session": 2,
       "title": "A character n-gram classifier",
-      "text": "Lab 2.2 · 25 min A character n-gram classifier Train a character n-gram classifier on the 3,000-document pool and score it on the 300-document gold set, with intervals by language. D2_2_sparse.ipynb Load the pool and the gold set 3 min Character n-grams with TF-IDF 6 min A logistic classifier 5 min Macro F1 and accuracy on the gold set 5 min Bootstrap intervals by language 6 min ✱ Stretch: Word n-grams instead: which language loses most?",
+      "text": "Lab 2.2 · 25 min A character n-gram classifier Train a character n-gram classifier on the 3,000-document pool and score it on the 300-document gold set, with intervals by language. Open in Colab Load the pool and the gold set 3 min Character n-grams with TF-IDF 6 min A logistic classifier 5 min Macro F1 and accuracy on the gold set 5 min Bootstrap intervals by language 6 min ✱ Stretch: Word n-grams instead: which language loses most?",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -717,7 +717,7 @@
       "n": 34,
       "session": 3,
       "title": "An embedding classifier",
-      "text": "Lab 2.3 · 25 min An embedding classifier Embed the pool and the gold set with a free hosted model within a call budget, train a classifier on the vectors and score it per language. D2_3_embeddings.ipynb Embed the pool and the gold set within the budget 7 min A logistic head on the vectors 5 min Scores per language with intervals 7 min Calls, seconds and cost per thousand documents 6 min ✱ Stretch: Join the sparse and the embedding features: does the union beat both?",
+      "text": "Lab 2.3 · 25 min An embedding classifier Embed the pool and the gold set with a free hosted model within a call budget, train a classifier on the vectors and score it per language. Open in Colab Embed the pool and the gold set within the budget 7 min A logistic head on the vectors 5 min Scores per language with intervals 7 min Calls, seconds and cost per thousand documents 6 min ✱ Stretch: Join the sparse and the embedding features: does the union beat both?",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -798,7 +798,7 @@
       "n": 43,
       "session": 4,
       "title": "Compare classifiers fairly",
-      "text": "Lab 2.4 · 25 min Compare classifiers fairly Compare the sparse and embedding classifiers on the gold set with paired bootstrap intervals, overall and by language, and write the decision. D2_4_paired_bootstrap.ipynb Load both classifiers' predictions on the gold set 4 min Paired differences per document 5 min A paired bootstrap interval 7 min The same, by language 5 min The decision, with cost 4 min ✱ Stretch: An unpaired bootstrap of the same difference: how much wider is it?",
+      "text": "Lab 2.4 · 25 min Compare classifiers fairly Compare the sparse and embedding classifiers on the gold set with paired bootstrap intervals, overall and by language, and write the decision. Open in Colab Load both classifiers' predictions on the gold set 4 min Paired differences per document 5 min A paired bootstrap interval 7 min The same, by language 5 min The decision, with cost 4 min ✱ Stretch: An unpaired bootstrap of the same difference: how much wider is it?",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -924,7 +924,7 @@
       "n": 12,
       "session": 1,
       "title": "Prompted classification",
-      "text": "Lab 3.1 · 25 min Prompted classification Classify the gold set with the prompted labeller, a labelling prompt on an open-weight model: ten documents live, the full recorded run scored with intervals by language and costed. D3_1_prompted.ipynb The prompt: codebook, labels, JSON 6 min Classify a batch of ten 5 min Load the recorded run and its version record 4 min Score it on the gold set by language 6 min Cost per thousand documents 4 min ✱ Stretch: One document per call against batches of ten: do the labels change?",
+      "text": "Lab 3.1 · 25 min Prompted classification Classify the gold set with the prompted labeller, a labelling prompt on an open-weight model: ten documents live, the full recorded run scored with intervals by language and costed. Open in Colab The prompt: codebook, labels, JSON 6 min Classify a batch of ten 5 min Load the recorded run and its version record 4 min Score it on the gold set by language 6 min Cost per thousand documents 4 min ✱ Stretch: One document per call against batches of ten: do the labels change?",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1041,7 +1041,7 @@
       "n": 25,
       "session": 2,
       "title": "Testing with minimal pairs",
-      "text": "Lab 3.2 · 25 min Testing with minimal pairs Run five behavioural tests on the sparse classifier live and on the prompted labeller's recorded outputs, give each failure rate an interval and build the test table. D3_2_minimal_pairs.ipynb Read the test suite 3 min The sparse classifier on both members of every pair 6 min The prompted labeller on the invariance tests, against its own baseline 5 min The directional tests 6 min The test table for the annotator decision 5 min ✱ Stretch: Where do the prompted labeller's Gulf labels go?",
+      "text": "Lab 3.2 · 25 min Testing with minimal pairs Run five behavioural tests on the sparse classifier live and on the prompted labeller's recorded outputs, give each failure rate an interval and build the test table. Open in Colab Read the test suite 3 min The sparse classifier on both members of every pair 6 min The prompted labeller on the invariance tests, against its own baseline 5 min The directional tests 6 min The test table for the annotator decision 5 min ✱ Stretch: Where do the prompted labeller's Gulf labels go?",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1113,7 +1113,7 @@
       "n": 33,
       "session": 3,
       "title": "Dialect gaps",
-      "text": "Lab 3.3 · 25 min Dialect gaps Measure the prompted labeller's agreement on Modern Standard Arabic, Gulf dialect and English subsets, find the confusion behind the gap and its effect on a count. D3_3_dialect_gaps.ipynb Agreement by variety with intervals 7 min The confusion table of Gulf complaints 6 min The gap with a bootstrap interval 6 min What the gap does to a count 6 min ✱ Stretch: Does the reworded prompt narrow the gap?",
+      "text": "Lab 3.3 · 25 min Dialect gaps Measure the prompted labeller's agreement on Modern Standard Arabic, Gulf dialect and English subsets, find the confusion behind the gap and its effect on a count. Open in Colab Agreement by variety with intervals 7 min The confusion table of Gulf complaints 6 min The gap with a bootstrap interval 6 min What the gap does to a count 6 min ✱ Stretch: Does the reworded prompt narrow the gap?",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1203,7 +1203,7 @@
       "n": 43,
       "session": 4,
       "title": "A good annotator?",
-      "text": "Lab 3.4 · 25 min A good annotator? Decide whether the prompted labeller's labels can replace a second human coder, against criteria written first that include the minimal-pair tests, and draft the reliability memo. D3_4_annotator.ipynb Agreement between the two human coders 4 min The prompted labeller against each coder and the gold label 6 min Write the criteria before looking 4 min Apply them: agreement, gaps, minimal pairs and the supplied stability 6 min Draft the reliability memo 5 min ✱ Stretch: Leave one coder out: how often does the prompted labeller agree with the other coder as often as a human does?",
+      "text": "Lab 3.4 · 25 min A good annotator? Decide whether the prompted labeller's labels can replace a second human coder, against criteria written first that include the minimal-pair tests, and draft the reliability memo. Open in Colab Agreement between the two human coders 4 min The prompted labeller against each coder and the gold label 6 min Write the criteria before looking 4 min Apply them: agreement, gaps, minimal pairs and the supplied stability 6 min Draft the reliability memo 5 min ✱ Stretch: Leave one coder out: how often does the prompted labeller agree with the other coder as often as a human does?",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1320,7 +1320,7 @@
       "n": 11,
       "session": 1,
       "title": "Six fields, validated",
-      "text": "Lab 4.1 · 25 min Six fields, validated Extract six fields from inspection reports into a validated schema, repair replies that fail and keep a null where the report states nothing. D4_1_extraction.ipynb The schema with Pydantic 6 min The prompt and three reports 6 min Validate and repair 6 min A null, not an invented value 4 min Twelve reports, saved with the version 3 min ✱ Stretch: Add a seventh field, the street number, and measure it on the twelve reports",
+      "text": "Lab 4.1 · 25 min Six fields, validated Extract six fields from inspection reports into a validated schema, repair replies that fail and keep a null where the report states nothing. Open in Colab The schema with Pydantic 6 min The prompt and three reports 6 min Validate and repair 6 min A null, not an invented value 4 min Twelve reports, saved with the version 3 min ✱ Stretch: Add a seventh field, the street number, and measure it on the twelve reports",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1401,7 +1401,7 @@
       "n": 20,
       "session": 2,
       "title": "Field-level validation",
-      "text": "Lab 4.2 · 25 min Field-level validation Compute per-field precision and recall of the recorded extraction run over 500 reports, list the commonest errors and write the validation report. D4_2_field_validation.ipynb Load the run and the reference 3 min Matching rules per field 5 min Precision and recall per field 7 min The commonest errors per field 6 min The validation report 4 min ✱ Stretch: An interval for the precision of the deadline field",
+      "text": "Lab 4.2 · 25 min Field-level validation Compute per-field precision and recall of the recorded extraction run over 500 reports, list the commonest errors and write the validation report. Open in Colab Load the run and the reference 3 min Matching rules per field 5 min Precision and recall per field 7 min The commonest errors per field 6 min The validation report 4 min ✱ Stretch: An interval for the precision of the deadline field",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1464,7 +1464,7 @@
       "n": 27,
       "session": 3,
       "title": "Structure in text",
-      "text": "Lab 4.3 · 25 min Structure in text Cluster complaint embeddings, name five clusters from their terms and examples, and compare them with the codebook categories. D4_3_clusters.ipynb Vectors for a sample of complaints 5 min k-means for several k, as in DS-203 (supplied) 4 min Five clusters: terms and examples 7 min Name them and compare with the categories 9 min ✱ Stretch: Find the campaign: which cluster is it, and what would it do to a topic count?",
+      "text": "Lab 4.3 · 25 min Structure in text Cluster complaint embeddings, name five clusters from their terms and examples, and compare them with the codebook categories. Open in Colab Vectors for a sample of complaints 5 min k-means for several k, as in DS-203 (supplied) 4 min Five clusters: terms and examples 7 min Name them and compare with the categories 9 min ✱ Stretch: Find the campaign: which cluster is it, and what would it do to a topic count?",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1554,7 +1554,7 @@
       "n": 37,
       "session": 4,
       "title": "Corrected rates",
-      "text": "Lab 4.4 · 25 min Corrected rates Correct model-label complaint rates with the human sample, compare naive and corrected rates by district with intervals, and choose the capstone corpus. D4_4_corrected_rates.ipynb Naive rates per district from model labels 5 min The correction from the gold set, by language 6 min Corrected rates per district 6 min Bootstrap intervals 5 min Choose the capstone corpus 3 min ✱ Stretch: What does the campaign do to District D-05's rate, with and without it?",
+      "text": "Lab 4.4 · 25 min Corrected rates Correct model-label complaint rates with the human sample, compare naive and corrected rates by district with intervals, and choose the capstone corpus. Open in Colab Naive rates per district from model labels 5 min The correction from the gold set, by language 6 min Corrected rates per district 6 min Bootstrap intervals 5 min Choose the capstone corpus 3 min ✱ Stretch: What does the campaign do to District D-05's rate, with and without it?",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

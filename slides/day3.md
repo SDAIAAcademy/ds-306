@@ -147,7 +147,7 @@ Lab 3.1 · 25 min
 
 Classify the gold set with the prompted labeller, a labelling prompt on an open-weight model: ten documents live, the full recorded run scored with intervals by language and costed.
 
-[D3_1_prompted.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_1_prompted.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_1_prompted.ipynb)
 
 - [ ] The prompt: codebook, labels, JSON (6 min)
 - [ ] Classify a batch of ten (5 min)
@@ -296,7 +296,7 @@ Lab 3.2 · 25 min
 
 Run five behavioural tests on the sparse classifier live and on the prompted labeller's recorded outputs, give each failure rate an interval and build the test table.
 
-[D3_2_minimal_pairs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_minimal_pairs.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_minimal_pairs.ipynb)
 
 - [ ] Read the test suite (3 min)
 - [ ] The sparse classifier on both members of every pair (6 min)
@@ -386,7 +386,7 @@ Lab 3.3 · 25 min
 
 Measure the prompted labeller's agreement on Modern Standard Arabic, Gulf dialect and English subsets, find the confusion behind the gap and its effect on a count.
 
-[D3_3_dialect_gaps.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_3_dialect_gaps.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_3_dialect_gaps.ipynb)
 
 - [ ] Agreement by variety with intervals (7 min)
 - [ ] The confusion table of Gulf complaints (6 min)
@@ -499,7 +499,7 @@ Lab 3.4 · 25 min
 
 Decide whether the prompted labeller's labels can replace a second human coder, against criteria written first that include the minimal-pair tests, and draft the reliability memo.
 
-[D3_4_annotator.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_4_annotator.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_4_annotator.ipynb)
 
 - [ ] Agreement between the two human coders (4 min)
 - [ ] The prompted labeller against each coder and the gold label (6 min)
