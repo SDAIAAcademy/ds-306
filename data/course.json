@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:18:12Z",
-    "version": "2027.1.0",
-    "commit": "ae6f8f7"
+    "at": "2026-12-15T09:59:05Z",
+    "version": "2027.2.0",
+    "commit": "b468e3a"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ds-306",
     "code": "DS-306",
-    "version": "2027.1.0",
+    "version": "2027.2.0",
     "title": "Text and Unstructured Data for Data Science",
-    "tagline": "Turn Arabic and English text into measurements you can defend: clean and redact a corpus, score sparse, embedding and prompted classifiers on one gold set, test a language model as an annotator and correct the estimates its labels feed",
-    "description": "Participants turn text into measurements they can defend. For the Sada Citizen Voice Centre, a fictional agency receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, stability across runs and prompts, gaps between dialects and the bias it carries into estimates. Writing labelling guidelines and adjudication are in DS-311.",
+    "tagline": "Turn Arabic and English text into measurements you can defend: clean and redact a corpus, score word lists, sparse, embedding and prompted classifiers on one gold set, test a language model with minimal pairs and as an annotator, and correct the estimates its labels feed",
+    "description": "Participants turn text into measurements they can defend. For a fictional government complaints centre (the case organisation) receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.",
     "track": "data-science",
     "track_name": "Data Science Track",
     "level": 300,
@@ -29,7 +29,10 @@
     "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
     "prerequisites": [
       "DS-202 Data Acquisition, Preparation and Quality",
-      "DS-204 Machine Learning for Tabular Data: Baselines and Validation",
+      "DS-203 Exploratory Analysis and Visualisation",
+      "AE-201 Machine Learning Foundations and Model Evaluation",
+      "DS-311 Data Quality, Labelling and Pipelines for Analysis",
+      "DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce",
       "Calls a web API from Python and parses JSON"
     ],
     "url": "https://sdaiaacademy.github.io/ds-306/",
@@ -56,9 +59,9 @@
       },
       {
         "id": "LO2",
-        "text": "Implement sparse, embedding-based and prompted classifiers and score them on one held-out gold set, given a training pool and a fixed budget of model calls",
+        "text": "Implement word-list, sparse, embedding-based and prompted classifiers and score them by language on one held-out gold set, given a training pool and a fixed budget of model calls",
         "level": "Applied",
-        "evidence": "results with intervals by language and cost per thousand documents"
+        "evidence": "results with intervals by language, the word list's precision and recall, and cost per thousand documents"
       },
       {
         "id": "LO3",
@@ -74,9 +77,9 @@
       },
       {
         "id": "LO5",
-        "text": "Evaluate a language model as an annotator and decide whether its labels can feed a downstream estimate, given labels from two prompts and three runs over the gold set",
+        "text": "Evaluate a language model as an annotator from its agreement with people, minimal-pair tests and dialect gaps, and decide whether its labels can feed a downstream estimate, given recorded labels over the gold set and over perturbed texts",
         "level": "Performance",
-        "evidence": "a reliability memo on agreement, stability, dialect gaps and the decision"
+        "evidence": "a minimal-pair test table and a reliability memo on agreement, the tests, dialect gaps and the decision"
       },
       {
         "id": "LO6",
@@ -86,8 +89,8 @@
       }
     ],
     "case_study": {
-      "name": "Sada Citizen Voice Centre",
-      "summary": "Sada Citizen Voice Centre is a fictional government centre that receives complaints about municipal services in Modern Standard Arabic, Gulf dialect and English. Participants work on 20,000 synthetic complaints from 12 districts, a 300-document gold set coded by two people, 500 inspection reports and the recorded runs of Fahim, the centre's prompted labelling instruction on an open-weight model: they clean and redact the corpus, compare three classifiers, measure Fahim as an instrument and correct the district complaint rates its labels produce. All data are synthetic and written with a fixed seed; the recorded model runs are synthetic too."
+      "name": "A fictional government complaints centre",
+      "summary": "The case organisation receives complaints about municipal services in Modern Standard Arabic, Gulf dialect and English. Participants work on 20,000 synthetic complaints from 12 districts, a 300-document gold set coded by two people, 500 inspection reports and the recorded runs of the prompted labeller, the centre's labelling instruction on an open-weight model: they clean and redact the corpus, compare three classifiers, measure the prompted labeller as an instrument and correct the district complaint rates its labels produce. All data are synthetic and written with a fixed seed; the recorded model runs are synthetic too."
     },
     "days": [
       {
@@ -283,8 +286,8 @@
         "n": 2,
         "number": 2,
         "label": "Day 2",
-        "title": "Labels you can trust",
-        "subtitle": "A gold set, chance-corrected agreement and two classifiers compared on the same documents",
+        "title": "From word lists to learned classifiers",
+        "subtitle": "A word list, a sparse and an embedding classifier, each scored by language on the same gold set and compared fairly",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day2.html",
         "md": "../slides/day2.md",
@@ -293,43 +296,46 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "Gold sets and agreement",
-            "summary": "A gold set from a codebook, and agreement that is corrected for chance",
+            "title": "Counting with word lists",
+            "summary": "A dictionary method measured like a classifier: precision and recall by language, and what defeats it",
             "outcomes": [
-              "Label complaints from a codebook without AI help",
-              "Compute percent agreement and Cohen's kappa from a confusion table",
-              "Explain why a rare category can show high agreement and low kappa"
+              "Write a word list for a category in formal Arabic, Gulf spellings and English",
+              "Measure the list's precision and recall by language on a gold set",
+              "Show how dialect spellings, second topics and negation defeat a list, and grow it from the training pool"
             ],
             "lo": [
-              "LO2",
-              "LO5"
+              "LO2"
             ],
             "minutes": 50,
             "lab": {
               "id": "2.1",
-              "title": "Agreement with a partner",
-              "summary": "Label 40 complaints with a partner from the supplied codebook, compute percent agreement and Cohen's kappa by hand, and meet the prevalence trap.",
+              "title": "Counting with word lists",
+              "summary": "Write a word list for water and sewage complaints, score it by language on the gold set, find what defeats it, grow it from the pool and compare the rate it gives.",
               "minutes": 25,
-              "href": "../labs/D2_1_agreement.ipynb",
+              "href": "../labs/D2_1_word_lists.ipynb",
               "steps": [
                 {
-                  "text": "Read the codebook",
+                  "text": "The gold set, as supplied",
+                  "minutes": 3
+                },
+                {
+                  "text": "A starter list: precision and recall by language",
+                  "minutes": 7
+                },
+                {
+                  "text": "What defeats a list",
                   "minutes": 5
                 },
                 {
-                  "text": "Label 40 complaints with a partner (AI-off)",
-                  "minutes": 10
+                  "text": "Grow the list from the training pool and measure again",
+                  "minutes": 6
                 },
                 {
-                  "text": "Percent agreement and kappa by hand",
-                  "minutes": 5
-                },
-                {
-                  "text": "The prevalence trap",
-                  "minutes": 5
+                  "text": "The rate a list gives",
+                  "minutes": 4
                 }
               ],
-              "stretch": "Krippendorff's alpha for you, your partner and the two reference coders"
+              "stretch": "A negation rule: what does it fix, and what does it leave?"
             }
           },
           {
@@ -472,7 +478,7 @@
         "number": 3,
         "label": "Day 3",
         "title": "Language models as instruments",
-        "subtitle": "A prompted open-weight model measured like any other instrument: accuracy, stability, dialect gaps",
+        "subtitle": "A prompted open-weight model measured like any other instrument: accuracy, minimal-pair tests, dialect gaps and its use as an annotator",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day3.html",
         "md": "../slides/day3.md",
@@ -496,7 +502,7 @@
             "lab": {
               "id": "3.1",
               "title": "Prompted classification",
-              "summary": "Classify the gold set with Fahim, a prompted open-weight model: ten documents live, the full recorded run scored with intervals by language and costed.",
+              "summary": "Classify the gold set with the prompted labeller, a labelling prompt on an open-weight model: ten documents live, the full recorded run scored with intervals by language and costed.",
               "minutes": 25,
               "href": "../labs/D3_1_prompted.ipynb",
               "steps": [
@@ -527,12 +533,12 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Ask it twice",
-            "summary": "Run stability and prompt stability, measured as agreement of the model with itself",
+            "title": "Testing with minimal pairs",
+            "summary": "Behavioural tests: edits that should not change a label, edits that should not move it the wrong way",
             "outcomes": [
-              "Measure how often labels change between runs of one prompt",
-              "Measure the shift caused by rewording a prompt",
-              "Name the documents that move and why"
+              "Write invariance and directional tests as minimal pairs of complaints",
+              "Compute the failure rate of each test with an interval, against the model's run-to-run baseline",
+              "Read a probability shift that the labels do not show"
             ],
             "lo": [
               "LO5"
@@ -540,33 +546,33 @@
             "minutes": 50,
             "lab": {
               "id": "3.2",
-              "title": "Ask it twice",
-              "summary": "Repeat one prompt three times, reword it once and measure label stability: flip rate, kappa between runs and the documents that move.",
+              "title": "Testing with minimal pairs",
+              "summary": "Run five behavioural tests on the sparse classifier live and on the prompted labeller's recorded outputs, give each failure rate an interval and build the test table.",
               "minutes": 25,
-              "href": "../labs/D3_2_stability.ipynb",
+              "href": "../labs/D3_2_minimal_pairs.ipynb",
               "steps": [
                 {
-                  "text": "Three runs of one prompt: the flip rate",
-                  "minutes": 6
-                },
-                {
-                  "text": "Kappa between runs",
-                  "minutes": 5
-                },
-                {
-                  "text": "The reworded prompt: the shift",
-                  "minutes": 6
-                },
-                {
-                  "text": "Which documents move",
-                  "minutes": 5
-                },
-                {
-                  "text": "The majority of three runs",
+                  "text": "Read the test suite",
                   "minutes": 3
+                },
+                {
+                  "text": "The sparse classifier on both members of every pair",
+                  "minutes": 6
+                },
+                {
+                  "text": "The prompted labeller on the invariance tests, against its own baseline",
+                  "minutes": 5
+                },
+                {
+                  "text": "The directional tests",
+                  "minutes": 6
+                },
+                {
+                  "text": "The test table for the annotator decision",
+                  "minutes": 5
                 }
               ],
-              "stretch": "Run twenty complaints three times live and compare with the recorded runs"
+              "stretch": "Where do the prompted labeller's Gulf labels go?"
             }
           },
           {
@@ -587,7 +593,7 @@
             "lab": {
               "id": "3.3",
               "title": "Dialect gaps",
-              "summary": "Measure Fahim's agreement on Modern Standard Arabic, Gulf dialect and English subsets, find the confusion behind the gap and its effect on a count.",
+              "summary": "Measure the prompted labeller's agreement on Modern Standard Arabic, Gulf dialect and English subsets, find the confusion behind the gap and its effect on a count.",
               "minutes": 25,
               "href": "../labs/D3_3_dialect_gaps.ipynb",
               "steps": [
@@ -619,7 +625,7 @@
             "outcomes": [
               "Compare model-human agreement with human-human agreement",
               "Set decision criteria before reading the results",
-              "Write a reliability memo with a decision and its limits"
+              "Write a reliability memo from agreement, minimal-pair tests and gaps, with a decision and its limits"
             ],
             "lo": [
               "LO5"
@@ -628,7 +634,7 @@
             "lab": {
               "id": "3.4",
               "title": "A good annotator?",
-              "summary": "Decide whether Fahim's labels can replace a second human coder, against criteria written first, and draft the reliability memo.",
+              "summary": "Decide whether the prompted labeller's labels can replace a second human coder, against criteria written first that include the minimal-pair tests, and draft the reliability memo.",
               "minutes": 25,
               "href": "../labs/D3_4_annotator.ipynb",
               "steps": [
@@ -637,7 +643,7 @@
                   "minutes": 4
                 },
                 {
-                  "text": "Fahim against each coder and the gold label",
+                  "text": "The prompted labeller against each coder and the gold label",
                   "minutes": 6
                 },
                 {
@@ -645,7 +651,7 @@
                   "minutes": 4
                 },
                 {
-                  "text": "Apply them: agreement, stability, gaps",
+                  "text": "Apply them: agreement, gaps, minimal pairs and the supplied stability",
                   "minutes": 6
                 },
                 {
@@ -653,7 +659,7 @@
                   "minutes": 5
                 }
               ],
-              "stretch": "Leave one coder out: how often does Fahim agree with the other coder as often as a human does?"
+              "stretch": "Leave one coder out: how often does the prompted labeller agree with the other coder as often as a human does?"
             }
           }
         ]
@@ -767,7 +773,7 @@
             "title": "Structure in text",
             "summary": "Clusters of embeddings as a way to see a corpus, and why a cluster is not a category",
             "outcomes": [
-              "Cluster document vectors and choose a number of clusters",
+              "Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k",
               "Name clusters from their terms and examples",
               "Compare clusters with codebook categories and say what each shows"
             ],
@@ -788,8 +794,8 @@
                   "minutes": 5
                 },
                 {
-                  "text": "k-means for several k, with silhouette",
-                  "minutes": 6
+                  "text": "k-means for several k, as in DS-203 (supplied)",
+                  "minutes": 4
                 },
                 {
                   "text": "Five clusters: terms and examples",
@@ -797,7 +803,7 @@
                 },
                 {
                   "text": "Name them and compare with the categories",
-                  "minutes": 7
+                  "minutes": 9
                 }
               ],
               "stretch": "Find the campaign: which cluster is it, and what would it do to a topic count?"
@@ -846,7 +852,7 @@
                   "minutes": 3
                 }
               ],
-              "stretch": "What does the campaign do to Al-Naseem's rate, with and without it?"
+              "stretch": "What does the campaign do to District D-05's rate, with and without it?"
             }
           }
         ]
@@ -1042,6 +1048,14 @@
           {
             "title": "scikit-learn: TfidfVectorizer",
             "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html"
+          },
+          {
+            "title": "Grimmer and Stewart (2013): Text as Data: The Promise and Pitfalls of Automatic Content Analysis Methods for Political Texts, Political Analysis 21(3)",
+            "url": "https://doi.org/10.1093/pan/mps028"
+          },
+          {
+            "title": "Ribeiro, Wu, Guestrin and Singh (2020): Beyond Accuracy: Behavioral Testing of NLP Models with CheckList, ACL 2020",
+            "url": "https://aclanthology.org/2020.acl-main.442/"
           },
           {
             "title": "scikit-learn: clustering",

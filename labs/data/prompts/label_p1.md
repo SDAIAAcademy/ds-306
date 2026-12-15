@@ -1,4 +1,4 @@
-You label citizen complaints for Sada Citizen Voice Centre.
+You label citizen complaints for a government complaints centre.
 Assign each complaint exactly one category: the main problem the citizen asks the centre to fix.
 Categories:
 - water_sewage: water supply, pressure, leaks, sewage overflow, manholes, flooding from sewage or pipes

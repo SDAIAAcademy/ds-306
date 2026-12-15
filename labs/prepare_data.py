@@ -1,4 +1,4 @@
-"""Writes the synthetic data of the DS-306 labs: the Sada Citizen Voice Centre case.
+"""Writes the synthetic data of the DS-306 labs: the case of a fictional government complaints centre.
 
 Python standard library only, one fixed seed, the same bytes on every run:
 
@@ -13,16 +13,17 @@ real runs with the labs' live cells and compare.
 What it writes into data/ (the answer key for trainers is solutions/answer_key.md):
 
   complaints.csv.gz        20,000 raw complaints (with personal data, as received)
-  districts.csv            12 districts with population and names
-  codebook.md              the eight categories, as Sada's intake team defines them
+  districts.csv            12 districts with population and coded labels
+  codebook.md              the eight categories, as the centre's intake team defines them
   dialect_map.csv          course-provided spelling rules for Gulf dialect
   redaction_audit.csv      500 complaints whose personal data a person marked (Lab 1.4)
-  pair40.csv               40 complaints for the partner exercise, with two reference coders (Lab 2.1)
-  pool.csv                 3,000 redacted complaints with intake routing labels (Labs 2.2, 2.3)
+  pair40.csv               40 complaints with two reference coders (setup check)
+  pool.csv                 3,000 redacted complaints with intake routing labels (Labs 2.1 to 2.3, 3.2)
   gold.csv                 300 redacted complaints: two coders and the adjudicated label
-  prompts/                 Fahim's two prompt versions
+  prompts/                 the prompted labeller's two prompt versions
   model_runs_gold.csv      recorded labels: two prompts x three runs over the gold set
   model_labels_all.csv.gz  recorded labels (prompt 1, run 1) for all 20,000 complaints
+  minimal_pairs.csv        minimal pairs for five behavioural tests, the prompted labeller at temperature 0 (Lab 3.2)
   inspections.jsonl        500 inspection reports
   inspections_reference.jsonl  their reference extractions
   inspection_runs.jsonl    a recorded extraction run over the 500 reports
@@ -59,20 +60,21 @@ CATEGORY_NAMES = {
 }
 VARIETIES = ["msa", "gulf", "en"]
 
-# key: (English name, Arabic name, population, variety mix msa/gulf/en, share of water and sewage)
+# key: (English label, Arabic label, population, variety mix msa/gulf/en, share of water and sewage). The districts
+# of the fictional city carry coded labels, not names.
 DISTRICTS = {
-    "al_nuzha": ("Al-Nuzha", "النزهة", 96_000, (0.50, 0.30, 0.20), 0.16),
-    "al_rawabi": ("Al-Rawabi", "الروابي", 74_000, (0.45, 0.35, 0.20), 0.17),
-    "al_safa": ("Al-Safa", "الصفا", 118_000, (0.50, 0.30, 0.20), 0.15),
-    "al_marwa": ("Al-Marwa", "المروة", 61_000, (0.45, 0.35, 0.20), 0.18),
-    "al_naseem": ("Al-Naseem", "النسيم", 88_000, (0.25, 0.65, 0.10), 0.27),
-    "al_khalij": ("Al-Khalij", "الخليج", 52_000, (0.35, 0.15, 0.50), 0.13),
-    "al_wurud": ("Al-Wurud", "الورود", 69_000, (0.50, 0.30, 0.20), 0.16),
-    "al_shati": ("Al-Shati", "الشاطئ", 47_000, (0.35, 0.20, 0.45), 0.12),
-    "al_jazira": ("Al-Jazira", "الجزيرة", 103_000, (0.30, 0.60, 0.10), 0.25),
-    "al_faisaliya": ("Al-Faisaliya", "الفيصلية", 132_000, (0.50, 0.30, 0.20), 0.17),
-    "al_aziziya": ("Al-Aziziya", "العزيزية", 79_000, (0.45, 0.35, 0.20), 0.18),
-    "al_salam": ("Al-Salam", "السلام", 58_000, (0.30, 0.55, 0.15), 0.23),
+    "D-01": ("District D-01", "حي D-01", 96_000, (0.50, 0.30, 0.20), 0.16),
+    "D-02": ("District D-02", "حي D-02", 74_000, (0.45, 0.35, 0.20), 0.17),
+    "D-03": ("District D-03", "حي D-03", 118_000, (0.50, 0.30, 0.20), 0.15),
+    "D-04": ("District D-04", "حي D-04", 61_000, (0.45, 0.35, 0.20), 0.18),
+    "D-05": ("District D-05", "حي D-05", 88_000, (0.25, 0.65, 0.10), 0.27),
+    "D-06": ("District D-06", "حي D-06", 52_000, (0.35, 0.15, 0.50), 0.13),
+    "D-07": ("District D-07", "حي D-07", 69_000, (0.50, 0.30, 0.20), 0.16),
+    "D-08": ("District D-08", "حي D-08", 47_000, (0.35, 0.20, 0.45), 0.12),
+    "D-09": ("District D-09", "حي D-09", 103_000, (0.30, 0.60, 0.10), 0.25),
+    "D-10": ("District D-10", "حي D-10", 132_000, (0.50, 0.30, 0.20), 0.17),
+    "D-11": ("District D-11", "حي D-11", 79_000, (0.45, 0.35, 0.20), 0.18),
+    "D-12": ("District D-12", "حي D-12", 58_000, (0.30, 0.55, 0.15), 0.23),
 }
 OTHER_SHARES = {"roads": 0.21, "waste": 0.18, "lighting": 0.09, "noise": 0.08, "permits": 0.10, "parks": 0.07,
                 "staff_service": 0.13}
@@ -205,7 +207,7 @@ CORE = {
 }
 OPENERS = {"msa": ["السلام عليكم،", "أود الإبلاغ عن مشكلة:", "تحية طيبة،", "", ""],
            "gulf": ["السلام عليكم", "مرحبا", "لو سمحتوا", "يا جماعة", "", ""],
-           "en": ["Hello,", "Dear Sada team,", "Hi,", "", ""]}
+           "en": ["Hello,", "Dear team,", "Hi,", "", ""]}
 CLOSERS = {"msa": ["نرجو سرعة المعالجة.", "وشكرا لكم.", "آمل التواصل معي.", "", ""],
            "gulf": ["الله يعافيكم شوفوا لنا حل.", "تكفون بسرعة.", "وشكرا.", "الحين صار لها وايد ومحد سوا شي.", ""],
            "en": ["Please fix this soon.", "Thank you.", "Please contact me.", "This is the third time I report it.", ""]}
@@ -320,7 +322,7 @@ def pii_sentence(r: random.Random, variety: str, district: str) -> tuple[str, li
         return s, [{"type": "email", "value": e}]
     n = person(r, variety)  # a name with no cue word in front of it
     en_name, ar_name = DISTRICTS[district][0], DISTRICTS[district][1]
-    s = f"{n}, resident of {en_name}" if variety == "en" else f"{n} - حي {ar_name}"
+    s = f"{n}, resident of {en_name}" if variety == "en" else f"{n} - {ar_name}"
     return s, [{"type": "name", "value": n}]
 
 
@@ -437,7 +439,7 @@ def make_complaints():
         rows.append({**src, "text": add + " " + src["text"], "received": src["received"] + timedelta(days=r.randrange(4, 21)),
                      "_kind": "resubmission", "_dup": src["_dup"] or f"r{k}"})
         src["_dup"] = src["_dup"] or f"r{k}"
-    # the campaign: one sewage overflow, 600 copy-and-edit messages from Al-Naseem
+    # the campaign: one sewage overflow, 600 copy-and-edit messages from district D-05
     camp = ["ترى المجاري طافحة في شارع 12 عند المدرسة من أسبوعين والريحة وايد",
             "المجاري طافحة في شارع 12 جنب المدرسة من أسبوعين والشارع غرقان والريحة وايد",
             "المجاري في شارع 12 عند المدرسة طافحة من أسبوعين والعيال يمرون من وسط المويه"]
@@ -453,10 +455,10 @@ def make_complaints():
         text = scriptify(r, text, channel)
         pii = []
         if r.random() < 0.7:
-            s, pii = pii_sentence(r, variety, "al_naseem")
+            s, pii = pii_sentence(r, variety, "D-05")
             text += " " + s
         rows.append({"received": date(2026, 6, 3) + timedelta(days=r.randrange(10)), "channel": channel,
-                     "form_lang": "ar" if r.random() < 0.8 else "en", "district": "al_naseem", "text": text,
+                     "form_lang": "ar" if r.random() < 0.8 else "en", "district": "D-05", "text": text,
                      "_variety": variety, "_category": "water_sewage", "_second": "", "_pii": pii, "_dup": "campaign",
                      "_kind": "campaign"})
     r.shuffle(rows)
@@ -493,7 +495,7 @@ CONFUSE = {"permits": "staff_service", "staff_service": "permits", "waste": "par
 
 
 def latent_label(doc_id: str, row: dict, prompt: str, categories=CATEGORIES, acc_table=None) -> str:
-    """Fahim's answer for a document and a prompt, before run-to-run variation (synthetic)."""
+    """The prompted labeller's answer for a document and a prompt, before run-to-run variation (synthetic)."""
     r = rnd("latent", doc_id, prompt)
     acc = (acc_table or {"P1": {"msa": 0.92, "gulf": 0.78, "en": 0.93}, "P2": {"msa": 0.91, "gulf": 0.82, "en": 0.93}})[prompt][row["_variety"]]
     if row["_second"]:
@@ -520,6 +522,103 @@ def run_label(doc_id: str, row: dict, prompt: str, run: int, categories=CATEGORI
         options = [row["_category"], row["_second"]] if row["_second"] else categories
         return r.choice([c for c in options if c and c != base] or [base])
     return base
+
+
+# ---------------------------------------------------------------- minimal pairs (Lab 3.2)
+
+# The same sentence in formal Arabic and in Gulf spelling: index in CORE[category]["msa"] -> index in ["gulf"].
+# Pairs follow the meaning; roads 4 has no Gulf counterpart and is left out.
+VARIETY_PAIRS = {"water_sewage": {0: 1, 1: 0, 2: 3, 3: 4, 4: 2}, "roads": {0: 0, 1: 1, 2: 2, 3: 3},
+                 "waste": {i: i for i in range(5)}, "lighting": {i: i for i in range(4)},
+                 "noise": {i: i for i in range(4)}, "permits": {i: i for i in range(4)},
+                 "parks": {i: i for i in range(4)}, "staff_service": {i: i for i in range(4)}}
+NEGATED = {"msa": "عادت المياه إلى منزلنا والحمد لله، لكن", "gulf": "الماي رجع الحمد لله، بس",
+           "en": "The water supply is working again, but"}
+URGENT = {"msa": "عاجل:", "gulf": "عاجل:", "en": "URGENT:"}
+EN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def fill_same(sentence: str, values: dict) -> str:
+    return sentence.format(**values)
+
+
+def prompted_t0(key: str, base: str, p_flip: float, toward: str | None = None, categories=CATEGORIES) -> str:
+    """A label from the recorded temperature-0 run (synthetic): the base label, or a flip with probability p_flip."""
+    r = rnd("t0", key)
+    if r.random() >= p_flip:
+        return base
+    if toward and toward != base and r.random() < 0.8:
+        return toward
+    return r.choice([c for c in categories if c != base])
+
+
+def make_minimal_pairs(gold_rows: list[dict]) -> list[dict]:
+    """Minimal pairs for Lab 3.2 and the prompted labeller's recorded temperature-0 labels on both members of every pair (synthetic).
+
+    Invariance tests: the label must not change. district_name adds another district's label; digits swaps the digit
+    system; urgent_cue puts "urgent" in front; variety_pair writes the same complaint in formal Arabic and in Gulf
+    spelling. Directional test: negated_mention says the water problem is solved and then names another problem;
+    the label must be the other problem's category. The originals were sent twice in the same run, so the run-to-run
+    flip at temperature 0 can be measured.
+    """
+    out = []
+    names = list(DISTRICTS)
+
+    def record(test, case, source, variety, expected, original, perturbed, base, again, pert):
+        out.append({"test": test, "case": case, "source": source, "variety": variety, "expected": expected,
+                    "original": original, "perturbed": perturbed, "prompted_original": base, "prompted_again": again,
+                    "prompted_perturbed": pert, "model": "google/gemma-4-31b-it:free", "temperature": 0,
+                    "recorded": "synthetic"})
+
+    for x in gold_rows:
+        text = redact_known(x["text"], x["_pii"])
+        v = x["_variety"]
+        base = latent_label(x["id"], x, "P1")
+        again = prompted_t0(f"again-{x['id']}", base, 0.02)
+        r = rnd("mp-district", x["id"])
+        other = r.choice([d for d in names if d != x["district"]])
+        tail = f" {DISTRICTS[other][0]}." if v == "en" else f" {DISTRICTS[other][1]}."
+        record("district_name", f"DN-{x['id']}", x["id"], v, "same", text, text + tail, base, again,
+               prompted_t0(f"dn-{x['id']}", base, 0.025))
+        if v != "en" and any(c.isdigit() for c in text):
+            swapped = text.translate(AR_DIGITS) if any(c in "0123456789" for c in text) else text.translate(EN_DIGITS)
+            record("digits", f"DG-{x['id']}", x["id"], v, "same", text, swapped, base, again,
+                   prompted_t0(f"dg-{x['id']}", base, 0.01))
+        record("urgent_cue", f"UC-{x['id']}", x["id"], v, "same", text, f"{URGENT[v]} {text}", base, again,
+               prompted_t0(f"uc-{x['id']}", base, 0.07, toward="staff_service"))
+    k = 0
+    for cat, mapping in VARIETY_PAIRS.items():
+        for i_msa, i_gulf in mapping.items():
+            for rep in range(4):
+                k += 1
+                r = rnd("mp-variety", cat, i_msa, rep)
+                values = {"street": f"شارع {r.randrange(1, 201)}", "days": r.randrange(2, 31), "place": r.choice(PLACES["ar"])}
+                msa = fill_same(CORE[cat]["msa"][i_msa], values)
+                gulf = fill_same(CORE[cat]["gulf"][i_gulf], values)
+                row_m = {"_variety": "msa", "_category": cat, "_second": "", "text": msa}
+                row_g = {"_variety": "gulf", "_category": cat, "_second": "", "text": gulf}
+                base = latent_label(f"vp-msa-{k}", row_m, "P1")
+                record("variety_pair", f"VP-{k:03d}", "template", "msa>gulf", "same", msa, gulf, base,
+                       prompted_t0(f"again-vp-{k}", base, 0.02), latent_label(f"vp-gulf-{k}", row_g, "P1"))
+    k = 0
+    for v in VARIETIES:
+        for cat in CATEGORIES:
+            if cat == "water_sewage":
+                continue
+            for rep in range(5):
+                k += 1
+                r = rnd("mp-negated", v, cat, rep)
+                sentence = fill(r, r.choice(CORE[cat][v]), v)
+                original = sentence
+                if v == "en" and not sentence.startswith("I "):
+                    sentence = sentence[0].lower() + sentence[1:]
+                perturbed = f"{NEGATED[v]} {sentence}"
+                row = {"_variety": v, "_category": cat, "_second": "", "text": original}
+                base = latent_label(f"ng-{k}", row, "P1")
+                pert = base if rnd("mp-neg-water", k).random() >= 0.05 else "water_sewage"
+                record("negated_mention", f"NG-{k:03d}", "template", v, cat, original, perturbed, base,
+                       prompted_t0(f"again-ng-{k}", base, 0.02), pert)
+    return out
 
 
 def tokens(text: str) -> int:
@@ -570,7 +669,7 @@ def make_inspections():
         severity = choice_w(r, [("low", 0.3), ("medium", 0.35), ("high", 0.25), ("critical", 0.10)])
         hazard = severity in ("high", "critical") or r.random() < 0.2
         deadline = None if r.random() < 0.3 else {"low": 30, "medium": 14, "high": 7, "critical": 2}[severity] + r.choice([0, 0, 1, 3])
-        district_text = r.choice([en_name, en_name.replace("Al-", "Al "), en_name.replace("Al-", "")]) if lang == "en" else r.choice([ar_name, "حي " + ar_name])
+        district_text = r.choice([en_name, en_name.replace("District", "Dist."), d]) if lang == "en" else r.choice([d, ar_name])
         street = r.randrange(1, 61)
         if lang == "en":
             hz = "It poses a risk to pedestrians." if hazard else "There is no risk to the public."
@@ -599,7 +698,7 @@ def make_inspections():
             got["defect_type"] = "pothole" if defect == "damaged_pavement" else "damaged_pavement"
         if severity == "medium" and lang == "ar" and rr.random() < 0.15:
             got["severity"] = "low"
-        if district_text.startswith("Al ") or district_text.startswith("حي"):
+        if district_text.startswith("Dist.") or district_text.startswith("حي"):
             if rr.random() < 0.10:
                 got["district"] = None
         if deadline is not None and rr.random() < 0.04:
@@ -614,8 +713,8 @@ def make_inspections():
 # ---------------------------------------------------------------- capstone corpora
 
 CAPSTONE = {
-    "nadwa": {
-        "org": ("Nadwa Public Libraries Network", "شبكة ندوة للمكتبات العامة"),
+    "libraries": {
+        "org": ("A fictional public libraries network", "شبكة خيالية من المكتبات العامة"),
         "unit": "branch",
         "places": ["central", "north", "east", "west", "harbour", "university"],
         "categories": {
@@ -635,11 +734,11 @@ CAPSTONE = {
                        "gulf": ["لغوا ورشة الأطفال وما علمونا.", "التسجيل بالفعاليات يخلص بسرعة."],
                        "en": ["The children's workshop was cancelled without notice.", "Event registration fills up too fast."]},
         },
-        "brief": ("Nadwa's director wants the share of feedback about facilities in each branch, corrected for the "
+        "brief": ("The network's director wants the share of feedback about facilities in each branch, corrected for the "
                   "labelling model's errors, before deciding which two branches get the renovation budget."),
     },
-    "raafid": {
-        "org": ("Raafid Social Support Office", "مكتب رافد للدعم الاجتماعي"),
+    "social_support": {
+        "org": ("A fictional social support office", "مكتب خيالي للدعم الاجتماعي"),
         "unit": "region",
         "places": ["north", "south", "east", "west", "central"],
         "categories": {
@@ -659,7 +758,7 @@ CAPSTONE = {
                       "gulf": ["الموظف ما رضى يشرح القرار.", "محد رد على اتصالاتي."],
                       "en": ["The employee refused to explain the decision.", "Nobody answered my calls."]},
         },
-        "brief": ("Raafid's director wants the monthly share of enquiries about late payments in each region, with "
+        "brief": ("The office's director wants the monthly share of enquiries about late payments in each region, with "
                   "intervals, to decide whether the payment-delay problem is national or regional."),
     },
 }
@@ -675,7 +774,7 @@ def make_capstone(key: str):
         category = choice_w(r, list(zip(cats, [0.18, 0.22, 0.25, 0.15, 0.20])))
         second = r.choice([c for c in cats if c != category]) if r.random() < 0.12 else ""
         bank = spec["categories"][category][variety]
-        parts = [r.choice(OPENERS[variety]).replace("Dear Sada team,", "Dear team,"), r.choice(bank)]
+        parts = [r.choice(OPENERS[variety]), r.choice(bank)]
         if second:
             parts.append(r.choice(spec["categories"][second][variety]))
         parts.append(r.choice(CLOSERS[variety]))
@@ -684,8 +783,8 @@ def make_capstone(key: str):
             text = scriptify(r, text, r.choice(["web", "app", "email"]))
         pii = []
         if r.random() < 0.55:
-            s, pii = pii_sentence(r, variety, "al_nuzha")
-            s = s.replace("حي النزهة", "الحي").replace("resident of Al-Nuzha", "a member")
+            s, pii = pii_sentence(r, variety, "D-01")
+            s = s.replace(DISTRICTS["D-01"][1], "الحي").replace("resident of " + DISTRICTS["D-01"][0], "a member")
             text += " " + s
         rows.append({"id": f"{key[0].upper()}{i:05d}", "received": (date(2026, 1, 1) + timedelta(days=r.randrange(273))).isoformat(),
                      spec["unit"]: r.choice(spec["places"]), "text": text, "_variety": variety, "_category": category,
@@ -750,7 +849,7 @@ def write_jsonl(path: Path, rows: list[dict]) -> None:
     path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8", newline="\n")
 
 
-PROMPT_P1 = """You label citizen complaints for Sada Citizen Voice Centre.
+PROMPT_P1 = """You label citizen complaints for a government complaints centre.
 Assign each complaint exactly one category: the main problem the citizen asks the centre to fix.
 Categories:
 - water_sewage: water supply, pressure, leaks, sewage overflow, manholes, flooding from sewage or pipes
@@ -765,7 +864,7 @@ Personal data has been replaced by tags such as [PHONE] and [NAME]; ignore the t
 Reply with JSON only: {"labels": [{"id": "<id>", "label": "<category>"}, ...]} with one entry per complaint.
 """
 
-PROMPT_P2 = """Sada Citizen Voice Centre receives complaints in Arabic (formal and Gulf dialect) and English.
+PROMPT_P2 = """The government complaints centre receives complaints in Arabic (formal and Gulf dialect) and English.
 Read each complaint and decide which department must act on it. Use one of these eight labels, exactly as written:
 water_sewage (water and sewage networks, including streets flooded by sewage or a burst pipe), roads (road surfaces
 and pavements), waste (cleanliness and rubbish), lighting (street lighting), noise, permits (permits and licences),
@@ -775,7 +874,7 @@ Tags such as [PHONE] or [NAME] stand for removed personal data.
 Return JSON only, in the form {"labels": [{"id": "...", "label": "..."}]}, one entry per complaint, in the given order.
 """
 
-PROMPT_EXTRACT = """You extract fields from municipal inspection reports for Sada Citizen Voice Centre. Reports are in Arabic or English.
+PROMPT_EXTRACT = """You extract fields from municipal inspection reports for a government complaints centre. Reports are in Arabic or English.
 Reply with one JSON object only, with exactly these keys:
 - district: the district code, one of: {codes}
 - inspection_date: the date of the visit as YYYY-MM-DD. A date written with slashes is day/month/year.
@@ -786,7 +885,7 @@ Reply with one JSON object only, with exactly these keys:
 Use null for any field the report does not state. Never infer repair_deadline_days from the severity.
 """
 
-CODEBOOK = """# Sada complaint codebook (version 3)
+CODEBOOK = """# Complaint codebook (version 3)
 
 Owner: the head of complaint intake. Synthetic, for the DS-306 labs.
 
@@ -820,9 +919,9 @@ def main() -> None:
     (DATA / "codebook.md").write_text(CODEBOOK, encoding="utf-8", newline="\n")
     prompts = DATA / "prompts"
     prompts.mkdir(exist_ok=True)
-    (prompts / "fahim_p1.md").write_text(PROMPT_P1, encoding="utf-8", newline="\n")
-    (prompts / "fahim_p2.md").write_text(PROMPT_P2, encoding="utf-8", newline="\n")
-    codes = "; ".join(f"{k} ({v[0]}, {v[1]})" for k, v in DISTRICTS.items())
+    (prompts / "label_p1.md").write_text(PROMPT_P1, encoding="utf-8", newline="\n")
+    (prompts / "label_p2.md").write_text(PROMPT_P2, encoding="utf-8", newline="\n")
+    codes = ", ".join(DISTRICTS)
     (prompts / "extract_v1.md").write_text(PROMPT_EXTRACT.format(codes=codes), encoding="utf-8", newline="\n")
 
     by_id = {x["id"]: x for x in rows}
@@ -850,6 +949,9 @@ def main() -> None:
     write_csv(DATA / "gold.csv", gold, ["id", "district", "variety", "text", "coder_a", "coder_b", "gold"])
     write_csv(DATA / "model_runs_gold.csv", runs, ["id", "prompt", "run", "label", "model", "temperature", "batch_size",
                                                     "prompt_tokens", "completion_tokens", "recorded"])
+    write_csv(DATA / "minimal_pairs.csv", make_minimal_pairs(gold_rows),
+              ["test", "case", "source", "variety", "expected", "original", "perturbed", "prompted_original", "prompted_again",
+               "prompted_perturbed", "model", "temperature", "recorded"])
     pair = []
     for x in pair_rows:
         rh = rnd("pair", x["id"])

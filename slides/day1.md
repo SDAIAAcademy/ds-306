@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,12 +32,12 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Near-duplicates**: Shingles, Jaccard similarity and MinHash, and a keep rule that the count can defend
 - **Session 4 · Redacting personal data**: Personal data in free text: patterns, cue words and a miss rate measured on an audited sample
 
-#### [day1#the-case] Sada Citizen Voice Centre wants numbers it can defend
+#### [day1#the-case] A fictional government complaints centre wants numbers it can defend
 
 *The case for the week*
 
 - **20,000 complaints** from 12 districts, in formal Arabic, Gulf dialect and English
-- **Fahim** (فهيم): the centre's labelling prompt on an open-weight model
+- **The prompted labeller**: the centre's labelling prompt on an open-weight model
 - **500 inspection reports** whose fields go into a table
 - By Day 4: sewage complaints per 10,000 residents, by district
 
@@ -178,11 +178,11 @@ Profile the corpus by language, length, channel and duplicate rate, and test the
 - Write a normalisation function in named layers
 - Measure the vocabulary change of each layer and name what it merges
 
-#### [day1#recap-ds202] You already repair encodings and build matching keys; today the goal is measurement
+#### [day1#recap-encodings-keys] You already repair encodings and build matching keys; today the goal is measurement
 
-*Recap from DS-202*
+*Recap from FN-101 and FN-104*
 
-- **In DS-202.** Encoding repair (Windows-1256 read as UTF-8) and a normalised name key for matching records, kept beside the stored name.
+- **In FN-101 and FN-104.** Encoding repair (Windows-1256 read as UTF-8) in FN-101; a normalised Arabic name key for matching records, kept beside the stored name, in FN-104.
 - **Here.** Normalising whole texts for counting and classifying: which rules, in which order, and what each does to the vocabulary a model sees.
 
 #### [day1#same-word-many-codes] Text pasted from a PDF looks Arabic and is made of different characters
@@ -241,9 +241,9 @@ The course uses its own rules: CAMeL Tools 1.6 installs a deep learning framewor
 | marks | −2,488 |
 | alef | −33 |
 | yeh_teh | −68 |
-| digits | −1,018 |
+| digits | −1,027 |
 
-Distinct tokens over the Arabic complaints: 14,158 raw, 7,271 after all six layers.
+Distinct tokens over the Arabic complaints: 14,166 raw, 7,270 after all six layers.
 
 #### [day1#rules-cost] A normalisation rule removes noise and, sometimes, a difference that mattered
 
@@ -269,7 +269,7 @@ Distinct tokens over the Arabic complaints: 14,158 raw, 7,271 after all six laye
 | شنو, ويش | وش | what |
 | واااايد | وايد | a lot (letters repeated three times or more) |
 
-Lab 1.2: the stretched letters fired in 872 complaints; the map took the vocabulary from 7,271 to 7,212.
+Lab 1.2: the stretched letters fired in 872 complaints; the map took the vocabulary from 7,270 to 7,206.
 
 > **Why not translate?** وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.
 
@@ -360,19 +360,19 @@ All pairs would be about 200 million comparisons. The bands leave about 102,000 
 
 | Step | Pairs |
 | --- | --- |
-| Candidates from the bands | 102,089 |
-| Confirmed | 10,957 |
+| Candidates from the bands | 102,421 |
+| Confirmed | 10,976 |
 
-#### [day1#keep-rule] The keep rule removes 1,000 messages and flags 582 as one campaign
+#### [day1#keep-rule] The keep rule removes 998 messages and flags 582 as one campaign
 
 *Lab 1.3, step 4*
 
 | Group | Rule | Messages |
 | --- | --- | --- |
-| Fewer than 20 members | Keep the earliest; the others are copies | 1,000 removed |
+| Fewer than 20 members | Keep the earliest; the others are copies | 998 removed |
 | 20 members or more | Keep all, flag `campaign` | 582 flagged |
 
-All 582 flagged messages are from Al-Naseem, sent in ten days of June, about one sewer on Street 12.
+All 582 flagged messages are from District D-05, sent in ten days of June, about one sewer on Street 12.
 
 #### [day1#threshold-tradeoff] A threshold trades copies missed against real complaints dropped
 
@@ -430,7 +430,7 @@ Find near-duplicate complaints with character shingles and MinHash, group them, 
 - It limits their use, and data analysis with them, to data classified Public
 - Complaints with names and numbers are not Public
 
-- **At Sada.** Redacted text is classified again by the data protection officer. Text that stays above Public goes to a locally served model (llama.cpp, Ollama), never to a free hosted one.
+- **At the complaints centre.** Redacted text is classified again by the data protection officer. Text that stays above Public goes to a locally served model (llama.cpp, Ollama), never to a free hosted one.
 
 #### [day1#what-is-there] A person marked 339 personal values in 500 complaints
 
@@ -543,8 +543,8 @@ Mask phone numbers, identity numbers, emails and names, measure the misses on 50
 - **Rules are decisions.** Each normalisation layer and each keep rule has a name, a number and a reason. The raw text stays.
 - **Measure misses.** A redaction is reported with its miss rate on a human-marked sample, by type and language.
 
-#### [day1#next] Day 2: Labels you can trust
+#### [day1#next] Day 2: From word lists to learned classifiers
 
 *Next*
 
-Bring a partner for the first lab: you will label 40 complaints together, without AI. Read the codebook in labs/data/codebook.md tonight.
+Read the codebook in labs/data/codebook.md tonight. Write five words you would use to find water and sewage complaints, in Arabic and in English.

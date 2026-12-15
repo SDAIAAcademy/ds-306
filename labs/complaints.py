@@ -1,4 +1,4 @@
-"""Shared plumbing for the DS-306 labs: the Sada Citizen Voice Centre case.
+"""Shared plumbing for the DS-306 labs: the case of a fictional government complaints centre.
 
 The ideas are taught in the notebooks. This module holds the repeated parts: paths and quick mode,
 loading the case data, reference results for the safety nets, scores with bootstrap intervals,
@@ -32,15 +32,15 @@ try:
 except ImportError:
     pass
 
-QUICK = os.getenv("SADA_QUICK", "0") == "1"
+QUICK = os.getenv("COMPLAINTS_QUICK", "0") == "1"
 PROVIDER_URL = os.getenv("LLM_BASE_URL", "https://openrouter.ai/api/v1")
 API_KEY = os.getenv("OPENROUTER_API_KEY") or os.getenv("LLM_API_KEY", "")
-CHAT_MODEL = os.getenv("SADA_MODEL", "google/gemma-4-31b-it:free")
-EMBED_MODEL = os.getenv("SADA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b:free")
-FALLBACKS = [m for m in os.getenv("SADA_FALLBACKS", "google/gemma-4-26b-a4b-it:free").split(",") if m]
-USE_CACHE = os.getenv("SADA_CACHE", "1") == "1"
-MIN_INTERVAL = float(os.getenv("SADA_MIN_INTERVAL", "3.1"))  # free endpoints allow 20 requests a minute
-_STANDIN = os.getenv("SADA_STANDIN", "0") == "1" or not API_KEY
+CHAT_MODEL = os.getenv("COMPLAINTS_MODEL", "google/gemma-4-31b-it:free")
+EMBED_MODEL = os.getenv("COMPLAINTS_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b:free")
+FALLBACKS = [m for m in os.getenv("COMPLAINTS_FALLBACKS", "google/gemma-4-26b-a4b-it:free").split(",") if m]
+USE_CACHE = os.getenv("COMPLAINTS_CACHE", "1") == "1"
+MIN_INTERVAL = float(os.getenv("COMPLAINTS_MIN_INTERVAL", "3.1"))  # free endpoints allow 20 requests a minute
+_STANDIN = os.getenv("COMPLAINTS_STANDIN", "0") == "1" or not API_KEY
 
 CATEGORIES = ["water_sewage", "roads", "waste", "lighting", "noise", "permits", "parks", "staff_service"]
 VARIETIES = ["msa", "gulf", "en"]
@@ -48,7 +48,7 @@ CALLS = {"chat": 0, "embed": 0, "cached": 0, "prompt_tokens": 0, "completion_tok
 
 
 def pick(full, quick):
-    """The small value in quick mode (SADA_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (COMPLAINTS_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -79,8 +79,8 @@ def reference(name: str):
 
 
 def keep(name: str, value) -> None:
-    """Writes a reference result when SADA_WRITE_REF=1 (the course team's full solution run)."""
-    if os.getenv("SADA_WRITE_REF") == "1" and not QUICK:
+    """Writes a reference result when COMPLAINTS_WRITE_REF=1 (the course team's full solution run)."""
+    if os.getenv("COMPLAINTS_WRITE_REF") == "1" and not QUICK:
         REFERENCE.mkdir(parents=True, exist_ok=True)
         (REFERENCE / f"{name}.json").write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n",
                                                 encoding="utf-8", newline="\n")
@@ -129,12 +129,12 @@ def redaction_audit() -> pd.DataFrame:
 
 
 def runs_gold() -> pd.DataFrame:
-    """Recorded labels of Fahim on the gold set: two prompts x three runs. Synthetic (see labs/README.md)."""
+    """Recorded labels of the prompted labeller on the gold set: two prompts x three runs. Synthetic (see labs/README.md)."""
     return pd.read_csv(DATA / "model_runs_gold.csv")
 
 
 def labels_all() -> pd.DataFrame:
-    """Recorded labels of Fahim (prompt 1, run 1) for all 20,000 complaints. Synthetic."""
+    """Recorded labels of the prompted labeller (prompt 1, run 1) for all 20,000 complaints. Synthetic."""
     return pd.read_csv(DATA / "model_labels_all.csv.gz")
 
 
@@ -147,8 +147,8 @@ def codebook() -> str:
 
 
 def prompt(version: str) -> str:
-    """Fahim's prompts by version ("P1", "P2"), or another prompt file by name ("extract_v1")."""
-    name = f"fahim_{version.lower()}" if version.upper() in ("P1", "P2") else version
+    """The prompted labeller's prompts by version ("P1", "P2"), or another prompt file by name ("extract_v1")."""
+    name = f"label_{version.lower()}" if version.upper() in ("P1", "P2") else version
     return (DATA / "prompts" / f"{name}.md").read_text(encoding="utf-8")
 
 
@@ -184,12 +184,26 @@ def normalise(text: str, layers: list[str] | None = None) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+_DIALECT_RULES: list | None = None
+
+
+def _compiled(rules: pd.DataFrame) -> list:
+    return [(re.compile(rf"(?<!\S){re.escape(normalise(v))}(?!\S)"), normalise(c))
+            for v, c in zip(rules.variant, rules.canonical)]
+
+
 def dialect(text: str, rules: pd.DataFrame | None = None) -> str:
     """Collapses letters repeated three times or more, then applies the course's Gulf spelling map."""
-    rules = pd.read_csv(DATA / "dialect_map.csv") if rules is None else rules
+    global _DIALECT_RULES
+    if rules is None:  # the course's map, read and compiled once
+        if _DIALECT_RULES is None:
+            _DIALECT_RULES = _compiled(pd.read_csv(DATA / "dialect_map.csv"))
+        compiled = _DIALECT_RULES
+    else:
+        compiled = _compiled(rules)
     t = re.sub(r"(.)\1{2,}", r"\1", text)
-    for v, c in zip(rules.variant, rules.canonical):
-        t = re.sub(rf"(?<!\S){re.escape(normalise(v))}(?!\S)", normalise(c), t)
+    for pattern, canonical in compiled:
+        t = pattern.sub(canonical, t)
     return t
 
 
@@ -219,6 +233,37 @@ def guess_variety(text: str) -> str:
         return "en"
     words = set(tokens(dialect(normalise(text))))
     return "gulf" if words & {normalise(w) for w in GULF_MARKERS} else "msa"
+
+
+# ---------- word lists (Lab 2.1) and minimal pairs (Lab 3.2) ----------
+
+PREFIXES = ("", "ال", "وال", "بال", "فال", "لل", "و", "ب", "ف", "ل")
+
+
+def words(text: str) -> list[str]:
+    """The words of a complaint after the Day 1 normalisation and dialect map: letters only, lower case."""
+    return re.findall(r"[^\W\d_]+", dialect(normalise(text)).lower())
+
+
+def listed(text: str, entries: list[str]) -> bool:
+    """True when the text holds a listed word, alone or after the article and the one-letter prefixes و ب ف ل."""
+    ws = set(words(text))
+    return any(p + normalise(e).lower() in ws for e in entries for p in PREFIXES)
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """The Wilson 95% interval for k events in n trials (a flip rate, a miss rate)."""
+    if n == 0:
+        return (float("nan"), float("nan"))
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return (round(float(max(0.0, centre - half)), 3), round(float(min(1.0, centre + half)), 3))
+
+
+def minimal_pairs() -> pd.DataFrame:
+    """Minimal pairs over the gold set and templates, with the prompted labeller's recorded temperature-0 labels (synthetic)."""
+    return pd.read_csv(DATA / "minimal_pairs.csv")
 
 
 PII_TAGS = {"phone": "[PHONE]", "national_id": "[ID]", "email": "[EMAIL]", "name": "[NAME]"}
@@ -429,7 +474,7 @@ def standin_vector(text: str, dim: int = 384) -> list[float]:
     return v.tolist()
 
 
-# ---------- the batch format the labs use with Fahim ----------
+# ---------- the batch format the labs use with the prompted labeller ----------
 
 def batch_message(docs: pd.DataFrame) -> str:
     return "\n".join(f"{i}: {t}" for i, t in zip(docs["id"], docs["text"]))

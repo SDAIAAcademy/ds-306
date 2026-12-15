@@ -10,7 +10,7 @@
       },
       {
         "code": "LO2",
-        "description": "Implement sparse, embedding-based and prompted classifiers and score them on one held-out gold set, given a training pool and a fixed budget of model calls"
+        "description": "Implement word-list, sparse, embedding-based and prompted classifiers and score them by language on one held-out gold set, given a training pool and a fixed budget of model calls"
       },
       {
         "code": "LO3",
@@ -22,7 +22,7 @@
       },
       {
         "code": "LO5",
-        "description": "Evaluate a language model as an annotator and decide whether its labels can feed a downstream estimate, given labels from two prompts and three runs over the gold set"
+        "description": "Evaluate a language model as an annotator from its agreement with people, minimal-pair tests and dialect gaps, and decide whether its labels can feed a downstream estimate, given recorded labels over the gold set and over perturbed texts"
       },
       {
         "code": "LO6",
@@ -63,8 +63,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
       "slide": 12
     },
     {
@@ -99,8 +99,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
       "slide": 22
     },
     {
@@ -135,8 +135,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
       "slide": 32
     },
     {
@@ -171,8 +171,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
       "slide": 42
     },
     {
@@ -207,45 +207,45 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
       "slide": 3
     },
     {
-      "id": "check-kappa-q1",
+      "id": "check-wordlist-q1",
       "type": "single",
-      "prompt": "Pair A agrees on 94% of complaints for \"staff conduct or not\", with kappa 0.52. Pair B agrees on 88% for \"water and sewage or not\", with kappa 0.71. Staff conduct is rare. Which statement holds?",
+      "prompt": "A sewage word list scores precision 0.90 and recall 0.95 on formal Arabic gold complaints. A manager wants to use it in two districts that write mostly in Gulf dialect. What comes first?",
       "options": [
-        "Pair A, since they agree more often",
-        "Pair B labels water and sewage more correctly",
-        "They cannot be compared at all",
-        "Pair B agrees more beyond chance; Pair A's 94% is mostly agreement on \"no\""
+        "Nothing: recall of 0.95 is high enough for any district",
+        "Add the 25 words the pool ranks highest, then use it",
+        "Measure its precision and recall on the Gulf complaints of the gold set",
+        "Add Gulf words from the gold set until Gulf recall reaches 1.0"
       ],
       "key": {
         "indices": [
-          3
+          2
         ]
       },
       "lo": [
-        "LO5"
+        "LO2"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "With a rare category most agreement is on the negative and would happen by chance; kappa removes it.",
+      "explanation": "A score belongs to the texts it was measured on. A new variety needs its own precision and recall before the list counts anything there.",
       "misconceptions": [
-        "Ranks by raw agreement, which a rare category inflates with easy negatives",
-        "Treats kappa as accuracy: neither number says who is right",
-        "Thinks different categories make the numbers incomparable in every way: kappa is designed to compare beyond chance",
-        ""
+        "Carries a score from one variety to another: the starter list had recall 1.000 on formal Arabic, 0.000 on Gulf",
+        "Adds words without reading them: the top candidates include a campaign's words and grammar",
+        "",
+        "Uses the test set to build the list: its scores would no longer describe complaints it has not seen"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 12
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 14
     },
     {
       "id": "check-sparse-q1",
@@ -279,9 +279,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 22
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 24
     },
     {
       "id": "check-embeddings-q1",
@@ -308,21 +308,21 @@
       "explanation": "A stand-in proves the pipeline runs. It says nothing about the model the question is about.",
       "misconceptions": [
         "Quotes a stand-in result as a model's: the stand-in is lexical and measures nothing about embeddings",
-        "Fills a gap with a general belief: no measurement on Sada's data supports it",
+        "Fills a gap with a general belief: no measurement on the complaints centre's data supports it",
         "",
         "Treats a failed key as a reason to drop an outcome: the run can be repeated"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 31
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 33
     },
     {
       "id": "check-paired-q1",
       "type": "single",
-      "prompt": "The paired difference in gold accuracy, sparse minus embedding, is +0.037 with a 95% interval from −0.003 to +0.073. Which sentence belongs in the report?",
+      "prompt": "The paired difference in gold accuracy, sparse minus embedding, is +0.037 with a 95% interval from 0.000 to +0.073. Which sentence belongs in the report?",
       "options": [
         "The two classifiers perform the same",
         "The sparse classifier is probably better by up to seven points, but a difference of zero cannot be ruled out",
@@ -341,7 +341,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The interval states the range of differences the gold set allows: mostly in favour of the sparse model, zero just inside.",
+      "explanation": "The interval states the range of differences the gold set allows: mostly in favour of the sparse model, zero at its lower end.",
       "misconceptions": [
         "Reads an interval that touches zero as proof of equality: absence of evidence is not evidence of no difference",
         "",
@@ -351,14 +351,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 40
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 42
     },
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "Sparse minus embedding accuracy on the same 300 gold complaints was +0.037, interval −0.003 to +0.073. Unpaired, the interval was 0.093 wide; paired, 0.077. What made the paired interval narrower?",
+      "prompt": "Sparse minus embedding accuracy on the same 300 gold complaints was +0.037, interval 0.000 to +0.073. Unpaired, the interval was 0.090 wide; paired, 0.073. What made the paired interval narrower?",
       "options": [
         "Pairing doubles the number of complaints",
         "The paired bootstrap used more resamples",
@@ -387,19 +387,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
       "slide": 3
     },
     {
       "id": "check-prompted-q1",
       "type": "single",
-      "prompt": "The centre adds a ninth category, \"heat and cooling in public buildings\", with no labelled examples yet. The sparse model scores 0.930 on the old eight; Fahim 0.810. What do you use for the first month?",
+      "prompt": "The centre adds a ninth category, \"heat and cooling in public buildings\", with no labelled examples yet. The sparse model scores 0.930 on the old eight; the prompted labeller 0.810. What do you use for the first month?",
       "options": [
         "The sparse model, since it scores higher",
-        "Fahim with the new category added to its prompt, checked on a small new gold sample",
+        "The prompted labeller with the new category added to its prompt, checked on a small new gold sample",
         "Neither, until 3,000 new labels are collected",
-        "The sparse model for the new category and Fahim for the old ones"
+        "The sparse model for the new category, the prompted labeller for the old ones"
       ],
       "key": {
         "indices": [
@@ -423,23 +423,23 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
       "slide": 11
     },
     {
-      "id": "check-stability-q1",
+      "id": "check-pairs-q1",
       "type": "single",
-      "prompt": "Prompt 1 scores 0.810 on the gold set and prompt 2 scores 0.797. A colleague says the prompts are equivalent, so the published district counts do not depend on the choice. What do you check?",
+      "prompt": "The prompted labeller changes its label on 1.7% of complaints when a district name is added, interval 0.7% to 3.8%. Sent twice unchanged, it changes 1.9% of labels, interval 1.0% to 3.6%. What do you report?",
       "options": [
-        "Nothing: equal accuracy means equal counts",
-        "The flip rate of prompt 1 alone",
-        "Which prompt uses fewer tokens",
-        "How many labels differ between the prompts, and the counts by category and district under each"
+        "District names change 1.7% of labels",
+        "No evidence that district names change labels: the rate is at the run-to-run baseline",
+        "District names are proven to have no effect",
+        "Run the test again with fewer pairs until it fails"
       ],
       "key": {
         "indices": [
-          3
+          1
         ]
       },
       "lo": [
@@ -449,28 +449,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A third of the labels change between the prompts while accuracy stays put. Counts are built from labels, not from accuracy.",
+      "explanation": "An edit's effect is the flip rate above what repetition alone produces. Here there is no such excess, within the precision of 300 pairs.",
       "misconceptions": [
-        "Treats equal accuracy as equal labels: the same score can come from different complaints being wrong",
-        "Checks run noise instead of the prompt effect",
-        "Changes the subject to cost: the question is whether the counts depend on the prompt",
-        ""
+        "Reads any flip as an effect of the edit: the model flips this often without any edit",
+        "",
+        "Treats overlapping intervals as proof of no effect at all: the test can only rule out large effects",
+        "Changes the test after seeing the result"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 20
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 24
     },
     {
       "id": "check-dialect-q1",
       "type": "single",
-      "prompt": "Fahim misses more sewage complaints in Gulf dialect. Al-Naseem's complaints are 60% Gulf, Al-Khalij's 13%. The naive sewage rate is published for both. Which statement holds?",
+      "prompt": "The prompted labeller misses more sewage complaints in Gulf dialect. District D-05's complaints are 60% Gulf, District D-06's 13%. The naive sewage rate is published for both. Which statement holds?",
       "options": [
-        "Al-Naseem's rate is under-stated more than Al-Khalij's, so the gap between them looks smaller than it is",
+        "District D-05's rate is under-stated more than District D-06's, so the gap between them looks smaller than it is",
         "Both are under-stated equally, so the comparison is fair",
-        "Al-Naseem's rate is over-stated",
+        "District D-05's rate is over-stated",
         "The rates are fine because overall accuracy is 0.81"
       ],
       "key": {
@@ -496,19 +496,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 28
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 32
     },
     {
       "id": "check-annotator-q1",
       "type": "single",
-      "prompt": "Fahim fails the criteria on Gulf dialect and on stability, and passes on formal Arabic and English. The centre director wants one recommendation. Which one follows from the evidence?",
+      "prompt": "The prompted labeller fails the criteria on Gulf dialect, on two minimal-pair tests and on stability, and passes on formal Arabic and English. Which recommendation for the centre follows from the evidence?",
       "options": [
         "Replace the second coder, since overall kappa is 0.778",
-        "Stop using Fahim for anything",
-        "Keep both human coders; use Fahim's labels for counts only with a correction from the human sample, by variety",
-        "Lower the stability criterion to 80% so that Fahim passes"
+        "Stop using it for anything",
+        "Keep both human coders; use its labels for counts only, with a correction from the human sample by variety",
+        "Lower the stability criterion to 80% so that it passes"
       ],
       "key": {
         "indices": [
@@ -532,17 +532,17 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 36
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 42
     },
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "Fahim failed the criteria on Gulf dialect (kappa 0.187 below the human pair) and on stability (80.3% of complaints with three agreeing runs). What did the reliability memo recommend?",
+      "prompt": "The prompted labeller failed the criteria on Gulf dialect (kappa 0.187 below the human pair), on the Gulf rewrite of the minimal pairs (27.9% of labels changed) and on stability (80.3% of complaints with three agreeing runs). What did the reliability memo recommend?",
       "options": [
-        "Stop using Fahim's labels altogether",
-        "Keep the second coder; use Fahim's labels for counts, corrected with the gold set by variety",
+        "Stop using its labels altogether",
+        "Keep the second coder; use the prompted labeller's labels for counts, corrected with the gold set by variety",
         "Replace the coder with the majority of three runs",
         "Relax the stability criterion to 80%"
       ],
@@ -568,8 +568,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
       "slide": 3
     },
     {
@@ -604,9 +604,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 9
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 10
     },
     {
       "id": "check-field-q1",
@@ -640,9 +640,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 16
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 19
     },
     {
       "id": "check-clusters-q1",
@@ -677,14 +677,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 22
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 26
     },
     {
       "id": "check-corrected-q1",
       "type": "single",
-      "prompt": "One rectifier for all complaints (−0.030) raises every district's rate by about the same amount, 5.4 to 5.8 per 10,000. The stratified rectifiers raise Al-Naseem by 9.9 and Al-Khalij by 0.0. Which reason justifies stratifying?",
+      "prompt": "One rectifier for all complaints (−0.030) raises every district's rate by about the same amount, 5.4 to 5.8 per 10,000. The stratified rectifiers raise District D-05 by 9.9 and District D-06 by 0.0. Which reason justifies stratifying?",
       "options": [
         "It always gives narrower intervals",
         "It uses more gold complaints",
@@ -714,9 +714,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000,
-      "slide": 29
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 35
     },
     {
       "id": "q-arabic-indic-phone",
@@ -726,7 +726,7 @@
         "The audited sample was marked carelessly",
         "The numbers are typed in Arabic-Indic digits, which the digit class does not cover",
         "Arabic complaints are longer, so numbers are harder to find",
-        "The pattern needs a word boundary before the number"
+        "The pattern needs a word boundary before the number, so numbers joined to a word are missed"
       ],
       "key": {
         "indices": [
@@ -750,15 +750,15 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-normalise-new-column",
       "type": "single",
       "prompt": "Why does the cleaning script write normalised text to a new column instead of replacing the raw text?",
       "options": [
-        "Because the Personal Data Protection Law requires it",
+        "Because the Personal Data Protection Law requires the raw text of each complaint to be kept as received",
         "Because normalised text takes less storage",
         "Because models cannot read the raw text",
         "Because each rule loses information on purpose, and a wrong rule must be reversible"
@@ -785,8 +785,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-campaign-count",
@@ -820,8 +820,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-shingle-digits",
@@ -855,8 +855,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-form-field-split",
@@ -864,7 +864,7 @@
       "prompt": "An analyst compares the share of \"English complaints\" across channels using the form's language field and finds the app has twice the English share of the web form. What should be checked first?",
       "options": [
         "Whether English complaints are longer",
-        "Whether app users are more often English speakers",
+        "Whether app users are more often English speakers than the users of the web form",
         "Whether the field agrees with the script of the text in each channel",
         "Whether the app received more complaints overall"
       ],
@@ -880,7 +880,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A metadata field is a measurement with its own errors; in the Sada corpus the app default makes a quarter of its \"English\" rows Arabic.",
+      "explanation": "A metadata field is a measurement with its own errors; in the complaints centre's corpus the app default makes a quarter of its \"English\" rows Arabic.",
       "misconceptions": [
         "Checks a property unrelated to how the field was recorded",
         "Accepts the field as truth and explains the pattern it shows",
@@ -890,8 +890,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-gold-held-out",
@@ -901,7 +901,7 @@
         "All three scored on the same held-out gold set, labelled by people",
         "Each scored on the routing labels of the training pool",
         "Each scored by the number of documents it labels per second",
-        "Each scored on its own random test split"
+        "Each scored on its own random test split, drawn from the same corpus of complaints"
       ],
       "key": {
         "indices": [
@@ -925,8 +925,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-char-ngrams-arabic",
@@ -934,7 +934,7 @@
       "prompt": "Why do character n-grams suit a sparse classifier on Arabic complaints?",
       "options": [
         "They need no training data",
-        "They translate dialect into formal Arabic",
+        "They translate dialect spellings into formal Arabic before the classifier sees the text",
         "They ignore the order of letters",
         "Words with a prefix, suffix or spelling variant still share most of their n-grams"
       ],
@@ -960,15 +960,15 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-paired-bootstrap",
       "type": "single",
       "prompt": "Two classifiers reach 0.81 and 0.78 accuracy on the same 300 gold documents. Their separate 95% intervals overlap. What do you conclude?",
       "options": [
-        "The difference is not real, since the intervals overlap",
+        "The difference is not real, since the two separate 95% intervals overlap on the same scale",
         "Compute the interval of the paired difference over the same documents before concluding",
         "The first classifier is better, since 0.81 is higher",
         "Collect a new gold set for each classifier"
@@ -995,8 +995,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-cost-per-thousand",
@@ -1030,8 +1030,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-embedding-budget",
@@ -1040,8 +1040,8 @@
       "options": [
         "One request per document, 3,300 requests",
         "Embed only the gold set and train on it",
-        "Skip embeddings and report the sparse classifier only",
-        "53 requests over two days, or a subsample of the pool, with the vectors cached"
+        "Skip embeddings and report the sparse classifier only, since the budget is too small",
+        "52 requests over two days, or a subsample of the pool, with the vectors cached"
       ],
       "key": {
         "indices": [
@@ -1055,7 +1055,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "3,300 texts in batches of 64 are 52 to 53 requests; caching makes a rerun cost nothing.",
+      "explanation": "3,000 / 64 rounds up to 47 requests and 300 / 64 to 5, so 52 requests: more than one day's 50. Spread them over two days or embed a subsample, and cache the vectors so a rerun costs nothing.",
       "misconceptions": [
         "Ignores batching, which the endpoint supports",
         "Trains and scores on the same documents",
@@ -1065,8 +1065,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-null-not-invented",
@@ -1076,7 +1076,7 @@
         "Make the field optional and instruct the model to return null when the report does not state it",
         "Set a default of 14 days in the schema",
         "Drop the field from the schema",
-        "Nothing: the model will pick a typical deadline"
+        "Nothing: when the report is silent, the model will pick a typical deadline for that kind of defect"
       ],
       "key": {
         "indices": [
@@ -1100,8 +1100,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-field-precision",
@@ -1135,15 +1135,15 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-day-month-swap",
       "type": "single",
       "prompt": "Errors in the inspection date field occur only in reports that write dates as 05/03/2026, and only when the day is 12 or less. What is happening?",
       "options": [
-        "Arabic-Indic digits confuse the model",
+        "Arabic-Indic digits in these reports confuse the model when it reads the date",
         "The schema type for dates is wrong",
         "The model reads dd/mm dates as mm/dd when both readings are possible",
         "The reference extraction is wrong"
@@ -1170,8 +1170,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-validation-not-accuracy",
@@ -1181,7 +1181,7 @@
         "That each value has an allowed type and range, not that it matches the report",
         "That the model did not invent values",
         "That precision and recall are 1",
-        "That the extracted values are correct"
+        "That the extracted values are correct, because every one of them passed the schema"
       ],
       "key": {
         "indices": [
@@ -1205,8 +1205,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-negation",
@@ -1240,8 +1240,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-naive-biased",
@@ -1275,15 +1275,15 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-correction-sample",
       "type": "single",
       "prompt": "You correct a model-label rate with a human-labelled gold set. Why must the gold set be a random sample of the same corpus?",
       "options": [
-        "Because a random sample has no labelling errors",
+        "Because a random sample has no labelling errors, unlike documents chosen by the analyst",
         "Because the correction estimates the model's errors on the documents being counted",
         "Because random samples are larger",
         "Because the model was trained on it"
@@ -1310,8 +1310,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-stratify-language",
@@ -1320,7 +1320,7 @@
       "options": [
         "Drop Gulf complaints from the rate",
         "Use only the gold set to compute district rates",
-        "Apply one overall correction factor to every district",
+        "Apply one overall correction factor, estimated on the whole gold set, to every district",
         "Estimate the correction separately by variety and apply it to each district's mix"
       ],
       "key": {
@@ -1345,8 +1345,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-interval-corrected",
@@ -1356,7 +1356,7 @@
         "Because the correction adds the uncertainty of an error rate estimated on a few hundred documents",
         "Because the corrected rate is always larger",
         "Because the naive rate has no uncertainty",
-        "Because bootstrap intervals are wider than formula intervals"
+        "Because bootstrap intervals are always wider than intervals computed from a formula for a proportion"
       ],
       "key": {
         "indices": [
@@ -1380,15 +1380,15 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-version-record",
       "type": "single",
       "prompt": "A rate computed from model labels is published. Which record must travel with the labels so the number can be reproduced?",
       "options": [
-        "The number of complaints only",
+        "The number of complaints only, since the same complaints always give the same labels",
         "A screenshot of the dashboard",
         "The model identifier, the prompt version, the settings and the date of the run",
         "The name of the analyst"
@@ -1415,83 +1415,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
-    },
-    {
-      "id": "q-kappa-prevalence",
-      "type": "single",
-      "prompt": "Two coders agree on 96% of documents for \"parks or not\". Cohen's kappa is 0.55. How can both be true?",
-      "options": [
-        "The coders disagree on easy documents",
-        "Kappa penalises coders who label quickly",
-        "Parks is rare, so most agreement is on \"not parks\" and would happen by chance",
-        "Kappa was computed wrongly"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO5"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "With a rare category, chance agreement is high; kappa measures agreement beyond it.",
-      "misconceptions": [
-        "Invents a cause the numbers do not show",
-        "Kappa knows nothing about speed",
-        "",
-        "Distrusts the statistic instead of reading it"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
-    },
-    {
-      "id": "q-stability-meaning",
-      "type": "single",
-      "prompt": "Three runs of the same prompt give different labels for 8% of the gold documents. What does this measure?",
-      "options": [
-        "How much of a single run's labelling is chance at these settings",
-        "The difficulty of the codebook for people",
-        "A bug in the parsing code",
-        "The model's accuracy"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO5"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Run-to-run disagreement is the instrument's noise; a single run carries it silently.",
-      "misconceptions": [
-        "",
-        "Measures the model, not the coders",
-        "Assumes variation must be a bug",
-        "Confuses agreement with itself and agreement with the truth"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-criteria-first",
       "type": "single",
-      "prompt": "Before reading Fahim's results, the team writes: \"Replace the second coder only if model-gold kappa is at least the human pair's kappa minus 0.05 in every variety.\" Why write it first?",
+      "prompt": "Before reading the prompted labeller's results, the team writes: \"Replace the second coder only if model-gold kappa is at least the human pair's kappa minus 0.05 in every variety.\" Why write it first?",
       "options": [
         "Because kappa cannot be computed afterwards",
         "To make the model look better",
@@ -1520,13 +1450,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-dialect-gap-report",
       "type": "single",
-      "prompt": "Fahim reaches 0.85 accuracy overall and 0.66 on Gulf dialect complaints. What goes in the reliability memo?",
+      "prompt": "The prompted labeller reaches 0.85 accuracy overall and 0.66 on Gulf dialect complaints. What goes in the reliability memo?",
       "options": [
         "The overall 0.85, since it summarises all documents",
         "Accuracy by variety with intervals, the confusion behind the gap, and its effect on counts",
@@ -1555,8 +1485,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-replace-coder",
@@ -1590,13 +1520,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-pipeline-order",
       "type": "single",
-      "prompt": "In which order does a text-measurement pipeline at Sada run?",
+      "prompt": "In which order does a text-measurement pipeline at the complaints centre run?",
       "options": [
         "Deduplicate, classify, correct, redact",
         "Normalise, classify, redact, report",
@@ -1625,8 +1555,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-brief-question",
@@ -1660,8 +1590,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-defence-relabel",
@@ -1695,8 +1625,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-public-corpus",
@@ -1730,13 +1660,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-cluster-language",
       "type": "single",
-      "prompt": "Five clusters of 1,000 complaint vectors agree with the routing labels at an adjusted Rand index of 0.005 and with the guessed language variety at 0.642. What should the report on the clusters say?",
+      "prompt": "Five clusters of 1,000 complaint vectors agree with the routing labels at an adjusted Rand index of 0.005 and with the guessed language variety at 0.643. What should the report on the clusters say?",
       "options": [
         "The clusters group complaints by language more than by topic, so their sizes are not topic counts",
         "The routing labels are wrong, since the clusters disagree with them",
@@ -1765,13 +1695,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-census-interval",
       "type": "single",
-      "prompt": "Sada counts every one of its 20,000 complaints, then corrects the count with 300 gold complaints. Where does the interval of the corrected district rate come from?",
+      "prompt": "The complaints centre counts every one of its 20,000 complaints, then corrects the count with 300 gold complaints. Where does the interval of the corrected district rate come from?",
       "options": [
         "From the three runs of the model",
         "There is no interval, because all complaints were counted",
@@ -1800,8 +1730,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
     },
     {
       "id": "q-defend-stratify",
@@ -1835,8 +1765,730 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268692000,
-      "updatedAt": 1797268692000
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000
+    },
+    {
+      "id": "q-form-field-channel",
+      "type": "single",
+      "prompt": "An analyst profiles 8,000 complaints before any model reads them. The profile compares the form's language field with the script of each text, the agreed check of language in this audit.\nApp channel: 2,400 complaints; field and script disagree on 360.\nWeb channel: 3,200 complaints; field and script disagree on 96.\nEmail channel: 2,400 complaints; field and script disagree on 48.\nThe monthly report splits every count by the form's language field. Which statement belongs in the profile report?",
+      "options": [
+        "The field is wrong on 6.3% of all complaints, so the split by field is safe in every channel",
+        "The field is wrong on 15% of app complaints, so the split should use the script of the text",
+        "The field is wrong on only 3% of web complaints, so only the email channel needs a check",
+        "The field is wrong on 360 complaints, so the app channel should leave the language split"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "360 / 2,400 = 15% in the app channel, against 96 / 3,200 = 3% on the web and 48 / 2,400 = 2% by email. The overall 504 / 8,000 = 6.3% hides the app channel. The script measures the language of the text itself, so the split should use it.",
+      "misconceptions": [
+        "Averages a channel problem away: the app channel alone is wrong on 15%",
+        "",
+        "Reads a low-rate channel and ignores the worst one",
+        "Drops data instead of measuring the language from the text"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 8
+    },
+    {
+      "id": "q-hamza-merge",
+      "type": "single",
+      "prompt": "A team normalises Arabic complaints in layers before a keyword count. A new layer removes the hamza and madda from alef and writes a final alef maqsura as ya. The number of distinct tokens falls from 12,400 to 7,900. The weekly count of complaints with \"آلي\" (automatic), as in an automatic gate, jumps from 210 to 3,950. A search of the raw text that week finds the word in 205 complaints. What is the most likely explanation?",
+      "options": [
+        "Complaints about automatic gates rose sharply that week, and the new layer finally made all of them visible",
+        "The vocabulary fell by about 36%, which shows the layer removed only noise, as intended",
+        "The layer merged \"إلى\" (to) with \"آلي\" (automatic), so a common word is now counted as a topic",
+        "Removing the hamza split one word into several forms, so the earlier count was too low"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The raw text has the word in 205 complaints, close to the old count of 210, so the jump comes from the rule. Without the hamza and with ى written as ي, \"إلى\" becomes \"الي\", the same form as \"آلي\". A fall of 4,500 / 12,400 = 36% in vocabulary says words were merged, not that the merges were harmless.",
+      "misconceptions": [
+        "Ignores the raw-text search, which shows no rise in the word",
+        "Reads a smaller vocabulary as proof that only noise was removed",
+        "",
+        "Reverses what the layer does: it merges forms, it does not split them"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 20
+    },
+    {
+      "id": "q-campaign-may",
+      "type": "single",
+      "prompt": "A district office receives 1,240 complaints in May. A near-duplicate check at Jaccard similarity 0.7 sorts them into groups. 96 are extra exact copies of messages already counted, each sent again within an hour through the same channel. 130 are resubmissions: the same sender writes again after ten days and adds a new detail. 420 belong to a campaign: almost identical messages from many senders about one blocked drain, over five days. The rest are distinct complaints. The office publishes two monthly figures, complaints received and issues reported. The head of the office asks how to count May. Which rule is best supported?",
+      "options": [
+        "Remove all 646 near-duplicates, so that May shows 594 complaints received and 594 issues",
+        "Keep all 1,240 messages, because each one was written by a resident and deserves a count",
+        "Remove the 420 campaign messages entirely, because organised writing does not stand for residents",
+        "Count 1,144 complaints received after removing the copies, and record the campaign as one issue"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Each of the 96 copies repeats a message already in the count, so 1,240 − 96 = 1,144 messages were really received. A resubmission adds a detail and stays. The 420 campaign messages are one issue for the issue count, and the report says how many messages it had, so nothing is hidden.",
+      "misconceptions": [
+        "Treats copies, resubmissions and a campaign as one kind of duplicate",
+        "Counts the same message twice and lets the campaign set the issue count",
+        "Removes real residents' messages instead of counting the issue once",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 30
+    },
+    {
+      "id": "q-redaction-officer",
+      "type": "single",
+      "prompt": "A data protection officer reviews a redaction audit before redacted complaints are sent to a hosted model. Under the Personal Data Protection Law, any readable identifier is a problem.\nPhone numbers: 180 marked; 0 readable after redaction.\nNational identity numbers: 95 marked; 0 readable.\nEmail addresses: 40 marked; 2 readable.\nNames: 150 marked; 33 readable.\nThe summary reports an overall miss rate of 7.5%. What should the officer conclude?",
+      "options": [
+        "Most misses are names, about one in five, so names need a rule or a review before release",
+        "A miss rate of 7.5% is low, so the redacted text can be released to the model as it is",
+        "No phone number was readable, so phone numbers are proven absent from the whole corpus",
+        "Email misses are 5%, so the email pattern is the first thing to fix before release"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "35 of 465 values are readable, 7.5% overall, but 33 of them are names: 33 / 150 = 22%. Emails miss 2 / 40 = 5%. Zero phone misses in a sample limits the miss rate; it does not prove there are none.",
+      "misconceptions": [
+        "",
+        "Lets the average hide a type with a high miss rate",
+        "Reads a zero in the sample as a zero in the corpus",
+        "Ranks the types by a smaller rate and misses the largest one"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 40
+    },
+    {
+      "id": "q-list-by-variety",
+      "type": "single",
+      "prompt": "An analyst tests a word list for street-lighting complaints on a gold set of 400 complaints with adjudicated labels.\nFormal Arabic: 30 lighting complaints; 36 flagged; 28 of the flagged are lighting.\nGulf dialect: 22 lighting complaints; 4 flagged; 4 of the flagged are lighting.\nEnglish: 12 lighting complaints; 13 flagged; 12 of the flagged are lighting.\nThe list's author reports precision above 0.75 in every variety. Which statement does the table support?",
+      "options": [
+        "The claim is false, because precision on formal Arabic is below the stated level of 0.75",
+        "Gulf dialect is the best variety, because all four flagged Gulf complaints are about lighting",
+        "The claim is true, but Gulf recall is 0.18, so the list misses most Gulf lighting complaints",
+        "Overall recall is 0.69, so the list misses about one lighting complaint in three in each variety"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Precision is 28 / 36 = 0.78, 4 / 4 = 1.00 and 12 / 13 = 0.92, all above 0.75. Recall on Gulf is 4 / 22 = 0.18, against 28 / 30 = 0.93 and 12 / 12 = 1.00. The overall recall of 44 / 64 = 0.69 is an average of very different varieties.",
+      "misconceptions": [
+        "Miscalculates 28 / 36, which is 0.78",
+        "Reads precision alone and ignores the 18 missed Gulf complaints",
+        "",
+        "Spreads an overall rate evenly over groups that differ"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 8
+    },
+    {
+      "id": "q-list-false-alarms",
+      "type": "multi",
+      "prompt": "A sewage word list flags the three complaints below. The gold label of each is given after it.\nComplaint 1: \"The water is back since Sunday, but the pothole on Street 12 is still open.\" Gold label: roads.\nComplaint 2: \"The bin on our street is broken. Also, a pipe leaks a little at the corner.\" Gold label: waste.\nComplaint 3: \"Sewage is overflowing near the school entrance.\" Gold label: water and sewage.\nWhich TWO kinds of failure do the false alarms show? (Choose TWO.)",
+      "options": [
+        "A negated mention: the text says the water problem is solved, then names another problem",
+        "A missing dialect word: the list lacks a Gulf word for sewage, so the complaint is missed",
+        "A listed word with another meaning, such as the word for water inside the word for toilets",
+        "A second topic: the main problem is another category, and water appears in a later sentence"
+      ],
+      "key": {
+        "indices": [
+          0,
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Complaints 1 and 2 are the false alarms; complaint 3 is a true positive. Complaint 1 mentions water only to say it is solved. Complaint 2 is about a bin and adds a pipe in a second sentence. A missing word causes a miss, not a false alarm, and no complaint here uses a word in another meaning.",
+      "misconceptions": [
+        "",
+        "Confuses a miss with a false alarm",
+        "Names a real failure that these complaints do not show",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 10
+    },
+    {
+      "id": "q-vectoriser-gold",
+      "type": "single",
+      "prompt": "An analyst fits a TF-IDF vectoriser on the training pool and the gold set together. A classifier is then trained on the pool and scored on the gold set. Gold accuracy rises from 0.91 to 0.93. Why should this result not be reported?",
+      "options": [
+        "TF-IDF must always be fitted on the largest dataset available, and the gold set alone is too small for that",
+        "Character n-grams cannot be fitted on Arabic and English complaints at the same time",
+        "The classifier should have been trained on the gold set, which has the cleaner labels",
+        "The gold set's words and weights entered training, so the score no longer measures unseen text"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Fitting the vectoriser on the gold set lets the test vocabulary and its document frequencies shape the features. The rise of two points may come from that leak, so the score is no longer a test on unseen text.",
+      "misconceptions": [
+        "Invents a size rule instead of seeing the leak",
+        "Invents a language limit that the course's vectoriser does not have",
+        "Proposes a worse leak: training on the test set",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 19
+    },
+    {
+      "id": "q-embed-free-limit",
+      "type": "single",
+      "prompt": "A team must embed 3,300 complaints with a free hosted embedding model. Each request can carry up to 64 texts. The free plan allows 50 requests a day, and the team keeps 10 of them for retries. A paid route costs SAR 0.08 per 1,000 texts and has no daily limit. Can the job run on the free plan today?",
+      "options": [
+        "Yes: it needs 52 requests, which is close enough to the daily limit of 50 requests",
+        "No: it needs 52 requests but only 40 remain after the reserve; paying costs about SAR 0.26",
+        "Yes: 3,300 texts at 64 a request need 33 requests, well under the daily limit",
+        "No: without batching it needs one request per text, so the paid route costs SAR 264 for the job"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "3,300 / 64 = 51.6, so 52 requests. After keeping 10 for retries, 40 remain, so the job does not fit today. On the paid route, 3,300 texts are 3.3 thousand × SAR 0.08 = SAR 0.26.",
+      "misconceptions": [
+        "Treats a limit as a target that can be passed a little",
+        "",
+        "Divides by 100 instead of by the batch size of 64",
+        "Ignores batching and multiplies the price by a thousand"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 29
+    },
+    {
+      "id": "q-paired-table",
+      "type": "single",
+      "prompt": "Two classifiers label the same 500 gold complaints. The paired table counts, for each complaint, which classifier is right.\nBoth right: 410 complaints.\nOnly classifier A right: 38 complaints.\nOnly classifier B right: 22 complaints.\nBoth wrong: 30 complaints.\nWhat is the accuracy difference, A minus B, and which complaints decide it?",
+      "options": [
+        "+0.032, and it is decided by the 60 complaints where exactly one classifier is right",
+        "+0.032, and it is decided by all 500 complaints, since each one enters both accuracies",
+        "+0.120, the share of complaints where only one of the two classifiers is right",
+        "+0.016, because the 38 and 22 complaints are shared between the two classifiers"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A is right on 410 + 38 = 448 and B on 410 + 22 = 432, so the difference is 16 / 500 = 0.032. The 440 complaints where both are right or both wrong add zero to the difference; only the 60 discordant ones count.",
+      "misconceptions": [
+        "",
+        "Misses that agreeing complaints cancel in the difference",
+        "Reports the share of discordant complaints, 60 / 500, as the difference",
+        "Halves the difference without reason"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 37
+    },
+    {
+      "id": "q-batch-cost-sar",
+      "type": "single",
+      "prompt": "A prompted model labels complaints in batches of ten. Each request sends a 900-token prompt once, plus 120 tokens for each complaint. The model returns 15 output tokens per complaint. The paid endpoint charges SAR 0.40 per million input tokens and SAR 1.60 per million output tokens. What does labelling 10,000 complaints cost?",
+      "options": [
+        "About SAR 4.32, because the 900-token prompt is sent again with every single complaint",
+        "About SAR 0.84, because only input tokens are charged and the labels themselves cost nothing",
+        "About SAR 1.08: 2.1 million input tokens and 150,000 output tokens at their own prices",
+        "About SAR 0.90, with all 2.25 million input and output tokens charged at the input price"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "10,000 complaints in batches of ten are 1,000 requests. Input: 1,000 × (900 + 10 × 120) = 2.1 million tokens, × SAR 0.40 = SAR 0.84. Output: 10,000 × 15 = 150,000 tokens, × SAR 1.60 per million = SAR 0.24. Total SAR 1.08.",
+      "misconceptions": [
+        "Ignores the batch: the prompt is paid once per request, not per complaint",
+        "Forgets that output tokens are charged",
+        "",
+        "Charges output tokens at the lower input price"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 6
+    },
+    {
+      "id": "q-pair-baseline",
+      "type": "single",
+      "prompt": "A team runs minimal-pair tests on a prompted model at temperature 0. Each rate has a 95% interval.\nSame text sent twice: 6 of 400 labels change; 1.5%; interval 0.7% to 3.2%.\nDistrict name added: 7 of 400 change; 1.8%; interval 0.9% to 3.6%.\nArabic-Indic digits: 5 of 200 change; 2.5%; interval 1.1% to 5.7%.\nGulf spelling of a formal complaint: 41 of 160 change; 25.6%; interval 19.5% to 32.9%.\nWhich conclusion does the table support?",
+      "options": [
+        "All three edits change some labels, since every rate in the table is clearly above zero",
+        "Digits matter most after Gulf spelling, because 2.5% is higher than the 1.5% baseline",
+        "The tests are not valid, because a model at temperature 0 should never change a label",
+        "Only the Gulf rewrite changes labels beyond what sending the same text again produces"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The baseline shows that 1.5% of labels change with no edit at all. The district and digit intervals overlap the baseline's, so they give no evidence of an effect. The Gulf interval, 19.5% to 32.9%, is far above it.",
+      "misconceptions": [
+        "Forgets the baseline: labels change even with no edit",
+        "Compares point estimates and ignores intervals that overlap",
+        "Assumes temperature 0 removes all variation, which the baseline row contradicts",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 18
+    },
+    {
+      "id": "q-invariance-pair",
+      "type": "single",
+      "prompt": "A team writes behavioural tests for a classifier that routes complaints to eight categories. The category must not depend on where a complaint comes from or how urgent it sounds. Which pair of texts is a valid invariance test for the category?",
+      "options": [
+        "A pothole complaint, and a complaint about a broken street light from the same district",
+        "A pothole complaint, and the same text with another district's name added at the end",
+        "A water cut complaint, and the same text with \"the water is back now\" added in front",
+        "A pothole complaint in formal Arabic, and a different pothole complaint written in English"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An invariance test changes one thing that should not matter and keeps the rest. A district name should not change the category. Adding that the water is back changes the meaning, and two different complaints are not a minimal pair.",
+      "misconceptions": [
+        "Compares two different complaints, so a change says nothing about one edit",
+        "",
+        "Uses an edit that changes the meaning: a directional case, not an invariance one",
+        "Changes the language and the complaint at once, so the cause of a change is unknown"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 15
+    },
+    {
+      "id": "q-recall-by-district",
+      "type": "single",
+      "prompt": "A complaints centre measures its labelling model on a gold set, by language variety. For sewage complaints, the model's recall is 0.94 on formal Arabic and English, and 0.70 on Gulf dialect. District North writes 70% of its complaints in Gulf dialect. District South writes 10% of its complaints in Gulf dialect. In each district, sewage complaints follow the same dialect mix as all its complaints. Both districts truly send 500 sewage complaints a quarter. The quarterly report counts the sewage complaints that the model finds. The director wants to compare the two districts. About how many sewage complaints will the report show for each?",
+      "options": [
+        "North about 386 and South about 458, so two equal districts appear to differ",
+        "Both about 410, because the model's average recall over the two groups is 0.82",
+        "North about 350 and South about 470, because North loses 30% of all its complaints",
+        "Both 500, because recall errors cancel out when complaints are summed over a district"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "North: 0.7 × 0.70 + 0.3 × 0.94 = 0.772, and 0.772 × 500 = 386. South: 0.1 × 0.70 + 0.9 × 0.94 = 0.916, and 0.916 × 500 = 458. The language mix turns a gap by variety into a gap between districts.",
+      "misconceptions": [
+        "",
+        "Uses one average recall for districts with different language mixes",
+        "Applies the Gulf recall to all of North and the formal recall to all of South",
+        "Thinks missed complaints cancel: they only lower the count"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 31
+    },
+    {
+      "id": "q-coder-criteria",
+      "type": "single",
+      "prompt": "Before seeing any results, a team writes the criteria for replacing a second human coder with a model. The kappa shortfall must be at most 0.05 in every variety. Each minimal-pair test may fail on at most 5% of pairs. Three runs must agree on at least 90% of complaints. The results are below.\nShortfall, formal Arabic: 0.01.\nShortfall, Gulf dialect: 0.04.\nShortfall, English: 0.09.\nWorst minimal-pair test: 3.5% failures.\nThree runs agree: 93%.\nWhat should the team decide?",
+      "options": [
+        "Replace the coder, because two of the three varieties pass and the average shortfall is 0.047",
+        "Relax the English bar to 0.10, because English is a small share of the complaints",
+        "Do not replace the coder: the English shortfall of 0.09 fails a criterion set in advance",
+        "Replace the coder, because stability and the minimal pairs are better than required"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The criterion applies in every variety, and English misses it: 0.09 is above 0.05. The average, (0.01 + 0.04 + 0.09) / 3 = 0.047, is not the criterion. Changing the bar after the results would make the criteria describe the results.",
+      "misconceptions": [
+        "Replaces a per-variety criterion with an average",
+        "Moves the bar after seeing the results",
+        "",
+        "Lets passing criteria outweigh a failed one"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 37
+    },
+    {
+      "id": "q-deadline-null",
+      "type": "single",
+      "prompt": "An extraction schema allows a repair deadline from 1 to 90 days, or null. An inspection report says the deadline \"will be agreed with the contractor\". What should the extracted deadline be?",
+      "options": [
+        "30, the usual contract period, so that the repair schedule has a value to plan with",
+        "0, used as a code which means that the deadline is not known yet",
+        "The words \"will be agreed with the contractor\", copied into the field as they are written",
+        "Null, because the report gives no number of days for the repair"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The report states no deadline, so the honest value is empty. Any number would be read as a real deadline by the schedule; 0 is also outside the allowed range, and text is not a whole number.",
+      "misconceptions": [
+        "Invents a plausible value that the report never gave",
+        "Uses a number as a code for missing, which reads as a real deadline",
+        "Puts text into a whole-number field, which the schema rejects",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 8
+    },
+    {
+      "id": "q-date-field-scores",
+      "type": "single",
+      "prompt": "A recorded extraction run is compared with the reference values of the inspection date over 400 reports.\nRight date: 330 reports.\nWrong date: 22 reports.\nLeft empty, though the report states a date: 18 reports.\nDate given, though the report states none: 10 reports.\nCorrectly empty: 20 reports.\nWhat are the field's precision and recall?",
+      "options": [
+        "Precision about 0.89, 330 of 370 stated, and recall about 0.91, 330 of 362 given",
+        "Precision about 0.91, 330 of 362 given, and recall about 0.89, 330 of 370 stated",
+        "Both about 0.88, 350 of 400, when correctly empty reports are counted as right",
+        "Precision about 0.94, 330 of 352, and recall about 0.95, 330 of 348"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The model gave a date in 330 + 22 + 10 = 362 reports, so precision is 330 / 362 = 0.91. The reports state a date in 330 + 22 + 18 = 370 cases, so recall is 330 / 370 = 0.89. Correctly empty reports count for neither.",
+      "misconceptions": [
+        "Swaps the denominators of precision and recall",
+        "",
+        "Counts correctly empty fields as right answers",
+        "Leaves the invented and the missed dates out of the counts"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 13
+    },
+    {
+      "id": "q-cluster-topic-share",
+      "type": "single",
+      "prompt": "An analyst clusters 2,000 complaint embeddings into six clusters. The mean silhouette is 0.09. The adjusted Rand index of the clusters is 0.04 with the codebook categories and 0.58 with the language variety of each complaint. A manager wants to publish the size of each cluster as a quarterly topic share. What is the main problem?",
+      "options": [
+        "The clusters follow the language of the complaints far more than their topic",
+        "A silhouette of 0.09 is too low; a value above 0.5 would make the shares valid",
+        "Six clusters are too few; with twelve, the clusters would match the categories",
+        "A sample of 2,000 complaints is too small to publish any share at all"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An adjusted Rand index of 0.58 with the variety against 0.04 with the categories says the clusters sort complaints by language. A cluster also has no definition and no measured error, so its size is not a topic share at any silhouette or k.",
+      "misconceptions": [
+        "",
+        "Thinks a better silhouette turns clusters into categories",
+        "Treats the choice of k as the only issue",
+        "Blames the sample size for a problem of definition"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 24
+    },
+    {
+      "id": "q-rectifier-count",
+      "type": "single",
+      "prompt": "A district has 6,000 complaints in a quarter, and the model labels 540 of them as sewage. A human gold sample gives one rectifier per variety: the model's share minus the true share.\nFormal Arabic: 3,000 complaints in the district; rectifier −0.010.\nGulf dialect: 2,000 complaints; rectifier −0.080.\nEnglish: 1,000 complaints; rectifier +0.020.\nThe corrected count is the model's count minus complaints × rectifier, summed over varieties. What is the corrected sewage count?",
+      "options": [
+        "About 370, because a negative rectifier means the model over-counts, so 170 comes off the count",
+        "About 680, using one rectifier, the simple mean of the three, for all 6,000 complaints",
+        "About 540, because rectifiers widen the interval but do not change the count",
+        "About 710, because the Gulf rectifier adds 160 and the other two add 10 together"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Formal Arabic: −(3,000 × −0.010) = +30. Gulf: −(2,000 × −0.080) = +160. English: −(1,000 × 0.020) = −20. The sum is +170, so 540 + 170 = 710. A negative rectifier means the model under-counts, so the count rises.",
+      "misconceptions": [
+        "Reads a negative rectifier as over-counting and corrects in the wrong direction",
+        "Uses an unweighted mean that ignores the district's language mix",
+        "Thinks the correction changes only the interval",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 30
+    },
+    {
+      "id": "q-corrected-interval",
+      "type": "multi",
+      "prompt": "A centre publishes sewage complaints per 10,000 residents for each district. Its model labels all 20,000 complaints of the quarter. A random gold sample of 400 complaints, coded by two people and adjudicated, measures the model's error in each language variety. The analyst corrects each district's count with one rectifier per variety. The analyst then resamples the 400 gold complaints 2,000 times, within each variety, to get a 95% interval for each corrected rate. The director asks what the interval reflects and what would narrow it. Which TWO statements are correct? (Choose TWO.)",
+      "options": [
+        "The interval reflects the sampling error of the 20,000 complaints, as a sample of residents",
+        "The interval reflects the uncertainty of the rectifiers, estimated from 400 gold complaints",
+        "A larger gold sample, above all in varieties with few gold complaints, would narrow it",
+        "Labelling all 20,000 complaints a second time with the model would narrow the interval"
+      ],
+      "key": {
+        "indices": [
+          1,
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The 20,000 complaints are all the complaints of the quarter, so only the gold sample is resampled. The interval shows how much the rectifiers could vary with another sample of 400. More gold complaints, mainly in small groups, make the rectifiers more precise.",
+      "misconceptions": [
+        "Treats a census of complaints as a sample",
+        "",
+        "",
+        "Adds model labels, which do not measure the model's error"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 31
+    },
+    {
+      "id": "q-coder-or-count",
+      "type": "single",
+      "prompt": "A model fails as a second coder: on Gulf dialect its kappa is 0.17 below the human pair's. A manager proposes two uses. First, label every new complaint and route it to a field team without review. Second, count sewage complaints per district each quarter. The centre has an adjudicated gold set of 300 complaints with the model's labels on it, and the error differs by variety. A routing error delays a repair by about three days. Which recommendation follows from the evidence?",
+      "options": [
+        "Use the labels for routing, since an error costs only three days, but not for published counts",
+        "Use them for counts after removing their measured error, but keep a person checking routing",
+        "Use the labels for both uses, since the model agrees with the human coders on most complaints",
+        "Use the labels for neither, since a model that fails as a coder cannot feed any estimate"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Routing uses each label alone, so a Gulf complaint misread is a repair delayed: that use fails with the coder test. A count can be corrected for the error measured on the 300 adjudicated complaints, separately for each variety, and reported with an interval.",
+      "misconceptions": [
+        "Accepts per-complaint errors where the model is weakest",
+        "",
+        "Lets an overall impression override a measured gap",
+        "Ignores that a count can be corrected with a human sample"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328745000,
+      "updatedAt": 1797328745000,
+      "slide": 35
     }
   ]
 }

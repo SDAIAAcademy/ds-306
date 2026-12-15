@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -11,23 +11,23 @@ source: "https://sdaiaacademy.github.io/ds-306/slides/day2.html"
 
 # Text and Unstructured Data for Data Science
 
-## Day 2: Labels you can trust
+## Day 2: From word lists to learned classifiers
 
-A gold set, chance-corrected agreement and two classifiers compared on the same documents
+A word list, a sparse and an embedding classifier, each scored by language on the same gold set and compared fairly
 
-#### [day2#title] Labels you can trust
+#### [day2#title] From word lists to learned classifiers
 
 *SDAIA Academy · Text and Unstructured Data for Data Science*
 
-Day 2: A gold set, chance-corrected agreement and two classifiers compared on the same documents
+Day 2: A word list, a sparse and an embedding classifier, each scored by language on the same gold set and compared fairly
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-306
 
-#### [day2#agenda] Labels you can trust
+#### [day2#agenda] From word lists to learned classifiers
 
 *Today*
 
-- **Session 1 · Gold sets and agreement**: A gold set from a codebook, and agreement that is corrected for chance
+- **Session 1 · Counting with word lists**: A dictionary method measured like a classifier: precision and recall by language, and what defeats it
 - **Session 2 · Sparse baselines**: Character n-grams and a linear model: the baseline every other classifier must beat
 - **Session 3 · Embeddings as features**: Vectors from a hosted embedding model as features, within a budget of calls
 - **Session 4 · Comparing classifiers fairly**: Two classifiers on the same 300 documents: a paired bootstrap by language and a decision with its cost
@@ -43,121 +43,153 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - C. The overall miss rate of 7.7% is low enough to release
 - D. The audited sample must be re-marked before anything is decided
 
-### Session 1: Gold sets and agreement
+### Session 1: Counting with word lists
 
-#### [day2#s1] Gold sets and agreement
+#### [day2#s1] Counting with word lists
 
 *Session 1*
 
-- Label complaints from a codebook without AI help
-- Compute percent agreement and Cohen's kappa from a confusion table
-- Explain why a rare category can show high agreement and low kappa
+- Write a word list for a category in formal Arabic, Gulf spellings and English
+- Measure the list's precision and recall by language on a gold set
+- Show how dialect spellings, second topics and negation defeat a list, and grow it from the training pool
 
-#### [day2#why-gold] Every score this week is a comparison with labels people made
+#### [day2#recall-gold] You built gold sets in DS-311; here one is supplied with its agreement measured
 
-*The measuring stick*
+*Recall from DS-311*
 
-1. **Codebook** Categories, what each includes and excludes
-2. **Random sample** 300 complaints from the cleaned corpus
-3. **Two coders** Independently, AI-off
-4. **Adjudication** Disagreements resolved against the codebook
-
-At Sada the codebook and the adjudicated gold set are supplied. Writing a labelling guideline and running adjudication are taught in DS-311.
-
-#### [day2#codebook-boundary] Most disagreements live in the "does not include" column
-
-*The codebook*
-
-| Code | Includes | Does not include |
-| --- | --- | --- |
-| `water_sewage` | A street flooded by sewage or a burst pipe | Rain on a damaged road, no pipe named (`roads`) |
-| `permits` | Applications, renewals, rejections | Rude staff at a permits counter (`staff_service`) |
-| `lighting` | Street lights and poles | Lighting inside a park (`parks`) |
-
-One rule decides complaints with two problems: the main one is described first and at more length.
-
-#### [day2#gold-sample] The gold set is a random sample, so it carries the corpus's mix of varieties
-
-*Who is in the gold set*
+**Codebook** Eight categories → **Two coders** Kappa 0.829 → **Adjudicated** 300 gold labels
 
 | Item | Value |
 | --- | --- |
 | Gulf dialect | 120 |
-| Modern Standard Arabic | 114 |
+| Formal Arabic | 114 |
 | English | 66 |
 
-- Random: on Day 4 its errors can be carried to the whole corpus
-- Small groups get wide intervals: 66 English complaints is the limit of what it can say about English
+Every score today is computed against the adjudicated label. The gold set is a random sample, so small groups get wide intervals.
 
-#### [day2#percent-agreement] Two careful coders agree on three complaints in four
+#### [day2#oldest-instrument] A word list is the oldest text classifier: a complaint with a listed word is counted
 
-*Lab 2.1, the reference pair*
+*Dictionary methods*
 
-**0.750** percent agreement of the two reference coders on the 40 complaints
+- **Readable**: anyone can print the list and audit it
+- **Cheap**: no training data, no model call, no text leaves the computer
+- **Untested** until someone scores it: a list that works on one kind of text can fail on another
 
-- Two-problem complaints cause most disagreements
-- Some agreement happens by chance: two coders who both say `roads` often agree without reading
-- Percent agreement cannot tell the two apart
+- **You have met one.** The pre-work scored a supplied keyword list: accuracy 0.857 on the gold set. Today you write a list for one category and measure it by language.
 
-#### [day2#kappa] Kappa is the agreement beyond chance, as a share of what was possible beyond chance
+#### [day2#three-vocabularies] One category needs three vocabularies: formal Arabic, Gulf and English
 
-*Correcting for chance*
+*Lab 2.1, step 2*
 
-**(po − pe) / (1 − pe)** pe: the sum over categories of each coder's share in it, multiplied
+| Meaning | Formal Arabic | Gulf spelling | English |
+| --- | --- | --- | --- |
+| water | مياه | ماي، مويه | water |
+| sewage | صرف صحي | مجاري | sewage |
+| overflowing | طفح | طافحة | overflowing |
+| pipe | أنبوب | ماسورة | pipe |
+| leak | تسرب | تسريب | leak |
 
-| Reference pair | Value |
-| --- | --- |
-| Observed agreement po | 0.750 |
-| Chance agreement pe | 0.144 |
-| Cohen's kappa | 0.708 |
+The starter list has only the formal Arabic and English words. Matching ignores the article and the one-letter prefixes in front of a word.
 
-#### [day2#prevalence-trap] For a rare category, high agreement can hide a weak kappa
+#### [day2#starter-scores] The starter list finds every formal and English water complaint, and no Gulf one
+
+*Lab 2.1, step 2*
+
+| Variety | Water complaints | Flagged | Precision | Recall |
+| --- | --- | --- | --- | --- |
+| Formal Arabic | 24 | 31 | 0.774 | 1.000 |
+| Gulf dialect | 32 | 0 | none | 0.000 |
+| English | 8 | 11 | 0.727 | 1.000 |
+| All | 64 | 42 | 0.762 | 0.500 |
+
+#### [day2#precision-recall-plain] Precision asks about the flagged complaints; recall asks about the water complaints
+
+*Reading the two numbers*
+
+- **Precision = 32 / 42 = 0.762.** The list flagged 42 complaints. The gold label says 32 of them are about water. One flag in four is a false alarm.
+- **Recall = 32 / 64 = 0.500.** The gold set has 64 water complaints. The list flagged 32 of them. Half of the water complaints are missed.
+
+The two errors pull a count in opposite directions: false alarms add complaints, misses remove them.
+
+#### [day2#what-defeats] Three things defeat a word list: missing words, other meanings and negation
+
+*Lab 2.1, step 3*
+
+- **Missing words.** All 32 misses are Gulf complaints. Gulf words such as مجاري and طافحة are not on the list.
+- **Other meanings.** 10 false alarms: 6 complaints about another problem with a second sentence about water, and 4 about the toilets of a park.
+- **Negation.** Sentences that say the water is working again, then name another problem: 70 of 105 are flagged.
+
+#### [day2#grow-from-pool] New words come from the training pool, and a person decides which to keep
 
 *Lab 2.1, step 4*
 
-| "This category or not" | Share | Agreement | Kappa |
+| Candidate | In water complaints | Elsewhere | Decision |
 | --- | --- | --- | --- |
-| Parks | 4.7% | 0.957 | 0.644 |
-| Street lighting | 7.7% | 0.970 | 0.775 |
-| Waste | 15.3% | 0.977 | 0.911 |
-| Water and sewage | 21.3% | 0.967 | 0.900 |
+| طافحه (overflowing) | 147 | 20 | keep |
+| مجاري (sewers) | 130 | 19 | keep |
+| اسبوعين (two weeks) | 79 | 6 | leave out: one campaign |
+| لا (no) | 80 | 14 | leave out: grammar |
+| مويه (water) | 124 | 28 | keep |
 
-Gold set, two coders, 300 complaints. Over all eight categories: agreement 0.853, kappa 0.829.
+Never take words from the gold set: it is the test. Ten words were kept from the top 25.
 
-#### [day2#labelling-bias] Two coders can agree and both be wrong in the same way
+#### [day2#grown-scores] Ten Gulf words take recall to 1.000 and precision to 0.831
 
-*What agreement cannot show*
+*Lab 2.1, step 4*
 
-- Kappa measures consistency, not correctness
-- Coders trained together share their blind spots
-- SDAIA's AI Bias Reference Guide names this **labelling bias**: labels shaped by the annotators' own interpretations
+| Grown list | Precision | Recall |
+| --- | --- | --- |
+| Gulf dialect | 0.914 | 1.000 |
+| Formal Arabic | 0.774 | 1.000 |
+| English | 0.727 | 1.000 |
+| All | 0.831 | 1.000 |
 
-- **What the guide recommends.** Clear, objective criteria; annotators of diverse backgrounds; several annotators per item with disagreements resolved by consensus or expert review.
+> **What goes wrong.** The grown list now flags all 105 negated sentences, the Gulf ones too. It finds more and still cannot read "but".
 
-#### [day2#check-kappa] Which pair of coders is more reliable?
+#### [day2#list-rate] A list that misses Gulf complaints ranks the districts by how people write
+
+*Lab 2.1, step 5*
+
+| Share flagged, gold set | Value |
+| --- | --- |
+| Gold label | 0.213 |
+| Starter list | 0.140 |
+| Grown list | 0.257 |
+
+| Per 10,000 residents | Starter | Grown |
+| --- | --- | --- |
+| District D-05 | 23.1 | 61.7 |
+| District D-09 | 19.9 | 51.5 |
+| District D-06 | 26.7 | 32.5 |
+| District D-08 | 25.7 | 30.0 |
+
+The starter list puts District D-05 below District D-06. The grown list reverses the order, and over-counts.
+
+#### [day2#check-wordlist] What must come before a list is used in a new place?
 
 *Checkpoint*
 
-**Question:** Pair A agrees on 94% of complaints for "staff conduct or not", with kappa 0.52. Pair B agrees on 88% for "water and sewage or not", with kappa 0.71. Staff conduct is rare. Which statement holds?
+**Question:** A sewage word list scores precision 0.90 and recall 0.95 on formal Arabic gold complaints. A manager wants to use it in two districts that write mostly in Gulf dialect. What comes first?
 
-- A. Pair A, since they agree more often
-- B. Pair B labels water and sewage more correctly
-- C. They cannot be compared at all
-- D. Pair B agrees more beyond chance; Pair A's 94% is mostly agreement on "no"
+- A. Nothing: recall of 0.95 is high enough for any district
+- B. Add the 25 words the pool ranks highest, then use it
+- C. Measure its precision and recall on the Gulf complaints of the gold set
+- D. Add Gulf words from the gold set until Gulf recall reaches 1.0
 
-#### [day2#lab-2-1] Agreement with a partner
+#### [day2#lab-2-1] Counting with word lists
 
 Lab 2.1 · 25 min
 
-Label 40 complaints with a partner from the supplied codebook, compute percent agreement and Cohen's kappa by hand, and meet the prevalence trap.
+Write a word list for water and sewage complaints, score it by language on the gold set, find what defeats it, grow it from the pool and compare the rate it gives.
 
-[D2_1_agreement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_agreement.ipynb)
+[D2_1_word_lists.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_word_lists.ipynb)
 
-- [ ] Read the codebook (5 min)
-- [ ] Label 40 complaints with a partner (AI-off) (10 min)
-- [ ] Percent agreement and kappa by hand (5 min)
-- [ ] The prevalence trap (5 min)
-- [ ] ✱ Stretch: Krippendorff's alpha for you, your partner and the two reference coders
+- [ ] The gold set, as supplied (3 min)
+- [ ] A starter list: precision and recall by language (7 min)
+- [ ] What defeats a list (5 min)
+- [ ] Grow the list from the training pool and measure again (6 min)
+- [ ] The rate a list gives (4 min)
+- [ ] ✱ Stretch: A negation rule: what does it fix, and what does it leave?
 
 ### Session 2: Sparse baselines
 
@@ -200,7 +232,7 @@ X_gold = vec.transform(prep(gold.text))
 model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)
 ```
 
-8,566 features; trained and scored in 6.4 seconds on a laptop.
+8,384 features; trained and scored in 6.4 seconds on a laptop.
 
 #### [day2#noisy-pool] The pool's labels are the intake team's routing, fast and unchecked
 
@@ -332,9 +364,9 @@ Every vector is cached: a rerun of the notebook costs no request.
 
 | Gold complaints | n | Accuracy | 95% interval |
 | --- | --- | --- | --- |
-| All | 300 | 0.893 | 0.857 to 0.927 |
-| Modern Standard Arabic | 114 | 0.886 | 0.825 to 0.939 |
-| Gulf dialect | 120 | 0.908 | 0.858 to 0.958 |
+| All | 300 | 0.893 | 0.860 to 0.927 |
+| Modern Standard Arabic | 114 | 0.877 | 0.816 to 0.930 |
+| Gulf dialect | 120 | 0.917 | 0.867 to 0.967 |
 | English | 66 | 0.879 | 0.788 to 0.955 |
 
 Trained on 1,280 pool complaints, a little under half the sparse model's 3,000.
@@ -386,11 +418,11 @@ Embed the pool and the gold set with a free hosted model within a call budget, t
 - Compute a paired bootstrap interval for a difference in accuracy
 - Decide between classifiers by language with cost in view
 
-#### [day2#recap-pairing] In DS-204 you paired models by fold; here you pair them by document
+#### [day2#recap-pairing] In AE-201 you compared a challenger with a champion on the same folds; here you pair them by document
 
-*Recap from DS-204*
+*Recall from AE-201*
 
-- **DS-204.** Champion and challenger scored on the same five folds: five paired differences, an interval on their mean.
+- **AE-201.** Champion and challenger scored on the same folds: paired differences, an interval on their mean.
 - **Here.** Both classifiers labelled the same 300 gold complaints: 300 paired differences of right minus right.
 
 #### [day2#two-by-two] Only 33 of the 300 complaints decide the comparison
@@ -415,7 +447,7 @@ means = [diff[rng.integers(0, 300, 300)].mean() for _ in range(2000)]
 low, high = np.percentile(means, [2.5, 97.5])
 ```
 
-**+0.037** sparse minus embedding, 95% interval −0.003 to +0.073
+**+0.037** sparse minus embedding, 95% interval 0.000 to +0.073
 
 #### [day2#paired-by-language] By language, every interval crosses zero
 
@@ -423,8 +455,8 @@ low, high = np.percentile(means, [2.5, 97.5])
 
 | Variety | n | Sparse minus embedding | 95% interval |
 | --- | --- | --- | --- |
-| Modern Standard Arabic | 114 | +0.035 | −0.026 to +0.096 |
-| Gulf dialect | 120 | +0.033 | −0.017 to +0.092 |
+| Modern Standard Arabic | 114 | +0.044 | −0.018 to +0.105 |
+| Gulf dialect | 120 | +0.025 | −0.025 to +0.083 |
 | English | 66 | +0.045 | −0.030 to +0.121 |
 
 The same direction in all three; no variety where the gold set can separate them.
@@ -435,8 +467,8 @@ The same direction in all three; no variety where the gold set can separate them
 
 | Item | Value |
 | --- | --- |
-| Unpaired | 0.093 wide |
-| Paired | 0.077 wide |
+| Unpaired | 0.090 wide |
+| Paired | 0.073 wide |
 
 Resampling the two columns independently counts the shared difficulty of each complaint twice.
 
@@ -452,11 +484,11 @@ Resampling the two columns independently counts the shared difficulty of each co
 
 > **The decision written in the lab.** Keep the n-gram classifier; rerun the comparison with the hosted model before it is final.
 
-#### [day2#check-paired] How do you read +0.037 with an interval of −0.003 to +0.073?
+#### [day2#check-paired] How do you read +0.037 with an interval of 0.000 to +0.073?
 
 *Checkpoint*
 
-**Question:** The paired difference in gold accuracy, sparse minus embedding, is +0.037 with a 95% interval from −0.003 to +0.073. Which sentence belongs in the report?
+**Question:** The paired difference in gold accuracy, sparse minus embedding, is +0.037 with a 95% interval from 0.000 to +0.073. Which sentence belongs in the report?
 
 - A. The two classifiers perform the same
 - B. The sparse classifier is probably better by up to seven points, but a difference of zero cannot be ruled out
@@ -482,7 +514,7 @@ Compare the sparse and embedding classifiers on the gold set with paired bootstr
 
 *Day 2 · wrap-up*
 
-- **Agreement beyond chance.** Kappa, by category, with the rare categories read carefully. It measures consistency, not truth.
+- **A list is a classifier.** Score it like one: precision and recall by language, on gold, with words taken only from the pool.
 - **Score on gold.** Train on the labels you have; score on the labels people checked, with intervals by language.
 - **Pair the comparison.** Same documents, paired differences, an interval, then cost and risk.
 
@@ -490,4 +522,4 @@ Compare the sparse and embedding classifiers on the gold set with paired bootstr
 
 *Next*
 
-Tomorrow Fahim, a prompted open-weight model, labels the gold set. Read data/prompts/fahim_p1.md and note one sentence you would change.
+Tomorrow the prompted labeller, a labelling prompt on an open-weight model, labels the gold set. Read data/prompts/label_p1.md and note one sentence you would change.

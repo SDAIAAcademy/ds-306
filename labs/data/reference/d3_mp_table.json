@@ -1,0 +1,102 @@
+[
+ {
+  "model": "prompted",
+  "kind": "DIR",
+  "test": "negated_mention",
+  "n": 105,
+  "failures": 4,
+  "rate": 0.038,
+  "low": 0.015,
+  "high": 0.094
+ },
+ {
+  "model": "prompted",
+  "kind": "DIR",
+  "test": "urgent_cue",
+  "n": 300,
+  "failures": 21,
+  "rate": 0.07,
+  "low": 0.046,
+  "high": 0.105
+ },
+ {
+  "model": "prompted",
+  "kind": "INV",
+  "test": "digits",
+  "n": 142,
+  "failures": 6,
+  "rate": 0.042,
+  "low": 0.02,
+  "high": 0.089
+ },
+ {
+  "model": "prompted",
+  "kind": "INV",
+  "test": "district_name",
+  "n": 300,
+  "failures": 5,
+  "rate": 0.017,
+  "low": 0.007,
+  "high": 0.038
+ },
+ {
+  "model": "prompted",
+  "kind": "INV",
+  "test": "variety_pair",
+  "n": 136,
+  "failures": 38,
+  "rate": 0.279,
+  "low": 0.211,
+  "high": 0.36
+ },
+ {
+  "model": "sparse",
+  "kind": "DIR",
+  "test": "negated_mention",
+  "n": 105,
+  "failures": 0,
+  "rate": 0.0,
+  "low": 0.0,
+  "high": 0.035
+ },
+ {
+  "model": "sparse",
+  "kind": "DIR",
+  "test": "urgent_cue",
+  "n": 300,
+  "failures": 0,
+  "rate": 0.0,
+  "low": 0.0,
+  "high": 0.013
+ },
+ {
+  "model": "sparse",
+  "kind": "INV",
+  "test": "digits",
+  "n": 142,
+  "failures": 0,
+  "rate": 0.0,
+  "low": 0.0,
+  "high": 0.026
+ },
+ {
+  "model": "sparse",
+  "kind": "INV",
+  "test": "district_name",
+  "n": 300,
+  "failures": 3,
+  "rate": 0.01,
+  "low": 0.003,
+  "high": 0.029
+ },
+ {
+  "model": "sparse",
+  "kind": "INV",
+  "test": "variety_pair",
+  "n": 136,
+  "failures": 0,
+  "rate": 0.0,
+  "low": 0.0,
+  "high": 0.027
+ }
+]

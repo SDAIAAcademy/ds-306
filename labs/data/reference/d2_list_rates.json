@@ -1,0 +1,69 @@
+{
+ "share_on_gold": {
+  "gold": 0.213,
+  "starter list": 0.14,
+  "grown list": 0.257
+ },
+ "per_10000": [
+  {
+   "district": "D-01",
+   "starter": 26.8,
+   "grown": 37.9
+  },
+  {
+   "district": "D-02",
+   "starter": 30.1,
+   "grown": 43.8
+  },
+  {
+   "district": "D-03",
+   "starter": 28.0,
+   "grown": 38.0
+  },
+  {
+   "district": "D-04",
+   "starter": 29.8,
+   "grown": 41.1
+  },
+  {
+   "district": "D-05",
+   "starter": 23.1,
+   "grown": 61.7
+  },
+  {
+   "district": "D-06",
+   "starter": 26.7,
+   "grown": 32.5
+  },
+  {
+   "district": "D-07",
+   "starter": 26.1,
+   "grown": 36.7
+  },
+  {
+   "district": "D-08",
+   "starter": 25.7,
+   "grown": 30.0
+  },
+  {
+   "district": "D-09",
+   "starter": 19.9,
+   "grown": 51.5
+  },
+  {
+   "district": "D-10",
+   "starter": 29.0,
+   "grown": 39.9
+  },
+  {
+   "district": "D-11",
+   "starter": 29.1,
+   "grown": 42.3
+  },
+  {
+   "district": "D-12",
+   "starter": 22.9,
+   "grown": 48.6
+  }
+ ]
+}

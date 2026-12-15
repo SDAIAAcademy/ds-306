@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-306/index.html"
@@ -13,9 +13,9 @@ source: "https://sdaiaacademy.github.io/ds-306/index.html"
 
 Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
-Turn Arabic and English text into measurements you can defend: clean and redact a corpus, score sparse, embedding and prompted classifiers on one gold set, test a language model as an annotator and correct the estimates its labels feed
+Turn Arabic and English text into measurements you can defend: clean and redact a corpus, score word lists, sparse, embedding and prompted classifiers on one gold set, test a language model with minimal pairs and as an annotator, and correct the estimates its labels feed
 
-Participants turn text into measurements they can defend. For the Sada Citizen Voice Centre, a fictional agency receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, stability across runs and prompts, gaps between dialects and the bias it carries into estimates. Writing labelling guidelines and adjudication are in DS-311.
+Participants turn text into measurements they can defend. For a fictional government complaints centre (the case organisation) receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.
 
 **Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
@@ -23,7 +23,7 @@ Participants turn text into measurements they can defend. For the Sada Citizen V
 
 ## The case study
 
-**Sada Citizen Voice Centre.** Sada Citizen Voice Centre is a fictional government centre that receives complaints about municipal services in Modern Standard Arabic, Gulf dialect and English. Participants work on 20,000 synthetic complaints from 12 districts, a 300-document gold set coded by two people, 500 inspection reports and the recorded runs of Fahim, the centre's prompted labelling instruction on an open-weight model: they clean and redact the corpus, compare three classifiers, measure Fahim as an instrument and correct the district complaint rates its labels produce. All data are synthetic and written with a fixed seed; the recorded model runs are synthetic too.
+**A fictional government complaints centre.** The case organisation receives complaints about municipal services in Modern Standard Arabic, Gulf dialect and English. Participants work on 20,000 synthetic complaints from 12 districts, a 300-document gold set coded by two people, 500 inspection reports and the recorded runs of the prompted labeller, the centre's labelling instruction on an open-weight model: they clean and redact the corpus, compare three classifiers, measure the prompted labeller as an instrument and correct the district complaint rates its labels produce. All data are synthetic and written with a fixed seed; the recorded model runs are synthetic too.
 
 ## The course
 
@@ -52,15 +52,15 @@ Slides: https://sdaiaacademy.github.io/ds-306/slides/day1.md
   - Measure a redaction miss rate by type and language on an audited sample
   - [Lab 1.4: Redact and measure misses (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D1_4_redaction.ipynb)
 
-### Day 2: Labels you can trust
+### Day 2: From word lists to learned classifiers
 
 Slides: https://sdaiaacademy.github.io/ds-306/slides/day2.md
 
-- **Session 1: Gold sets and agreement**
-  - Label complaints from a codebook without AI help
-  - Compute percent agreement and Cohen's kappa from a confusion table
-  - Explain why a rare category can show high agreement and low kappa
-  - [Lab 2.1: Agreement with a partner (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_agreement.ipynb)
+- **Session 1: Counting with word lists**
+  - Write a word list for a category in formal Arabic, Gulf spellings and English
+  - Measure the list's precision and recall by language on a gold set
+  - Show how dialect spellings, second topics and negation defeat a list, and grow it from the training pool
+  - [Lab 2.1: Counting with word lists (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D2_1_word_lists.ipynb)
 - **Session 2: Sparse baselines**
   - Build character n-gram features for Arabic and English text
   - Train a linear classifier on a noisy training pool
@@ -86,11 +86,11 @@ Slides: https://sdaiaacademy.github.io/ds-306/slides/day3.md
   - Classify documents in batches within a call budget and parse every reply
   - Record model, prompt version and settings with every label set
   - [Lab 3.1: Prompted classification (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_1_prompted.ipynb)
-- **Session 2: Ask it twice**
-  - Measure how often labels change between runs of one prompt
-  - Measure the shift caused by rewording a prompt
-  - Name the documents that move and why
-  - [Lab 3.2: Ask it twice (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_stability.ipynb)
+- **Session 2: Testing with minimal pairs**
+  - Write invariance and directional tests as minimal pairs of complaints
+  - Compute the failure rate of each test with an interval, against the model's run-to-run baseline
+  - Read a probability shift that the labels do not show
+  - [Lab 3.2: Testing with minimal pairs (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_2_minimal_pairs.ipynb)
 - **Session 3: Dialect gaps**
   - Measure agreement by language variety with intervals
   - Find the confusion that drives a dialect gap
@@ -99,7 +99,7 @@ Slides: https://sdaiaacademy.github.io/ds-306/slides/day3.md
 - **Session 4: Is the model a good annotator**
   - Compare model-human agreement with human-human agreement
   - Set decision criteria before reading the results
-  - Write a reliability memo with a decision and its limits
+  - Write a reliability memo from agreement, minimal-pair tests and gaps, with a decision and its limits
   - [Lab 3.4: A good annotator? (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D3_4_annotator.ipynb)
 
 ### Day 4: From documents to tables
@@ -117,7 +117,7 @@ Slides: https://sdaiaacademy.github.io/ds-306/slides/day4.md
   - List the commonest errors per field and the rule that would catch each
   - [Lab 4.2: Field-level validation (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_2_field_validation.ipynb)
 - **Session 3: Structure in text**
-  - Cluster document vectors and choose a number of clusters
+  - Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k
   - Name clusters from their terms and examples
   - Compare clusters with codebook categories and say what each shows
   - [Lab 4.3: Structure in text (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_3_clusters.ipynb)
@@ -148,10 +148,10 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 ## Outcomes
 
 - **LO1** Prepare a bilingual corpus by normalising script, removing near-duplicates and redacting personal data, given 20,000 raw complaints with mixed scripts and embedded phone numbers (Applied) Evidence: a cleaning script and a profile report with the redaction miss rate
-- **LO2** Implement sparse, embedding-based and prompted classifiers and score them on one held-out gold set, given a training pool and a fixed budget of model calls (Applied) Evidence: results with intervals by language and cost per thousand documents
+- **LO2** Implement word-list, sparse, embedding-based and prompted classifiers and score them by language on one held-out gold set, given a training pool and a fixed budget of model calls (Applied) Evidence: results with intervals by language, the word list's precision and recall, and cost per thousand documents
 - **LO3** Implement schema-constrained field extraction and measure field-level precision and recall, given 500 synthetic inspection reports with reference extractions (Applied) Evidence: an extraction script and a per-field validation report
 - **LO4** Compute a district complaint rate from model labels corrected with a human-labelled sample and compare it with the uncorrected rate, given model labels for all complaints and a 300-document human gold set with measured agreement (Applied) Evidence: a table of naive and corrected rates with intervals
-- **LO5** Evaluate a language model as an annotator and decide whether its labels can feed a downstream estimate, given labels from two prompts and three runs over the gold set (Performance) Evidence: a reliability memo on agreement, stability, dialect gaps and the decision
+- **LO5** Evaluate a language model as an annotator from its agreement with people, minimal-pair tests and dialect gaps, and decide whether its labels can feed a downstream estimate, given recorded labels over the gold set and over perturbed texts (Performance) Evidence: a minimal-pair test table and a reliability memo on agreement, the tests, dialect gaps and the decision
 - **LO6** Design a text-measurement pipeline for a stakeholder question and defend each measurement choice, given a supplied corpus and a written brief (Performance) Evidence: a repository and report defended live
 
 ## Tools
@@ -166,7 +166,10 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 ## Prerequisites
 
 - DS-202 Data Acquisition, Preparation and Quality
-- DS-204 Machine Learning for Tabular Data: Baselines and Validation
+- DS-203 Exploratory Analysis and Visualisation
+- AE-201 Machine Learning Foundations and Model Evaluation
+- DS-311 Data Quality, Labelling and Pipelines for Analysis
+- DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce
 - Calls a web API from Python and parses JSON
 
 ## Sources
@@ -202,6 +205,8 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 
 - [scikit-learn: cohen_kappa_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html)
 - [scikit-learn: TfidfVectorizer](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html)
+- [Grimmer and Stewart (2013): Text as Data: The Promise and Pitfalls of Automatic Content Analysis Methods for Political Texts, Political Analysis 21(3)](https://doi.org/10.1093/pan/mps028)
+- [Ribeiro, Wu, Guestrin and Singh (2020): Beyond Accuracy: Behavioral Testing of NLP Models with CheckList, ACL 2020](https://aclanthology.org/2020.acl-main.442/)
 - [scikit-learn: clustering](https://scikit-learn.org/stable/modules/clustering.html)
 - [Sentence Transformers documentation](https://www.sbert.net/)
 - [BERTopic documentation](https://maartengr.github.io/BERTopic/)
@@ -219,4 +224,4 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 
 SDAIA Academy · Data Science Track · Text and Unstructured Data for Data Science
 
-Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit ae6f8f7
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit b468e3a

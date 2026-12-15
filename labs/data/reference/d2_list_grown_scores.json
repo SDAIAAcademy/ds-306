@@ -1,0 +1,38 @@
+[
+ {
+  "variety": "all",
+  "n": 300,
+  "positives": 64,
+  "flagged": 77,
+  "tp": 64,
+  "precision": 0.831,
+  "recall": 1.0
+ },
+ {
+  "variety": "en",
+  "n": 66,
+  "positives": 8,
+  "flagged": 11,
+  "tp": 8,
+  "precision": 0.727,
+  "recall": 1.0
+ },
+ {
+  "variety": "gulf",
+  "n": 120,
+  "positives": 32,
+  "flagged": 35,
+  "tp": 32,
+  "precision": 0.914,
+  "recall": 1.0
+ },
+ {
+  "variety": "msa",
+  "n": 114,
+  "positives": 24,
+  "flagged": 31,
+  "tp": 24,
+  "precision": 0.774,
+  "recall": 1.0
+ }
+]

@@ -1,13 +1,13 @@
 district,name_en,name_ar,population
-al_nuzha,Al-Nuzha,النزهة,96000
-al_rawabi,Al-Rawabi,الروابي,74000
-al_safa,Al-Safa,الصفا,118000
-al_marwa,Al-Marwa,المروة,61000
-al_naseem,Al-Naseem,النسيم,88000
-al_khalij,Al-Khalij,الخليج,52000
-al_wurud,Al-Wurud,الورود,69000
-al_shati,Al-Shati,الشاطئ,47000
-al_jazira,Al-Jazira,الجزيرة,103000
-al_faisaliya,Al-Faisaliya,الفيصلية,132000
-al_aziziya,Al-Aziziya,العزيزية,79000
-al_salam,Al-Salam,السلام,58000
+D-01,District D-01,حي D-01,96000
+D-02,District D-02,حي D-02,74000
+D-03,District D-03,حي D-03,118000
+D-04,District D-04,حي D-04,61000
+D-05,District D-05,حي D-05,88000
+D-06,District D-06,حي D-06,52000
+D-07,District D-07,حي D-07,69000
+D-08,District D-08,حي D-08,47000
+D-09,District D-09,حي D-09,103000
+D-10,District D-10,حي D-10,132000
+D-11,District D-11,حي D-11,79000
+D-12,District D-12,حي D-12,58000

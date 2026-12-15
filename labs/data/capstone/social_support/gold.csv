@@ -1,0 +1,201 @@
+id,text,variety,coder_a,coder_b,gold
+S00672,"Dear team, I do not understand why I am not eligible. This is the third time I report it. Contact: [EMAIL]",en,eligibility,eligibility,eligibility
+S02174,يَا جِماعة النظام ما يقبل ارفع الأوراق. وًشكرا. ايميلي [EMAIL],gulf,documents,documents,documents
+S00517,تحيه طيبة، النظام لا يقبل رفع المستندات.,msa,eligibility,documents,documents
+S02003,"Dear team, My application was rejected although I meet the conditions. This is the third time I report it. [NAME], phone [PHONE]",en,eligibility,eligibility,eligibility
+S00250,"Hi, They asked for a document I already submitted. Thank you.",en,documents,documents,documents
+S00674,الغي موعدي دون إشعار. نرجو سرعة المعالجة.,msa,appointments,eligibility,appointments
+S01675,"Hi, The employee refused to explain the decision. This is the third time I report it.",en,staff,staff,staff
+S02179,"Hi, I do not understand why I am not eligible. Please fix this soon.",en,eligibility,eligibility,eligibility
+S00974,"Hello, They asked for a document I already submitted. Thank you. [NAME], phone [PHONE]",en,documents,documents,documents
+S02395,السلام عليكم النظام ما يقبل ارفع الأوراق. الـــحين صار لها وايد ومحد سوا شي. انا [NAME] وهذا رقمي [PHONE],gulf,documents,documents,documents
+S02320,السلام عليكم لغوا موعدي وما علموني. الحين صار لها وايد ومحد سوا شي. معك [NAME].,gulf,appointments,staff,appointments
+S01236,لو سمحتوا الموظف ما رضـــى يشرح القرار.,gulf,staff,staff,staff
+S00061,يا جماعة لغوا موعدي وما علموني. النظام ما يقبل ارفع الأوراق. تكفون بسرعة. انا [NAME] وهذا رقمي [PHONE],gulf,appointments,documents,appointments
+S00396,"Dear team, My application was rejected although I meet the conditions. My mobile is [PHONE].",en,eligibility,eligibility,eligibility
+S00747,ما فیه مواعید بالفرع. جوالي [PHONE],gulf,appointments,appointments,appointments
+S02451,"Hi, My appointment was cancelled without notice. Please contact me.",en,appointments,documents,appointments
+S00256,لو سمحتوا المبلغ نازل أقل من العادة. جوالي [PHONE],gulf,payments,payments,payments
+S01587,أود الإبلاغ عن مشكلة: رفض طلبي رغم أنني أستوفي الـــشروط. آمل التواصل معي. مقدم البلاغ: [NAME]، جوال [PHONE],msa,eligibility,eligibility,eligibility
+S01172,اُلسلام عليكم الموظف ما رضى يشرح القرار. اُلله يعافيكم شوفوا لُنا حل. كلموني على [PHONE],gulf,staff,staff,staff
+S00859,السلام عليكم، النظام لا يقبل رفع المستندات. نرجو سرعة المعالجة.,msa,documents,documents,documents
+S02303,السلام عليكم، لم يرد احد على اتصالاتي. وشكرا لكم. رقم جوالي [PHONE],msa,staff,staff,staff
+S00972,طلبوا مني مستندا قدمته من قبل. وشكرا لكم. أنا المواطن [NAME].,msa,documents,documents,documents
+S00154,تحية طيبة، المبلغ المصروف اقل من المعتاد. اسمي [NAME].,msa,payments,payments,payments
+S01294,يا جماعة لغوا موعدي وما علموني. الله يعافيكم شوفوا لنا حل. جوالي [PHONE],gulf,appointments,appointments,appointments
+S01443,رفضوا طلبي وانا مستوفي الشروط. وشكرا. [NAME] - الحي,gulf,eligibility,eligibility,eligibility
+S01888,"Hi, I do not understand why I am not eligible. The employee refused to explain the decision. Please fix this soon. My name is [NAME].",en,eligibility,staff,eligibility
+S01228,طلبوا مني مستندا قدمته من قبل. المبلغ المصروف اقل من المعتاد. وشكرا لكم.,msa,payments,documents,documents
+S00612,النظام لا يقبل رُفع المستندات. آمل اًلتواصل مّعي. للتواصل: [PHONE],msa,documents,documents,documents
+S02340,"The system will not accept my documents. Please fix this soon. [NAME], a member",en,documents,documents,documents
+S00170,لم یرد أحد على اتصالاتی. وشکرا لکم. للتواصل: [PHONE],msa,staff,staff,staff
+S01437,أود الإبلاغ عن مشكلة: طلبوا مًني مًستندا قدمته من قبل. آمل اِلتواصل معي. للتواصل: [PHONE],msa,documents,documents,documents
+S00578,They asked for a document I already submitted. Please fix this soon.,en,documents,documents,documents
+S02014,تحية طيبة، لا توجد مواعيد متاحة في الفرع. وشكرا لكم. مقدم البلاغ: [NAME]، جوال [PHONE],msa,appointments,appointments,appointments
+S00564,المبلغ نازل اقل من العادة. جوالي [PHONE],gulf,payments,payments,payments
+S01121,ﻝﻭ سﻡحتﻭﺍ ﺍًﻝﻡﺏلغ نﺍزﻝ ﺍًقل ﻡن اِﻝعﺍدة. ﻭشكﺭﺍ. جوالي [PHONE],gulf,payments,payments,payments
+S01537,"Hi, Nobody answered my calls. They asked for a document I already submitted. Thank you. Call me on [PHONE].",en,staff,staff,staff
+S00699,"Dear team, I do not understand why I am not eligible. Please contact me.",en,eligibility,eligibility,eligibility
+S00453,السلام عليكم رفضوا طلبي وانا مستوفي الشروط. محد رد على اتصالاتي. الحين صار لها وايد ومحد سوا شي. رقم هويتي [ID],gulf,eligibility,eligibility,eligibility
+S02227,النظام لا يقبل رفع المستندات. المبلغ المصروف اقل من المعتاد.,msa,documents,documents,documents
+S00182,"Hi, Nobody answered my calls. This is the third time I report it.",en,staff,staff,staff
+S00927,ﺍلسلاﻡ عﻝيكﻡ، ﺭفض طلﺏي ﺭغﻡ أﻥﻥﻱ أستوفى ﺍﻝشﺭﻭط. ﺍﻝغﻱ ﻡوعدي ﺩوﻥ إشعﺍر. ﻥﺭجﻭ سﺭعة المعﺍﻝجة. أنا المواطن [NAME].,msa,eligibility,appointments,eligibility
+S01697,تأخر صرف الدعم لهذا الشهر. وشكرا لكم. مقدم البلاغ: [NAME]، جوال [PHONE],msa,payments,payments,payments
+S01930,يا جماعة ما فيه مواعيد بالفرع. تكفون بسرعة. انا [NAME] من سكان الحي.,gulf,appointments,appointments,appointments
+S00139,تحية طيبة، الغي موعدي دون اشعار. رقم الهوية [ID],msa,appointments,appointments,appointments
+S01238,لو سمحتوا ما فيه مواعيد بالفرع.,gulf,appointments,appointments,appointments
+S00950,رفض طلبي رغم أنني استوفى الشروط.,msa,eligibility,eligibility,eligibility
+S00178,There are no appointments available at the branch.,en,appointments,appointments,appointments
+S02178,The amount paid is lower than usual. Please fix this soon.,en,staff,payments,payments
+S00120,اود الإبلاغ عن مشكلة: النظام لا يقبل رفع المستندات. بريدي الإلكتروني [EMAIL],msa,documents,documents,documents
+S00185,"Dear team, They asked for a document I already submitted.",en,documents,documents,documents
+S00995,ﺕحﻱة طﻱﺏة، ﺍﻝغي ﻡﻭعﺩي ﺩﻭﻥ إشعاﺭ. ﻥﺭجﻭ سﺭعة ﺍﻝمعﺍلجة.,msa,appointments,appointments,appointments
+S00645,مَرحبا اًلدعم تأخر هالشهر. وُشكرا.,gulf,payments,payments,payments
+S00501,مرحبا ما فیه مواعید بالفرع. الله یعافیکم شوفوا لنا حل.,gulf,appointments,appointments,appointments
+S02251,اود الإبلاغ عن مشكلة: طلبوا مني مستندا قدمته من قبل. نرجو سرعة المعالجة.,msa,documents,documents,documents
+S01076,أود الإبلاغ عن مشكلة: النظام لا يقبل رفع المستندات. رقم جوالي [PHONE],msa,documents,appointments,documents
+S00994,"Dear team, I do not understand why I am not eligible. Please contact me.",en,eligibility,eligibility,eligibility
+S01509,لو سمحتوا طلبوا مني ورقة عطيتهم اياها قبل. وشكرا.,gulf,documents,documents,documents
+S02107,ﻡﺭحﺏﺍ رفضوﺍ طﻝﺏﻱ ﻭﺍﻥﺍ مسﺕﻭفﻱ اﻝشﺭوط. جوالي [PHONE],gulf,eligibility,eligibility,eligibility
+S01254,رفضوا طلبى وانا مستوفي الشروط. الحين صار لها وايد ومحد سوا شي. [NAME] - الحي,gulf,eligibility,eligibility,eligibility
+S01911,ﺍﻝموظف ﻡﺍ رضى ﻱشﺭح اﻝقراﺭ. ﻭشكرﺍ.,gulf,eligibility,staff,staff
+S00481,The employee refused to explain the decision. This is the third time I report it. My mobile is [PHONE].,en,staff,staff,staff
+S01134,یا جماعة النظام ما یقبل ارفع الأوراق. وشکرا. ايميلي [EMAIL],gulf,documents,documents,documents
+S01403,يا جماعة المبلغ نازل أقل من العادة. تكفون بسرعة.,gulf,payments,payments,payments
+S00539,يا جماعة الدعم تأخر هالشهر.,gulf,payments,payments,payments
+S00553,الموظف رفض شرح القرار.,msa,payments,staff,staff
+S01030,تحية طيبة، طلبوا مني مستندا قدمته من قبـــل. آمل التواصل معي. أنا المواطن [NAME].,msa,documents,documents,documents
+S00461,أود الإبلاغ عن مشكلة: الموظف رفض شرح القرار. لا افهم سبب عدم أهليتي للدعم. نرجو سرعة المعالجة. أنا المواطن [NAME].,msa,staff,staff,staff
+S00557,رفض طلبي رغم أنني أستوفى الشروط. آمل التواصل معي. أنا المواطن [NAME].,msa,eligibility,eligibility,eligibility
+S01256,"Dear team, Nobody answered my calls. The amount paid is lower than usual. This is the third time I report it. My name is [NAME].",en,staff,payments,staff
+S02110,تحية طيبة، الموظف رفض شرح القرار. المبلغ المصروف اقل من المعتاد. وشكرا لكم.,msa,staff,staff,staff
+S02495,لو سُمحتوا رفضوا طُلبي وانا مِستوفي الشروط. وشكرا.,gulf,eligibility,eligibility,eligibility
+S00317,"Hello, The employee refused to explain the decision. This is the third time I report it.",en,staff,staff,staff
+S00835,يا جماعة ما فهمت ليش ما طلعت مستحق. تكفون بسرعة. رقم هويتي [ID],gulf,eligibility,eligibility,eligibility
+S01564,السلام عليكم، ألغي موعدي دون إشعار.,msa,appointments,appointments,appointments
+S01250,السلام عليكم، لا افهم سبب عدم أهليتي للدعم. آمل التواصل معي. أنا المواطن [NAME].,msa,eligibility,eligibility,eligibility
+S00661,ما فيه مواعيد بالفرع. الله يعافيكم شوفوا لنا حل. رقم هويتي [ID],gulf,staff,payments,appointments
+S02469,مرحبا الدعم تأخر هالشهر. جوالي [PHONE],gulf,payments,payments,payments
+S01664,أود الإبلاغ عن مشكلة: المبلغ المصروف أقل من المعتاد. اسمي [NAME].,msa,eligibility,payments,payments
+S01715,يا جماعة رفضوا طلبي وانا مستوفي الشروط. تكفون بسرعة. انا [NAME] وهذا رقمي [PHONE],gulf,eligibility,eligibility,eligibility
+S00445,"Hello, I do not understand why I am not eligible. Please contact me. My name is [NAME].",en,eligibility,eligibility,eligibility
+S01964,تحية طيبة، لم يرد أحد على اتصالاتي. نرجو سرعة المعالجة. مقدم البلاغ: [NAME]، جوال [PHONE],msa,staff,staff,staff
+S00920,"Hello, My application was rejected although I meet the conditions. Please fix this soon. My mobile is [PHONE].",en,eligibility,eligibility,eligibility
+S01048,ﺕحﻱة طﻱبة، ﺍلنظاﻡ لا يقبﻝ ﺭفع ﺍلمستنﺩﺍﺕ. ﺭفض طلﺏي رغم أﻥﻥﻱ ﺍسﺕﻭفي الشﺭوط. بريدي الإلكتروني [EMAIL],msa,documents,eligibility,documents
+S00408,أود الإبلاغ عن مشكلة: ألغي موعدي دون إشعار. نرجو سرعة المعالجة.,msa,appointments,eligibility,appointments
+S00547,أود الإبلاغ عن مشكلة: تَأخر صرف الدعم لهذا الشهر. آمل اَلتواصل مَعي. اسمي [NAME].,msa,payments,payments,payments
+S02199,مﺭحبا طلﺏﻭا ﻡﻥﻱ ﻭﺭقة عطﻱتهﻡ اﻱاها قﺏﻝ. وشكﺭا. انا [NAME] وهذا رقمي [PHONE],gulf,documents,documents,documents
+S02118,تحية طيبة، لم يرد احـــد على اتصالاتي. رقم الهوية [ID],msa,staff,staff,staff
+S02041,لا توجد مواعيد متاحة في الفرع. رقم الهوية [ID],msa,appointments,appointments,appointments
+S00485,ﺍلسﻝام عﻝﻱكم ﻡﺍ فهمﺕ ليش مﺍ طلعت ﻡسﺕحق. ﻡﺍ فيه موﺍعﻱد ﺏاﻝفرع. اﻝﻝه يعافﻱكﻡ شوفوﺍ ﻝﻥﺍ حﻝ. [NAME] - الحي,gulf,appointments,appointments,eligibility
+S00150,"Hi, This month's payment is late. Thank you. Call me on [PHONE].",en,payments,payments,payments
+S01708,یا جماعة المبلغ نازل أقل من العادة. الله یعافیکم شوفوا لنا حل. جوالي [PHONE],gulf,payments,payments,payments
+S00181,لو سمحتوا الدعم تأخر هالشهر.,gulf,eligibility,payments,payments
+S00801,Nobody answered my calls. Please contact me. My name is [NAME].,en,staff,staff,staff
+S01395,السلام عليكم، طلبوا مني مستندا قدمته من قبل. الموظف رفض شرح القرار. نرجو سرعة المعالجة. رقم جوالي [PHONE],msa,documents,documents,documents
+S00069,My application was rejected although I meet the conditions.,en,eligibility,eligibility,eligibility
+S00921,"Dear team, The amount paid is lower than usual. Thank you.",en,payments,payments,payments
+S01227,رفضوا طلبي وانا مستوفى الشروط. الله يعافيكم شوفوا لنا حل.,gulf,eligibility,eligibility,eligibility
+S00716,تحية طيبة، طلبوا مني مستندا قدمته من قبل. وشكرا لكم. للتواصل: [PHONE],msa,documents,documents,documents
+S00077,ﺍلسﻝام عﻝﻱكﻡ ﺍﻝمﺏﻝغ نازﻝ أقل مﻥ ﺍﻝعادة. تكفوﻥ ﺏسﺭعة.,gulf,payments,eligibility,payments
+S02491,"Dear team, The system will not accept my documents. [NAME], phone [PHONE]",en,documents,documents,documents
+S01295,I do not understand why I am not eligible. Please fix this soon.,en,eligibility,eligibility,eligibility
+S00689,النظام لا يقبل رفع المستندات.,msa,documents,documents,documents
+S00779,My appointment was cancelled without notice. Please contact me. Call me on [PHONE].,en,appointments,appointments,appointments
+S01346,لو سمحتوا ما فيه مواعيد بالفرع. رفضوا طِلبي وانا مستوفي الشروط. اّلله يعافيكم شوفوا لًنا حل. كلموني على [PHONE],gulf,appointments,appointments,appointments
+S01036,السلام عليكم، النظام لا يقبل رفع المستندات. أنا المواطن [NAME].,msa,documents,documents,documents
+S02026,اود الإبلاغ عن مشكلة: النظام لا يقبل رفع المستندات. وشكرا لكم. رقم الهوية [ID],msa,documents,documents,documents
+S01360,الموظف ما رضى يشرح القرار. رفضوا طلبي وانا مستوفي الشروط. تكفون بسرعة. انا [NAME] من سكان الحي.,gulf,staff,eligibility,staff
+S01817,This month's payment is late. Please fix this soon.,en,payments,payments,payments
+S00807,النظام مّا يقبل اِرفع اِلأوراق.,gulf,documents,documents,documents
+S02388,طلبوا منى ورقة عطيتهم اياها قبل. الحين صار لهـــا وايد ومحد سوا شي.,gulf,documents,documents,documents
+S01114,السلام عليكم، النظام لا يقبل رفع المستندات. الـــموظف رفض شرح القرار. وشكرا لكم. رقم جوالي [PHONE],msa,documents,documents,documents
+S01691,السلام عليكم، طلبوا منـــي مستندا قدمته من قبل. نرجو سرعة المعالجة.,msa,documents,documents,documents
+S01887,The amount paid is lower than usual. Please contact me.,en,payments,payments,payments
+S01828,My application was rejected although I meet the conditions. The system will not accept my documents. Please contact me.,en,eligibility,eligibility,eligibility
+S00044,لو سمحتوا طلبوا مني وِرقة عُطيتهم اّياها قبل. كلموني على [PHONE],gulf,documents,documents,documents
+S02352,اود الإبلاغ عن مشکلة: لا توجد مواعید متاحة فی الفرع. للتواصل: [PHONE],msa,appointments,appointments,appointments
+S00122,السلام عليكم، تأخر صرف الدعم لهذا الشهر. وشكرا لكم. اسمي [NAME].,msa,payments,payments,payments
+S01765,النظام ما يقبل ارفع الأوراق.,gulf,documents,documents,documents
+S02407,السلام عليكم اّلنظام ما يّقبل ارفع الأوراق. الحين صار لها وايد وًمحد سوا شي. جوالي [PHONE],gulf,payments,documents,documents
+S01850,Nobody answered my calls. They asked for a document I already submitted. Thank you. My mobile is [PHONE].,en,staff,staff,staff
+S00648,تحية طيبة، الموظف رفض شرح القرار. وشكرا لكم.,msa,staff,staff,staff
+S00701,رفض طّلبي رغم أنني أستوفي اَلشروط. نرجو سرعة اِلمعالجة. رقم الهوية [ID],msa,eligibility,appointments,eligibility
+S00851,The system will not accept my documents. This is the third time I report it.,en,documents,documents,documents
+S02332,"Dear team, My appointment was cancelled without notice. Please contact me.",en,appointments,appointments,appointments
+S01650,طلبوا منى ورقه عطيتهم اياها قبل. معك [NAME].,gulf,documents,documents,documents
+S02428,تحية طيبة، الموظف رفض شرح القرار. رقم جوالي [PHONE],msa,staff,staff,staff
+S02186,يا جماعه رفضوا طلبي وانا مستوفي الشروط. الله يعافيكم شوفوا لنا حل.,gulf,eligibility,eligibility,eligibility
+S00259,الموظف رفض شرح اًلقرار. ألغي موعدي دْون اشعار. نرجو سرعة اًلمعالجة.,msa,staff,staff,staff
+S02287,ﺍﻝمبﻝغ ﻥﺍزﻝ أقل ﻡﻥ ﺍﻝعﺍدة. اﻝنظاﻡ مﺍ ﻱقﺏﻝ ﺍﺭفع الأﻭراق. اﻝحيﻥ صﺍر لهﺍ وﺍﻱد ﻭﻡحد سوﺍ شﻱ. كلموني على [PHONE],gulf,documents,payments,payments
+S00954,لا أفهم سبب عدم أهليتي للدعم. ألغي موعدي دون إشعار. رقم الهوية [ID],msa,eligibility,appointments,eligibility
+S00328,اﻝمﻭظف مﺍ رضى ﻱشﺭح اﻝقﺭﺍﺭ. ﻡا فﻱه ﻡوﺍعيﺩ ﺏالفﺭع. ﺕكفﻭن ﺏسﺭعة.,gulf,appointments,appointments,staff
+S00654,ما فيه مواعيد بالفرع. الحين صار لها وايد ومحد سوا شي. انا [NAME] وهذا رقمي [PHONE],gulf,appointments,appointments,appointments
+S00830,لو سمحتوا النظام ما يقبل ارفع الأوراق. المبلغ نازل اقل من العادة. وشكرا. جوالي [PHONE],gulf,documents,payments,documents
+S00159,لم يرد احد علـــى اتصالاتي. وشكرا لكم.,msa,staff,staff,staff
+S01310,تحيه طيبة، لا توجد مواعيد متاحة في الفرع. آمل التواصل معي. رقم جوالي [PHONE],msa,appointments,appointments,appointments
+S00784,رفضوا طلبي وانا مستوفى الشروط. الله يعافيكم شوفوا لنا حل. رقم هويتي [ID],gulf,payments,eligibility,eligibility
+S00785,تَحیة طیبة، طُلبوا منی مستندا قدمته من قًبل. آمل التواصل معی.,msa,documents,documents,documents
+S02195,"Hello, My application was rejected although I meet the conditions. Thank you. My mobile is [PHONE].",en,eligibility,eligibility,eligibility
+S01043,لو سمحتوا النظام ما يقبل ارفع الأوراق. الحين صار لها وايد ومحد سوا شي.,gulf,documents,documents,documents
+S01224,تحية طيبة، الموظف رفض شرح القرار. وشكرا لكم. رقم جوالي [PHONE],msa,staff,staff,staff
+S00323,لو سمحتوا الموظف ما رضى يشرح القرار. الله يعافيكم شوفوا لنا حل. كلموني على [PHONE],gulf,staff,staff,staff
+S00283,مرحبا طلبوا منى ورقة عطيتهم اياها قبل. الله يعافيكم شوفوا لنا حل. [NAME] - الحي,gulf,documents,documents,documents
+S00024,The amount paid is lower than usual. This is the third time I report it. Call me on [PHONE].,en,payments,payments,payments
+S01424,السلام عليكم الموظف ما رضى يشرح القرار. وشكرا. كلموني على [PHONE],gulf,staff,staff,staff
+S02278,طلبوا مني ورقة عطيتهم اياها قبل. الله يعافيكم شوفوا لنا حل.,gulf,documents,documents,documents
+S02400,المبلغ المصروف أقل من المعتاد. رقم جوالي [PHONE],msa,payments,payments,payments
+S01307,مرحبا الدعم تأخر هالشهر. تکفون بسرعة. ايميلي [EMAIL],gulf,payments,payments,payments
+S00411,السلام عليكم، لا افهم سبب عدم أهليتي للدعم. وشكرا لكم.,msa,eligibility,eligibility,eligibility
+S01955,مرحبا مُا فهمت ليش ما طُلعت مستحق. وًشكرا.,gulf,eligibility,eligibility,eligibility
+S00697,لو سمحتوا طلبوا مني ورقة عطـــيتهم اياها قبل. ما فهمت ليش ما طلعت مستحق. تكفون بسرعة. رقم هويتي [ID],gulf,eligibility,documents,documents
+S00669,"Hi, They asked for a document I already submitted. Call me on [PHONE].",en,documents,documents,documents
+S00670,تحية طيبة، طلبوا منى مستندا قدمته من قبل. أنا المواطن [NAME].,msa,documents,eligibility,documents
+S02051,الدعم تأخر هالشهر. الله يعافيكم شوفوا لنا حل.,gulf,payments,payments,payments
+S01881,رفض طلبي رغم أنني أستوفي الشروط. رقم جوالي [PHONE],msa,eligibility,eligibility,eligibility
+S00843,There are no appointments available at the branch. This is the third time I report it. My mobile is [PHONE].,en,appointments,appointments,appointments
+S01265,السلام عليكم الدعم تأخر هالشهر. الله يعافيكم شوفوا لنا حل.,gulf,payments,payments,payments
+S02314,تحية طيبة، تأخر صَرف الدعم لهذا اّلشهر. وشكرا لُكم.,msa,payments,payments,payments
+S00266,لًو سمحتوا الدعم تِأخر هالشهر. تْکفون بسرعة. [NAME] - الحي,gulf,payments,payments,payments
+S01001,ﻝﻭ سِﻡحتﻭﺍ ﺍﻝﻥظاﻡ مﺍ يقﺏل ﺍرفع ﺍْلأوراق. الﻝه يعافﻱكﻡ شْوفﻭﺍ ﻝنﺍ حل.,gulf,documents,documents,documents
+S00881,"Hi, Nobody answered my calls. Please contact me.",en,staff,staff,staff
+S01539,أود الإبلاغ عن مشكلة: المبلغ المصروف أقل من المعتاد. لا افهم سبب عدم اهليتي للدعم. للتواصل: [PHONE],msa,payments,payments,payments
+S01215,طلبوا مني مستندا قدمته من قبل. آمل التواصل معي.,msa,documents,documents,documents
+S01180,لغوا موعدي وما علـــموني. الحين صار لها وايد ومحد سوا شي. جوالي [PHONE],gulf,appointments,payments,appointments
+S02133,تحية طيبة، النظام لا يقبل رفع المستندات. آمل التواصل معي. للتواصل: [PHONE],msa,payments,documents,documents
+S01453,لم يرد احد على اتصالاتي. آمل التواصل معي.,msa,staff,staff,staff
+S01639,ﺕأخر صﺭف ﺍﻝﺩعم لهذﺍ ﺍلشهر. وشكرﺍ لكﻡ.,msa,payments,payments,payments
+S00560,المبلغ المصروف أقـــل من المعتاد.,msa,payments,appointments,payments
+S01660,طلبوا مني مستندا قدمته من قبل.,msa,documents,documents,documents
+S01528,مرحبا الدعم تأخر هالشهر. رفضوا طلبي وانا مستوفي الشروط. وشكرا.,gulf,payments,payments,payments
+S01376,السلام عليكم، تأخر صرف الدعم لهذا الشهر. الموظف رفض شرح القرار. رقم جوالي [PHONE],msa,staff,staff,payments
+S01656,المبلغ نازل أقل من العادة. اُلحين صِار لها وايد ومحد سوا شِي. ايميلي [EMAIL],gulf,payments,payments,payments
+S02106,النظام لا يقبل رفع المستندات. رقم الهوية [ID],msa,documents,documents,documents
+S00817,محد رد على اتصالاتي. تكفون بسرعة.,gulf,staff,staff,staff
+S02151,أود الإبلاغ عن مشكلة: لم يرد احد على اتصالاتي. نرجو سرعه المعالجة.,msa,staff,staff,staff
+S01330,السلام علـــیکم، النظام لا یقبل رفع المستندات. نرجو سرعة المعالجة.,msa,documents,payments,documents
+S00912,السلام عليكم، ألغي موعدي دون إشعار. اسمي [NAME].,msa,appointments,eligibility,appointments
+S00883,مرحبا طلبوا مني ورقة عطيتهم اياها قبل. الدعم تأخر هالشهر. الله يعافيكم شوفوا لنا حل. انا [NAME] وهذا رقمي [PHONE],gulf,payments,documents,documents
+S02037,لو سمحتوا النظام ما یقبل ارفع الأوراق. الحین صار لها واید ومحد سوا شی.,gulf,documents,documents,documents
+S00772,"Hello, The amount paid is lower than usual. Please fix this soon. My name is [NAME].",en,payments,payments,payments
+S00597,"Hi, There are no appointments available at the branch. Please fix this soon.",en,appointments,appointments,appointments
+S00611,مرحبا لغوا موعدى وما علموني. الحين صار لها وايد ومحد سوا شي. جوالي [PHONE],gulf,appointments,appointments,appointments
+S01630,السلام عليكم، المبلغ المصروف أقل من المعتاد. وشكرا لكم. رقم جوالي [PHONE],msa,payments,payments,payments
+S00288,مرحبا الموظف ما رِضى يشرح اْلقرار. الله يعافيكم شوفوا لنا حُل.,gulf,staff,staff,staff
+S01895,محد رد على اتصالاتی. الله یعافیکم شوفوا لنا حل. جوالي [PHONE],gulf,staff,staff,staff
+S01688,لم يرد احد على اتصالاتي. آمل التواصل معي. رقم جوالي [PHONE],msa,staff,staff,staff
+S00319,السلام عليكم، تأخر صرف الدعم لهذا الشهر. آمل التواصل معي. رقم جوالي [PHONE],msa,payments,payments,payments
+S00870,النظام لا يقبل رفع المستندات.,msa,eligibility,staff,documents
+S00460,طلبوا مني ورقة عطيتهم اَياها قَبل. محد رد على اتصالاتي. الحين صار لها وايد ومحد سُوا شي.,gulf,documents,staff,documents
+S00144,تأخر صرف الدعم لهذا الشهر. آمل التواصل معي. رقم جوالي [PHONE],msa,payments,payments,payments
+S00355,ﻡﺍ فيه مواعﻱد ﺏﺍﻝفرع. انا [NAME] من سكان الحي.,gulf,appointments,appointments,appointments
+S01242,لم يرد احد على اتصالاتي. النظام لا يقبل رفع المستندات.,msa,staff,staff,staff
+S02445,مرحبا رفضوا طلبي وانا مستوفي الشروط. الله يعافيكم شوفوا لنا حل. ايميلي [EMAIL],gulf,eligibility,eligibility,eligibility
+S01658,تحية طيبة، ألـــغي موعدي دون اشعار. لا أفهم سبب عدم أهليتي للدعم. أنا المواطن [NAME].,msa,appointments,appointments,appointments
+S00270,السلام علیکم، لا أفهم سبب عدم أهلیتی للدعم. آمل التواصل معی. بريدي الإلكتروني [EMAIL],msa,eligibility,eligibility,eligibility
+S01593,تحية طيبة، المبلغ المصروف اقل من المعتاد. أنا المواطن [NAME].,msa,payments,payments,payments
+S01244,لو سمحتوا النظام ما يقبل ارفع الأوراق. الله يعافيكم شوفوا لنا حل.,gulf,documents,appointments,documents
+S01532,لو سمحتوا الدعم تأخر هالشهر. ما فهمت ليش ما طلعت مستحق. وشكرا. ايميلي [EMAIL],gulf,payments,eligibility,payments
+S00078,"Hello, The employee refused to explain the decision. This is the third time I report it. My name is [NAME].",en,staff,staff,staff
+S01320,يا جماعة ما فيه مواعيد بالفرع. الله يعافيكم شوفوا لنا حل.,gulf,appointments,appointments,appointments
+S01345,لا توجد مواعيد متاحة في الفرع.,msa,appointments,appointments,appointments

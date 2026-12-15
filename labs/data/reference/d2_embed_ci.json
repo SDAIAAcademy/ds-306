@@ -3,7 +3,7 @@
   "group": "all",
   "n": 300,
   "value": 0.893,
-  "low": 0.857,
+  "low": 0.86,
   "high": 0.927,
   "metric": "accuracy"
  },
@@ -18,25 +18,25 @@
  {
   "group": "gulf",
   "n": 120,
-  "value": 0.908,
-  "low": 0.858,
-  "high": 0.958,
+  "value": 0.917,
+  "low": 0.867,
+  "high": 0.967,
   "metric": "accuracy"
  },
  {
   "group": "msa",
   "n": 114,
-  "value": 0.886,
-  "low": 0.825,
-  "high": 0.939,
+  "value": 0.877,
+  "low": 0.816,
+  "high": 0.93,
   "metric": "accuracy"
  },
  {
   "group": "all",
   "n": 300,
-  "value": 0.878,
+  "value": 0.879,
   "low": 0.834,
-  "high": 0.918,
+  "high": 0.919,
   "metric": "macro_f1"
  }
 ]

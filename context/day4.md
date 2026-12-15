@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -36,10 +36,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 3*
 
-**Question:** Fahim failed the criteria on Gulf dialect (kappa 0.187 below the human pair) and on stability (80.3% of complaints with three agreeing runs). What did the reliability memo recommend?
+**Question:** The prompted labeller failed the criteria on Gulf dialect (kappa 0.187 below the human pair), on the Gulf rewrite of the minimal pairs (27.9% of labels changed) and on stability (80.3% of complaints with three agreeing runs). What did the reliability memo recommend?
 
-- A. Stop using Fahim's labels altogether
-- B. Keep the second coder; use Fahim's labels for counts, corrected with the gold set by variety
+- A. Stop using its labels altogether
+- B. Keep the second coder; use the prompted labeller's labels for counts, corrected with the gold set by variety
 - C. Replace the coder with the majority of three runs
 - D. Relax the stability criterion to 80%
 
@@ -57,11 +57,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *From report to row*
 
-**IR-0005:** تاريخ الزيارة: 19 سبتمبر 2026. الحي: المروة. لاحظ المفتش طفح مياه الصرف … الخلل جسيم. يشكل خطرا على المارة. يجب الإصلاح خلال 10 أيام.
+**IR-0005:** تاريخ الزيارة: 19 سبتمبر 2026. الحي: D-04. لاحظ المفتش طفح مياه الصرف … الخلل جسيم. يشكل خطرا على المارة. يجب الإصلاح خلال 10 أيام.
 
 | Field | Value |
 | --- | --- |
-| district | `al_marwa` |
+| district | `D-04` |
 | inspection_date | `2026-09-19` |
 | defect_type | `sewage_overflow` |
 | severity | `high` |
@@ -89,7 +89,7 @@ class Inspection(BaseModel):
 *Lab 4.1, step 3*
 
 1. **1 · Ask** Prompt and report, JSON mode
-2. **2 · Validate** "Al Marwa", "07/06/2026", "Minor": three errors
+2. **2 · Validate** "Dist. D-04", "07/06/2026", "Minor": three errors
 3. **3 · Repair once** Send the errors back; validate again
 
 > **What goes wrong.** The repaired IR-0002 is valid and still wrong: no district, day and month swapped, a hazard the report denies.
@@ -104,6 +104,17 @@ class Inspection(BaseModel):
 - The invented values match the severity table
 - **Grounding rule**: keep a deadline only when the number of days is written in the text
 - It catches all 47
+
+#### [day4#grounding-rule] The grounding rule keeps a deadline only when the report writes the number of days
+
+*One rule, two reports*
+
+| Report says | Model gave | After the rule |
+| --- | --- | --- |
+| "Repair must be done within 10 days." (IR-0005, in Arabic) | 10 | 10: the days are in the text |
+| "The repair date will be set later." | 14 | null: no days in the text |
+
+In plain words: the model may read the number, but it may not supply one. In the recorded run, 14 was the commonest invented deadline.
 
 #### [day4#check-extraction] What should come back for a field the report does not state?
 
@@ -166,6 +177,15 @@ Extract six fields from inspection reports into a validated schema, repair repli
 | hazard_to_public | 0.908 | 0.908 |
 | repair_deadline_days | 0.870 | 0.972 |
 
+#### [day4#deadline-worked] For the deadline, the empty reports decide whether the field can be trusted
+
+*A worked example*
+
+- **Empty kept empty: 130 / 177 = 0.734.** 177 reports give no deadline. In 130 the model left the field empty. In 47 it wrote a number.
+- **Precision 0.870.** The 47 invented deadlines count as wrong answers, next to deadlines read wrongly. Recall stays high, 0.972, because invention adds answers.
+
+In plain words: about one report in four without a deadline gets one anyway, and the schedule cannot tell which.
+
 #### [day4#error-patterns] Each field fails in its own way, and most failures follow the text's form
 
 *Lab 4.2, step 4*
@@ -178,6 +198,20 @@ Extract six fields from inspection reports into a validated schema, repair repli
 | severity | medium read as low | 16 | Arabic 5% |
 | hazard_to_public | "no risk" read as a risk | 46 | Arabic 9% |
 | repair_deadline_days | empty filled with 14 | 18 | Arabic 12% |
+
+#### [day4#date-swap] A date can be swapped only when its day is 12 or less
+
+*One error, explained*
+
+**Report:** 07/06/2026
+
+**Day first:** 7 June 2026
+
+**Month first (weak example):** 6 July 2026
+
+- "19/09/2026" has one reading: there is no month 19
+- All 17 swaps are in the dd/mm/yyyy style, 15% of those dates
+- Dates in words, such as "19 September 2026", are never swapped
 
 #### [day4#rules-in-code] Most fixes are rules in code, not a better prompt
 
@@ -222,21 +256,31 @@ Compute per-field precision and recall of the recorded extraction run over 500 r
 
 *Session 3*
 
-- Cluster document vectors and choose a number of clusters
+- Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k
 - Name clusters from their terms and examples
 - Compare clusters with codebook categories and say what each shows
 
+#### [day4#recall-kmeans] You met k-means and choosing k in DS-203; here the vectors are complaints and the question is whether a cluster is a category
+
+*Recall from DS-203*
+
+**(b − a) / max(a, b)** the silhouette of one complaint: a to its own cluster, b to the nearest other cluster
+
+- Same method as DS-203: k-means, a sweep of k, the mean silhouette
+- New input: 1,000 complaint vectors, with cosine distance
+- New question: does a cluster match a codebook category, or something else?
+
 #### [day4#choosing-k] The silhouette barely moves with k: complaints have no sharp borders
 
-*Lab 4.3, step 2*
+*Lab 4.3, step 2 (supplied)*
 
 | Item | Value |
 | --- | --- |
-| k = 3 | 0.100 |
+| k = 3 | 0.101 |
 | k = 5 | 0.101 |
-| k = 8 | 0.102 |
+| k = 8 | 0.095 |
 | k = 10 | 0.110 |
-| k = 12 | 0.086 |
+| k = 12 | 0.094 |
 
 Mean silhouette, cosine, 1,000 complaints. The silhouette advises; the number of clusters a person can read decides.
 
@@ -247,7 +291,7 @@ Mean silhouette, cosine, 1,000 complaints. The silhouette advises; the number of
 | Agreement of the clusters with | Adjusted Rand |
 | --- | --- |
 | Routing labels (topic) | 0.005 |
-| Guessed variety | 0.642 |
+| Guessed variety | 0.643 |
 
 - One cluster is all English, one all formal Arabic
 - Three are mostly Gulf dialect
@@ -283,9 +327,9 @@ Cluster complaint embeddings, name five clusters from their terms and examples, 
 [D4_3_clusters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_3_clusters.ipynb)
 
 - [ ] Vectors for a sample of complaints (5 min)
-- [ ] k-means for several k, with silhouette (6 min)
+- [ ] k-means for several k, as in DS-203 (supplied) (4 min)
 - [ ] Five clusters: terms and examples (7 min)
-- [ ] Name them and compare with the categories (7 min)
+- [ ] Name them and compare with the categories (9 min)
 - [ ] ✱ Stretch: Find the campaign: which cluster is it, and what would it do to a topic count?
 
 ### Session 4: Errors downstream
@@ -310,44 +354,65 @@ Cluster complaint embeddings, name five clusters from their terms and examples, 
 
 Corrected count = model's count − complaints × rectifier, summed over varieties.
 
-#### [day4#corrected-rates] The Gulf-speaking districts move up; Al-Khalij does not move
+#### [day4#correction-worked] The Gulf rectifier adds about 93 water complaints for every 1,000 Gulf complaints
+
+*A worked example*
+
+**Model's share** 0.187 of Gulf gold complaints → **True share** 0.280 by the gold label → **Rectifier** −0.093
+
+Corrected count = model's count − complaints × rectifier. For 1,000 Gulf complaints: model's count + 1,000 × 0.093 = model's count + 93.
+
+#### [day4#corrected-rates] The Gulf-speaking districts move up; District D-06 does not move
 
 *Lab 4.4, steps 3 and 4*
 
 | Per 10,000 residents | Gulf share | Naive | Corrected | 95% interval |
 | --- | --- | --- | --- | --- |
-| Al-Naseem | 56% | 46.5 | 56.4 | 49.6 to 63.7 |
-| Al-Jazira | 55% | 38.5 | 47.9 | 41.4 to 54.9 |
-| Al-Salam | 48% | 39.0 | 47.2 | 41.1 to 53.7 |
-| Al-Shati | 18% | 21.5 | 22.7 | 17.2 to 27.0 |
-| Al-Khalij | 13% | 23.8 | 23.8 | 18.2 to 28.1 |
+| District D-05 | 56% | 46.5 | 56.4 | 49.6 to 63.7 |
+| District D-09 | 55% | 38.5 | 47.9 | 41.4 to 54.9 |
+| District D-12 | 48% | 39.0 | 47.2 | 41.1 to 53.7 |
+| District D-08 | 18% | 21.5 | 22.7 | 17.2 to 27.0 |
+| District D-06 | 13% | 23.8 | 23.8 | 18.2 to 28.1 |
 
 #### [day4#against-truth] The correction restores the gap between districts, which is what the director compares
 
 *Only in a course: the truth*
 
-**22.7 → 32.6** Al-Naseem minus Al-Khalij, naive then corrected; the true gap is 31.9
+**22.7 → 32.6** District D-05 minus District D-06, naive then corrected; the true gap is 31.9
 
 - Average error per district: naive 2.6, corrected 2.6
 - All 12 intervals contain the true rate
 - The correction trades a hidden bias for a visible variance
 
-#### [day4#campaign-rate] Counted message by message, one campaign would double Al-Naseem's rate
+#### [day4#campaign-rate] Counted message by message, one campaign would double District D-05's rate
 
 *Lab 4.4, stretch*
 
-| Al-Naseem, per 10,000 | Naive | Corrected |
+| District D-05, per 10,000 | Naive | Corrected |
 | --- | --- | --- |
 | Campaign counted as one issue | 46.5 | 56.4 |
 | Campaign's 582 messages counted | 98.6 | 113.2 |
 
 Every choice from Day 1 reaches the published number: copies, the campaign rule, redaction, the variety guess.
 
+#### [day4#four-counts] Four instruments count the same complaints, and only one comes with an interval
+
+*The week in one table*
+
+| Per 10,000 residents | District D-05 | District D-06 |
+| --- | --- | --- |
+| Starter word list (Day 2) | 23.1 | 26.7 |
+| Grown word list (Day 2) | 61.7 | 32.5 |
+| Prompted labeller's labels, naive | 46.5 | 23.8 |
+| Prompted labeller's labels, corrected | 56.4 (49.6 to 63.7) | 23.8 (18.2 to 28.1) |
+
+Only in a course do we know the truth: District D-05's true rate is 55.0.
+
 #### [day4#check-corrected] Why stratify the correction by variety?
 
 *Checkpoint*
 
-**Question:** One rectifier for all complaints (−0.030) raises every district's rate by about the same amount, 5.4 to 5.8 per 10,000. The stratified rectifiers raise Al-Naseem by 9.9 and Al-Khalij by 0.0. Which reason justifies stratifying?
+**Question:** One rectifier for all complaints (−0.030) raises every district's rate by about the same amount, 5.4 to 5.8 per 10,000. The stratified rectifiers raise District D-05 by 9.9 and District D-06 by 0.0. Which reason justifies stratifying?
 
 - A. It always gives narrower intervals
 - B. It uses more gold complaints
@@ -358,8 +423,8 @@ Every choice from Day 1 reaches the published number: copies, the campaign rule,
 
 *Lab 4.4, step 5*
 
-- **Nadwa libraries.** Facilities feedback per branch, corrected, for the renovation budget. Six branches, 2,575 documents.
-- **Raafid social support.** Late-payment enquiries per region and month, with intervals: national or regional?
+- **Public libraries network.** Facilities feedback per branch, corrected, for the renovation budget. Six branches, 2,575 documents.
+- **Social support office.** Late-payment enquiries per region and month, with intervals: national or regional?
 
 Each has personal data to redact, a 200-document gold set with two coders, recorded runs and a brief. A public corpus needs the trainer's approval.
 
@@ -376,7 +441,7 @@ Correct model-label complaint rates with the human sample, compare naive and cor
 - [ ] Corrected rates per district (6 min)
 - [ ] Bootstrap intervals (5 min)
 - [ ] Choose the capstone corpus (3 min)
-- [ ] ✱ Stretch: What does the campaign do to Al-Naseem's rate, with and without it?
+- [ ] ✱ Stretch: What does the campaign do to District D-05's rate, with and without it?
 
 #### [day4#wrap-up] Three things to keep
 

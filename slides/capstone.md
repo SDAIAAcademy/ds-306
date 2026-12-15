@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -42,7 +42,7 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 7
 - The corrected estimate with its interval
 - The reliability memo and the version record
 
-- **Corpora.** Nadwa libraries or Raafid social support (synthetic, in `labs/data/capstone/`), or a public corpus the trainer approved. Extraction uses the course's 500 inspection reports unless your corpus has its own fields.
+- **Corpora.** A public libraries network or a social support office (synthetic, in `labs/data/capstone/`), or a public corpus the trainer approved. Extraction uses the course's 500 inspection reports unless your corpus has its own fields.
 
 #### [capstone#rubric] The rubric
 
