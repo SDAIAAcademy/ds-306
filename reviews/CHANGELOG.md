@@ -34,3 +34,13 @@ Alignment with the Data Science track: each concept has one owning course, and t
   rectifier and the four counts of one district.
 - Practice bank: 20 exam-style items added; 2 items on removed sessions removed.
 - Sources: Grimmer and Stewart (2013) and Ribeiro, Wu, Guestrin and Singh (2020).
+- Review (15 December 2026): the twelve district names, some of them real districts, are now coded labels
+  (District D-01 to D-12, Arabic «حي D-01» and so on) in the generator and every file; the English greeting is
+  "Dear team,". The data were regenerated with the same seed. Figures that moved: Lab 1.2 vocabulary (14,166 raw,
+  7,270 normalised, 7,206 after the dialect map; the digit layer removes 1,027), Lab 1.3 (102,421 candidate pairs,
+  10,976 confirmed, 998 copies removed), Lab 2.2 (8,384 features), Lab 2.3 by variety (formal Arabic 0.877, Gulf 0.917),
+  Lab 2.4 (paired interval 0.000 to +0.073; widths 0.090 unpaired and 0.073 paired), Lab 3.2 (142 digit pairs; the
+  sparse classifier flips 3 of 300 on district names and 0 of 300 on the urgent cue; the prompted labeller 6 of 142
+  on digits), Lab 4.3 silhouettes and adjusted Rand index 0.643. Lab 4.4's rates are unchanged. The recap slide of
+  Day 1 now recalls FN-101 (encodings) and FN-104 (Arabic names as matching keys) and has the id
+  `recap-encodings-keys`; kappa is recalled from AE-201; `q-embedding-budget` says 52 requests.

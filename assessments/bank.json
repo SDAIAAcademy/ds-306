@@ -271,12 +271,12 @@
         "One request per document, 3,300 requests",
         "Embed only the gold set and train on it",
         "Skip embeddings and report the sparse classifier only, since the budget is too small",
-        "53 requests over two days, or a subsample of the pool, with the vectors cached"
+        "52 requests over two days, or a subsample of the pool, with the vectors cached"
       ],
       "correct": [
         3
       ],
-      "explanation": "3,300 texts in batches of 64 are 52 to 53 requests; caching makes a rerun cost nothing.",
+      "explanation": "3,000 / 64 rounds up to 47 requests and 300 / 64 to 5, so 52 requests: more than one day's 50. Spread them over two days or embed a subsample, and cache the vectors so a rerun costs nothing.",
       "misconceptions": [
         "Ignores batching, which the endpoint supports",
         "Trains and scores on the same documents",
