@@ -11,21 +11,21 @@
 # to. A **minimal pair** is a complaint and a copy with one small edit. Some edits should change nothing: another
 # district's name, the other digit system, the same complaint in Gulf spelling. Some should move the output in a
 # known way, or not move it in a known way. You run five such tests on the sparse classifier of Lab 2.2 (live) and on
-# Fahim (recorded outputs), give each failure rate an interval, and write the test table that Lab 3.4 uses.
+# the prompted labeller (recorded outputs), give each failure rate an interval, and write the test table that Lab 3.4 uses.
 #
 # **AI policy: models are measured here.**
 #
-# **Reference state.** `data/minimal_pairs.csv`: 980 pairs with Fahim's labels at temperature 0 on both members,
+# **Reference state.** `data/minimal_pairs.csv`: 980 pairs with the prompted labeller's labels at temperature 0 on both members,
 # and on the original asked a second time (recorded; synthetic). `data/pool.csv` to retrain the sparse classifier
 # (about half a minute). Nothing from earlier labs.
 #
 # **Tasks**
 # - [ ] 1 · Read the test suite (3')
 # - [ ] 2 · The sparse classifier on both members of every pair (6')
-# - [ ] 3 · Fahim on the invariance tests, against its own baseline (5')
+# - [ ] 3 · The prompted labeller on the invariance tests, against its own baseline (5')
 # - [ ] 4 · The directional tests (6')
 # - [ ] 5 · The test table for the annotator decision (5')
-# - [ ] ✱ Stretch · Where do Fahim's Gulf labels go?
+# - [ ] ✱ Stretch · Where do the prompted labeller's Gulf labels go?
 
 # %%
 import os, sys, subprocess
@@ -39,7 +39,7 @@ if IN_COLAB:
     os.chdir("/content/ds-306/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -47,7 +47,7 @@ import json
 
 import numpy as np
 import pandas as pd
-import sada as U
+import complaints as U
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
@@ -124,31 +124,31 @@ print(sparse_inv.to_string(index=False))
 # complaints, so the classifier learned both wordings. Which edit can it still see?
 
 # %% [markdown]
-# ## 3 · Fahim on the invariance tests, against its own baseline (5')
+# ## 3 · The prompted labeller on the invariance tests, against its own baseline (5')
 #
-# Fahim's outputs were recorded at temperature 0, and each original was sent twice. How often a model changes its
+# The prompted labeller's outputs were recorded at temperature 0, and each original was sent twice. How often a model changes its
 # label on the same text is its run-to-run variation, measured in DS-206; here it is a supplied fact, the
 # **baseline**. An edit's effect is the flip rate above that baseline. ✏️ **Exercise** · Apply `flip_table` to
-# Fahim's columns, and compare each rate with the baseline.
+# the prompted labeller's columns, and compare each rate with the baseline.
 
 # %%
 once = mp.drop_duplicates("original")
-k = int((once.fahim_original != once.fahim_again).sum())
+k = int((once.prompted_original != once.prompted_again).sum())
 BASELINE = {"n": len(once), "failures": k, "rate": round(k / len(once), 3), "interval": U.wilson(k, len(once))}
-print("supplied: Fahim's run-to-run flip on the same text, temperature 0:", BASELINE)
+print("supplied: the prompted labeller's run-to-run flip on the same text, temperature 0:", BASELINE)
 
 
-def fahim_invariance() -> pd.DataFrame:
+def prompted_invariance() -> pd.DataFrame:
     # BEGIN SOLUTION
-    t = flip_table("fahim_original", "fahim_perturbed", INVARIANCE)
+    t = flip_table("prompted_original", "prompted_perturbed", INVARIANCE)
     t["above_baseline"] = (t.rate - BASELINE["rate"]).round(3)
     return t
     # END SOLUTION
 
 
-fahim_inv = pd.DataFrame(U.attempt(lambda: fahim_invariance().to_dict(orient="records"), "d3_mp_fahim_inv"))
-print(fahim_inv.to_string(index=False))
-U.check(fahim_inv.set_index("test").loc["variety_pair", "rate"] > 0.2, "Fahim changes its label on many Gulf rewrites")
+prompted_inv = pd.DataFrame(U.attempt(lambda: prompted_invariance().to_dict(orient="records"), "d3_mp_prompted_inv"))
+print(prompted_inv.to_string(index=False))
+U.check(prompted_inv.set_index("test").loc["variety_pair", "rate"] > 0.2, "the prompted labeller changes its label on many Gulf rewrites")
 
 # %% [markdown]
 # 🔍 **Look at** `district_name` against the baseline. A rate that sits inside the baseline's range is not evidence
@@ -178,10 +178,10 @@ def directional() -> pd.DataFrame:
     fails = {
         ("sparse", "negated_mention", "label"): (neg.sparse_perturbed == "water_sewage") & (neg.sparse_original != "water_sewage"),
         ("sparse", "negated_mention", "probability"): neg.sparse_water_rise > 0.10,
-        ("Fahim", "negated_mention", "label"): (neg.fahim_perturbed == "water_sewage") & (neg.fahim_original != "water_sewage"),
+        ("prompted", "negated_mention", "label"): (neg.prompted_perturbed == "water_sewage") & (neg.prompted_original != "water_sewage"),
         ("sparse", "urgent_cue", "label"): urg.sparse_perturbed != urg.sparse_original,
         ("sparse", "urgent_cue", "probability"): urg.sparse_own_drop > 0.10,
-        ("Fahim", "urgent_cue", "label"): urg.fahim_perturbed != urg.fahim_original,
+        ("prompted", "urgent_cue", "label"): urg.prompted_perturbed != urg.prompted_original,
     }
     for (model, test, on), f in fails.items():
         k = int(f.sum())
@@ -194,8 +194,8 @@ def directional() -> pd.DataFrame:
 
 dirs = pd.DataFrame(U.attempt(lambda: directional().to_dict(orient="records"), "d3_mp_directional"))
 print(dirs.to_string(index=False))
-moved = mp[(mp.test == "urgent_cue") & (mp.fahim_perturbed != mp.fahim_original)]
-print("\nwhere Fahim's urgent complaints went:", moved.fahim_perturbed.value_counts().to_dict())
+moved = mp[(mp.test == "urgent_cue") & (mp.prompted_perturbed != mp.prompted_original)]
+print("\nwhere the prompted labeller's urgent complaints went:", moved.prompted_perturbed.value_counts().to_dict())
 
 # %% [markdown]
 # 🔍 **Look at** the two sparse rows of `negated_mention`. The label never moves to water, yet the probability of
@@ -206,12 +206,12 @@ print("\nwhere Fahim's urgent complaints went:", moved.fahim_perturbed.value_cou
 #
 # ✏️ **Exercise** · Put every result in one table, one row per model and test, with the kind (`INV` or `DIR`), the
 # rate and its interval. Label-based rows only: that is what feeds a count. Save it to
-# `artifacts/day3/minimal_pairs.json`. Lab 3.4 reads this table as evidence on Fahim.
+# `artifacts/day3/minimal_pairs.json`. Lab 3.4 reads this table as evidence on the prompted labeller.
 
 # %%
 def test_table() -> pd.DataFrame:
     # BEGIN SOLUTION
-    parts = [sparse_inv.assign(model="sparse", kind="INV"), fahim_inv.drop(columns="above_baseline").assign(model="Fahim", kind="INV"),
+    parts = [sparse_inv.assign(model="sparse", kind="INV"), prompted_inv.drop(columns="above_baseline").assign(model="prompted", kind="INV"),
              dirs[dirs.checked_on == "label"].drop(columns="checked_on").assign(kind="DIR")]
     cols = ["model", "kind", "test", "n", "failures", "rate", "low", "high"]
     return pd.concat(parts)[cols].sort_values(["model", "kind", "test"]).reset_index(drop=True)
@@ -223,13 +223,13 @@ print(table.to_string(index=False))
 (OUT / "minimal_pairs.json").write_text(json.dumps({"baseline": BASELINE, "table": table.to_dict(orient="records")},
                                                    ensure_ascii=False, indent=1), encoding="utf-8")
 U.keep("d3_mp_baseline", BASELINE)
-worst = table[table.model == "Fahim"].sort_values("rate").iloc[-1]
-print(f"\nFahim's worst test: {worst.test}, {worst.failures} of {worst.n} ({worst.rate:.1%}), interval {worst.low} to {worst.high}")
+worst = table[table.model == "prompted"].sort_values("rate").iloc[-1]
+print(f"\nThe prompted labeller's worst test: {worst.test}, {worst.failures} of {worst.n} ({worst.rate:.1%}), interval {worst.low} to {worst.high}")
 
 # %% [markdown]
-# ## ✱ Stretch · Where do Fahim's Gulf labels go?
+# ## ✱ Stretch · Where do the prompted labeller's Gulf labels go?
 #
-# Cross-tabulate Fahim's label on the formal member of each variety pair against its label on the Gulf member. Which
+# Cross-tabulate the prompted labeller's label on the formal member of each variety pair against its label on the Gulf member. Which
 # category loses most? Are the changes concentrated in one confusion or spread over many? Compare with the dialect
 # gap you will measure in Lab 3.3.
 
@@ -237,7 +237,7 @@ print(f"\nFahim's worst test: {worst.test}, {worst.failures} of {worst.n} ({wors
 def stretch():
     # BEGIN SOLUTION
     vp = mp[mp.test == "variety_pair"]
-    print(pd.crosstab(vp.fahim_original.rename("formal Arabic"), vp.fahim_perturbed.rename("Gulf spelling")))
+    print(pd.crosstab(vp.prompted_original.rename("formal Arabic"), vp.prompted_perturbed.rename("Gulf spelling")))
     # END SOLUTION
 
 
@@ -250,7 +250,7 @@ except NotImplementedError:
 # ## Checkpoint
 #
 # 1. The sparse classifier passes the digits test with 0 failures. What does that prove, and what does it not?
-# 2. Fahim flips on 1.7% of district-name pairs and on 1.9% of texts sent twice. What do you conclude?
+# 2. The prompted labeller flips on 1.7% of district-name pairs and on 1.9% of texts sent twice. What do you conclude?
 # 3. Why keep the directional test on probabilities when the labels did not move?
 #
 # <details><summary>Answers</summary>

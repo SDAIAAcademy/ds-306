@@ -1,6 +1,6 @@
 [
  {
-  "model": "Fahim",
+  "model": "prompted",
   "kind": "DIR",
   "test": "negated_mention",
   "n": 105,
@@ -10,7 +10,7 @@
   "high": 0.094
  },
  {
-  "model": "Fahim",
+  "model": "prompted",
   "kind": "DIR",
   "test": "urgent_cue",
   "n": 300,
@@ -20,7 +20,7 @@
   "high": 0.105
  },
  {
-  "model": "Fahim",
+  "model": "prompted",
   "kind": "INV",
   "test": "digits",
   "n": 139,
@@ -30,7 +30,7 @@
   "high": 0.091
  },
  {
-  "model": "Fahim",
+  "model": "prompted",
   "kind": "INV",
   "test": "district_name",
   "n": 300,
@@ -40,7 +40,7 @@
   "high": 0.038
  },
  {
-  "model": "Fahim",
+  "model": "prompted",
   "kind": "INV",
   "test": "variety_pair",
   "n": 136,

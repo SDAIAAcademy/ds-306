@@ -8,13 +8,13 @@
 # Day 4 · Session 4 (Errors downstream) · 25 min.
 #
 # The centre director publishes one number per district each quarter: water and sewage complaints per 10,000 residents.
-# Fahim labels every complaint, and Day 3 showed that it misses more sewage complaints written in Gulf dialect. You
+# The prompted labeller labels every complaint, and Day 3 showed that it misses more sewage complaints written in Gulf dialect. You
 # compute the naive rate from the model's labels, correct it with the human gold set **stratified by language
 # variety**, put an interval on it, and see which districts move. Then you choose your capstone corpus.
 #
 # **AI policy: models are measured here; the estimate and its defence are yours.**
 #
-# **Reference state.** `data/model_labels_all.csv.gz` (Fahim's labels for all 20,000 complaints; recorded,
+# **Reference state.** `data/model_labels_all.csv.gz` (the prompted labeller's labels for all 20,000 complaints; recorded,
 # synthetic), `data/gold.csv`, `data/districts.csv`, `data/complaints.csv.gz` and the keep flags of Lab 1.3
 # (`data/reference/d1_keep.json`). Nothing else from earlier labs.
 #
@@ -38,7 +38,7 @@ if IN_COLAB:
     os.chdir("/content/ds-306/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -47,7 +47,7 @@ from datetime import date
 
 import numpy as np
 import pandas as pd
-import sada as U
+import complaints as U
 
 U.banner("Lab 4.4")
 OUT = U.lab_dir("day4")
@@ -64,7 +64,7 @@ print(f"{len(c)} complaints; {len(counted)} counted (copies removed, the campaig
 # %% [markdown]
 # ## 1 · Naive rates per district from model labels (5')
 #
-# ✏️ **Exercise** · For each district: the number of complaints Fahim labels `water_sewage` among those counted, and
+# ✏️ **Exercise** · For each district: the number of complaints the prompted labeller labels `water_sewage` among those counted, and
 # the rate per 10,000 residents.
 
 # %%
@@ -81,7 +81,7 @@ print(rates.sort_values("naive_rate", ascending=False).to_string())
 # %% [markdown]
 # ## 2 · The correction from the gold set, by language (6')
 #
-# On the 300 gold complaints we know both Fahim's label and the right one. For an indicator ("is it water and
+# On the 300 gold complaints we know both the prompted labeller's label and the right one. For an indicator ("is it water and
 # sewage?") the model's share is off by the mean of (model − truth): that is the **rectifier** of prediction-powered
 # inference (Angelopoulos and others, 2023). Day 3 showed the error differs by variety, so estimate one rectifier
 # per variety, with the variety **guessed** on the gold set exactly as on the corpus.
@@ -208,19 +208,19 @@ if truth_file.exists():
 # %% [markdown]
 # ## 5 · Choose the capstone corpus (3')
 #
-# Read the two briefs in `data/capstone/` (Nadwa libraries, Raafid social support). Each has documents with personal
+# Read the two briefs in `data/capstone/` (a public libraries network, a social support office). Each has documents with personal
 # data, a 200-document gold set with two coders, recorded model runs and a director's question. A public corpus is
 # possible with the trainer's approval. ✏️ **Exercise** · Fill your choice: the corpus, the question in one sentence,
 # and the measurement choice you expect to defend hardest.
 
 # %%
-for k in ("nadwa", "raafid"):
+for k in ("libraries", "social_support"):
     print((U.DATA / "capstone" / k / "brief.md").read_text(encoding="utf-8").split("\n\n")[1], "\n")
 
 
 def choice() -> dict:
     # BEGIN SOLUTION
-    return {"corpus": "nadwa", "question": "Facilities feedback share per branch, corrected for the model's errors by variety",
+    return {"corpus": "libraries", "question": "Facilities feedback share per branch, corrected for the model's errors by variety",
             "hardest_choice": "whether 200 gold documents are enough to correct six branches"}
     # END SOLUTION
 
@@ -229,7 +229,7 @@ try:
     mine = choice()
 except NotImplementedError:
     mine = {"corpus": "(to choose)", "question": "", "hardest_choice": ""}
-VERSION = {"labels": "model_labels_all.csv.gz (Fahim P1 run 1, recorded, synthetic)", "gold": "gold.csv (300)",
+VERSION = {"labels": "model_labels_all.csv.gz (prompted labeller, P1 run 1, recorded, synthetic)", "gold": "gold.csv (300)",
            "variety": "U.guess_variety", "target": TARGET, "date": date.today().isoformat()}
 (OUT / "capstone_choice.json").write_text(json.dumps({**mine, "rates_version": VERSION}, indent=1), encoding="utf-8")
 print(mine)
@@ -272,7 +272,7 @@ except NotImplementedError:
 # 1. The corpus is stratified by the guess; the rectifier must describe the same strata, guessing errors included.
 # 2. No: it is precisely wrong. Its error is a bias the interval-free number hides; the correction trades the bias
 #    for a variance you can see.
-# 3. That within a variety, Fahim errs at the same rate in every district. A district with its own vocabulary would
+# 3. That within a variety, the prompted labeller errs at the same rate in every district. A district with its own vocabulary would
 #    break it; a larger gold set stratified by district too would test it.
 # </details>
 #

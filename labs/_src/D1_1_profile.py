@@ -7,9 +7,9 @@
 #
 # Day 1 · Session 1 (Text as a data source) · 25 min.
 #
-# Sada Citizen Voice Centre received 20,000 complaints in the first ten months of 2026. Before anyone trains a
-# model on them, the centre director wants to know what arrived: in which languages, through which channels, how
-# long, and how many twice. You build the profile table that the cleaning report of this day opens with.
+# A fictional government complaints centre (the case organisation) received 20,000 complaints in the first ten
+# months of 2026. Before anyone trains a model on them, the centre director wants to know what arrived: in which
+# languages, through which channels, how long, and how many twice. You build the profile table that the cleaning report of this day opens with.
 #
 # **AI policy: AI-tutor.** Hints, not solutions.
 #
@@ -35,7 +35,7 @@ if IN_COLAB:
     os.chdir("/content/ds-306/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -44,7 +44,7 @@ import re
 
 import numpy as np
 import pandas as pd
-import sada as U
+import complaints as U
 
 U.banner("Lab 1.1")
 OUT = U.lab_dir("day1")

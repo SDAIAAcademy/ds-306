@@ -7,7 +7,7 @@
 #
 # Day 3 · Session 3 (Dialect gaps) · 25 min.
 #
-# An average hides groups. You measure Fahim's agreement with the gold set separately for Modern Standard Arabic,
+# An average hides groups. You measure the prompted labeller's agreement with the gold set separately for Modern Standard Arabic,
 # Gulf dialect and English, find the confusion behind the gap, and estimate what the gap does to a count in districts
 # where most residents write in Gulf dialect.
 #
@@ -35,19 +35,19 @@ if IN_COLAB:
     os.chdir("/content/ds-306/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import sada as U
+import complaints as U
 
 U.banner("Lab 3.3")
 gold = U.gold()
 runs = U.runs_gold()
 m = runs[(runs.prompt == "P1") & (runs.run == 1)].merge(gold, on="id")
-print(len(m), "gold complaints with Fahim's prompt-1 label (the run used for all complaints)")
+print(len(m), "gold complaints with the prompted labeller's prompt-1 label (the run used for all complaints)")
 
 # %% [markdown]
 # ## 1 · Agreement by variety with intervals (7')
@@ -77,8 +77,8 @@ U.check(table.set_index("variety").loc["gulf", "accuracy"] < table.set_index("va
 # %% [markdown]
 # ## 2 · The confusion table of Gulf complaints (6')
 #
-# ✏️ **Exercise** · Cross-tabulate the gold label against Fahim's label for Gulf complaints only. Find the largest
-# off-diagonal cell and read two of its complaints. What do they say, and what does Fahim call them?
+# ✏️ **Exercise** · Cross-tabulate the gold label against the prompted labeller's label for Gulf complaints only. Find the largest
+# off-diagonal cell and read two of its complaints. What do they say, and what does the prompted labeller call them?
 
 # %%
 gulf = m[m.variety == "gulf"]
@@ -103,7 +103,7 @@ for t in gulf[(gulf.gold == top["gold"]) & (gulf.label == top["model"])].text.he
     print("  ·", t[:150])
 
 # %% [markdown]
-# 🔍 **Look at** the words in those complaints. Is there a word a Gulf speaker uses for water that Fahim may read as
+# 🔍 **Look at** the words in those complaints. Is there a word a Gulf speaker uses for water that the prompted labeller may read as
 # rain on a road?
 
 # %% [markdown]
@@ -137,8 +137,8 @@ U.keep("d3_gap", {"estimate": round(gap[0], 3), "low": round(gap[1], 3), "high":
 # script; Gulf when a Gulf marker word appears). ✏️ **Exercise** ·
 #
 # 1. Measure the guess against the coders' variety on the gold set.
-# 2. From the gold set, Fahim's **recall** of water and sewage by variety: of the gold `water_sewage` complaints,
-#    the share Fahim labels `water_sewage`.
+# 2. From the gold set, the prompted labeller's **recall** of water and sewage by variety: of the gold `water_sewage` complaints,
+#    the share the prompted labeller labels `water_sewage`.
 # 3. For each district, the expected recall: the guessed variety mix of its complaints times the recall of each
 #    variety. Which districts lose most?
 
@@ -193,7 +193,7 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Fahim's overall accuracy is fine for the director. Why is that not enough?
+# 1. The prompted labeller's overall accuracy is fine for the director. Why is that not enough?
 # 2. The variety guess is itself an instrument. What error does it add to task 4?
 # 3. Which SDAIA reference names the bias that a gap like this carries into an estimate?
 #

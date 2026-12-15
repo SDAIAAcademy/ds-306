@@ -46,7 +46,7 @@
     </div>
   </div>
   <p class="small mt">Every score today is computed against the adjudicated label. The gold set is a random sample, so small groups get wide intervals.</p>
-  <aside class="notes"><p>One recall slide, no lab step. Guidelines, coder training, agreement and adjudication are DS-311's; this course uses the result. Kappa 0.829 is the two coders' agreement before adjudication, from data/gold.csv; it is the bar Fahim meets on Day 3. Gulf 120, formal Arabic 114, English 66: 66 English complaints is the limit of what the gold set can say about English. Codebook boundaries are in data/codebook.md, version 3.</p></aside>
+  <aside class="notes"><p>One recall slide, no lab step. Guidelines, coder training, agreement and adjudication are DS-311's; this course uses the result. Kappa 0.829 is the two coders' agreement before adjudication, from data/gold.csv; it is the bar the prompted labeller meets on Day 3. Gulf 120, formal Arabic 114, English 66: 66 English complaints is the limit of what the gold set can say about English. Codebook boundaries are in data/codebook.md, version 3.</p></aside>
 </section>
 
 <section class="slide" id="oldest-instrument" data-lo="LO2">
@@ -221,7 +221,7 @@
 X_pool = vec.fit_transform(prep(pool.text))   # fit on the pool only
 X_gold = vec.transform(prep(gold.text))
 model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</code></pre>
-  <p class="small mt-s">8,566 features; trained and scored in 6.4 seconds on a laptop.</p>
+  <p class="small mt-s">8,564 features; trained and scored in 6.4 seconds on a laptop.</p>
   <aside class="notes"><p>Point at "fit on the pool only": fitting the vectoriser on the gold set lets the test vocabulary into training. The 6.4 seconds is from the course's run on an ordinary laptop processor. Sources: scikit-learn, TfidfVectorizer.</p></aside>
 </section>
 
@@ -250,7 +250,7 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
     <tr><td>English</td><td class="num">66</td><td class="num">0.924</td><td class="num">0.848 to 0.985</td></tr>
   </table>
   <p class="small mt-s">Macro F1 over the eight categories: 0.917.</p>
-  <aside class="notes"><p>From Lab 2.2, 2,000 bootstrap resamples of the gold complaints. Note that the baseline shows no dialect gap: it learnt Gulf text from Gulf training examples. Keep that in mind for Day 3, where a model that never saw Sada's training data does show one.</p></aside>
+  <aside class="notes"><p>From Lab 2.2, 2,000 bootstrap resamples of the gold complaints. Note that the baseline shows no dialect gap: it learnt Gulf text from Gulf training examples. Keep that in mind for Day 3, where a model that never saw the training data of the fictional government complaints centre (the case organisation) does show one.</p></aside>
 </section>
 
 <section class="slide" id="interval-width" data-lo="LO2">
@@ -317,7 +317,7 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
     </ul>
     <div class="card c-coral"><h4>What it loses</h4><p class="small mb0">Which words carried the decision. A wrong label is harder to explain than with n-gram weights.</p></div>
   </div>
-  <aside class="notes"><p>Multilingual embedding models put an Arabic and an English complaint about a broken street light near each other; character n-grams cannot. Whether that helps depends on whether the training data already covers each language, which at Sada it does. Sources: Sentence Transformers documentation.</p></aside>
+  <aside class="notes"><p>Multilingual embedding models put an Arabic and an English complaint about a broken street light near each other; character n-grams cannot. Whether that helps depends on whether the training data already covers each language, which at the complaints centre it does. Sources: Sentence Transformers documentation.</p></aside>
 </section>
 
 <section class="slide" id="hosted-embeddings" data-lo="LO2">
@@ -396,7 +396,7 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
     <p class="lead">Your key failed and Lab 2.3 ran on the stand-in vectors, with 0.893 gold accuracy. The centre director asks whether embeddings beat the n-gram baseline. What do you answer?</p>
     <div class="opts">
       <div class="opt" data-why="Quotes a stand-in result as a model's: the stand-in is lexical and measures nothing about embeddings">"No: embeddings reach 0.893 against 0.930"</div>
-      <div class="opt" data-why="Fills a gap with a general belief: no measurement on Sada's data supports it">"Yes: embeddings usually beat n-grams"</div>
+      <div class="opt" data-why="Fills a gap with a general belief: no measurement on the complaints centre's data supports it">"Yes: embeddings usually beat n-grams"</div>
       <div class="opt" data-ok>"Not measured yet: the code works, the comparison needs a run with the hosted model"</div>
       <div class="opt" data-why="Treats a failed key as a reason to drop an outcome: the run can be repeated">"Embeddings cannot be used at the centre"</div>
     </div>
@@ -518,6 +518,6 @@ low, high = np.percentile(means, [2.5, 97.5])</code></pre>
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 3: Language models as instruments</h2>
-  <p class="lead">Tomorrow Fahim, a prompted open-weight model, labels the gold set. Read data/prompts/fahim_p1.md and note one sentence you would change.</p>
+  <p class="lead">Tomorrow the prompted labeller, a labelling prompt on an open-weight model, labels the gold set. Read data/prompts/label_p1.md and note one sentence you would change.</p>
   <aside class="notes"><p>Day 3 works mostly from the recorded runs, so a key is optional; with one, participants run ten complaints live in Lab 3.1 and ten more in its stretch. Lab 3.2 makes no model call.</p></aside>
 </section>

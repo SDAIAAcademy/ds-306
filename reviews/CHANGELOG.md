@@ -18,6 +18,14 @@ Alignment with the Data Science track: each concept has one owning course, and t
 - Day 3 Session 4 and Lab 3.4: the criteria include the minimal-pair tests; the recorded runs' stability enters as a
   supplied fact.
 - Recalls of DS-204 now point to AE-201 by topic.
+- Case names: the case organisation, its prompted labeller and the two capstone organisations are described instead
+  of named. The helper module is now `labs/complaints.py` and its settings start with `COMPLAINTS_` (for example
+  `COMPLAINTS_QUICK`); the prompt files are `data/prompts/label_p1.md` and `label_p2.md`; the capstone corpora are in
+  `data/capstone/libraries/` and `data/capstone/social_support/`, regenerated with new document ids. The English
+  greeting in the complaints ("Dear Site team,") names no organisation. All other results are unchanged except three
+  that depend on the characters of the greeting: 102,222 candidate pairs in Lab 1.3 (was 102,089), 8,564 features in
+  Lab 2.2 (was 8,566) and the stand-in silhouettes of Lab 4.3 (on the slide, k = 3, 5 and 8 now read 0.101, 0.102 and
+  0.103).
 - Day 4 Session 3: DS-203 Exploratory Analysis and Visualisation is added as a prerequisite; k-means and choosing k
   are recalled from it on one slide, and the k sweep in Lab 4.3 is supplied, so the session's time goes to
   comparing clusters with the categories.

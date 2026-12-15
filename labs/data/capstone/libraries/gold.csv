@@ -1,0 +1,201 @@
+id,text,variety,coder_a,coder_b,gold
+L01353,الدوام ما يناسب الطلاب ابد. تكفون بسرعة. انا [NAME] وهذا رقمي [PHONE],gulf,opening_hours,opening_hours,opening_hours
+L01865,الدوام ما يناسب الطلاب أبد. الله يعافيكم شوفوا لنا حل.,gulf,opening_hours,collections,opening_hours
+L01387,"Dear team, The library closes too early at the weekend. Please contact me.",en,opening_hours,opening_hours,opening_hours
+L02210,"Hi, The air conditioning in the reading room is broken. Thank you.",en,facilities,facilities,facilities
+L00004,تحية طيبة، لا تتوافق ساعات العمل مع أوقات الطلاب. وشكرا لكم. رقم الهوية [ID],msa,opening_hours,opening_hours,opening_hours
+L01326,There are very few new Arabic books. Please contact me.,en,collections,collections,collections
+L02260,أود الإبلاغ عن مشكلة: التسجيل في الفعاليات يمتلئ بسرعة. للتواصل: [PHONE],msa,events,events,events
+L01328,مرحبا النت في المكتبة ضعيف مره. وشكرا.,gulf,facilities,facilities,facilities
+L01642,تحية طيبة، شبكه الإنترنت في المكتبة ضعيفة. الموظف في مكتب الإعارة لم يتعاون معي. وشكرا لكم.,msa,facilities,facilities,facilities
+L01494,Nobody at the desk answered my question. The air conditioning in the reading room is broken. Please fix this soon.,en,staff,staff,staff
+L01621,السلام عليكم، التكييف في قاعة المطالعة معطل. وشكرا لكم. اسمي [NAME].,msa,facilities,facilities,facilities
+L00714,"Dear team, The library closes too early at the weekend.",en,opening_hours,opening_hours,opening_hours
+L00159,ألغيت ورشة الأطفال دون إشـــعار. أنا المواطن [NAME].,msa,staff,events,events
+L00832,مرحبا المكيف في قاعة القراية خربان. الله يعافيكم شوفوا لنا حل. انا [NAME] وهذا رقمي [PHONE],gulf,facilities,facilities,facilities
+L00393,"Hi, The library's internet is very slow. Please fix this soon.",en,facilities,facilities,facilities
+L00389,لو سمحتوا الكتب العربية الجديده قليلة مره. الحين صار لها وايد ومحد سوا شي. انا [NAME] وهذا رقمي [PHONE],gulf,collections,collections,collections
+L01111,"Hello, Event registration fills up too fast.",en,events,events,events
+L00732,لو سمحتوا المكيف في قاعة القرايه خربان. الحين صار لها وايد ومحد سوا شي. جوالي [PHONE],gulf,facilities,facilities,facilities
+L02329,لو سمـــحتوا لغوا ورشة الأطفال وما علمونا. الله يعافيكم شوفوا لنا حل. رقم هويتي [ID],gulf,events,events,events
+L01809,تحية طيبة، الكتب العربية الحديثة قليلة جدا. نرجو سرعه المعالجة.,msa,collections,collections,collections
+L01179,تحية طيبة، لا تتوافق ساعات العمل مع أوقات الطلاب. نرجو سرعة المعالجة.,msa,staff,opening_hours,opening_hours
+L01504,تحية طيبة، التسجيل في الفعاليات يمتلئ بسرعة. لم يجب احد على استفساري في المكتب. للتواصل: [PHONE],msa,events,events,events
+L02184,ﻱﺍ جماعة طﻝﺏﺕ كﺕﺍﺏ ﻡن شهﺭ وﻝﻝحﻱن مﺍ وصﻝ. ﺍلﺕسجﻱﻝ ﺏاﻝفعﺍلﻱﺍت ﻱخﻝص بسﺭعة. الحﻱن صﺍر لهﺍ وﺍﻱﺩ وﻡحد سﻭﺍ شﻱ. ايميلي [EMAIL],gulf,events,collections,collections
+L01929,The library's internet is very slow. This is the third time I report it. My mobile is [PHONE].,en,facilities,facilities,facilities
+L01332,يا جماعة النت في المكتبة ضعيف مره. وشكرا. جوالي [PHONE],gulf,facilities,facilities,facilities
+L00622,مرحبا طلبت كتاب من شهر وللحين ما وصل. الحين صار لها وايد ومحد سوا شي. انا [NAME] وهذا رقمي [PHONE],gulf,collections,collections,collections
+L01497,طلبت كتاب من شهر وللحين ما وصل. النت في المكتبة ضعيف مره. وشكرا.,gulf,collections,collections,collections
+L01723,السلام علیکم المکیف فی قاعة القرایة خربان. الله یعافیکم شوفوا لنا حل.,gulf,facilities,facilities,facilities
+L02232,يا جماعة الكتب العربية الجديده قليله مره. الله يعافيكم شوفوا لنا حل.,gulf,collections,collections,collections
+L01593,النت في المكتبة ضعيف مره. تكفون بسرعة.,gulf,collections,facilities,facilities
+L01369,طلبت كتاب من شهر وللحين ما وصل. محد رد على سؤالي بالمكتب. الله يعافيكم شوفوا لنا حل.,gulf,collections,staff,collections
+L00200,يا جﻡﺍعة اﻝكتﺏ ﺍلعرﺏﻱه ﺍﻝجﺩيﺩة قلﻱلة ﻡﺭه. ﺕكـــفﻭﻥ ﺏسﺭعة. جوالي [PHONE],gulf,collections,collections,collections
+L00940,المكتبة تغلق مبكرا في نهاية الأسبوع. نرجو سرعة المعالجة.,msa,opening_hours,opening_hours,opening_hours
+L01824,أود الإبلاغ عن مشكلة: شبكة الإنترنت في المكتبة ضعيفة. أنا المواطن [NAME].,msa,facilities,facilities,facilities
+L00337,اِلسلام عليكم المكتبة تسكر بدري بالويكند. اِلحين صُار لها وايد ومحد سوا شي. جوالي [PHONE],gulf,opening_hours,opening_hours,opening_hours
+L01762,لو سمحتوا اُلنت في المكتبة ضعيف مًره. وْشكرا.,gulf,facilities,facilities,facilities
+L02032,ﻱﺍ جمﺍعة ﺍﻝﻡكيف فﻱ قاعة اﻝقراية خﺭﺏاﻥ. ﺍلﺕسجﻱل باﻝفعﺍﻝﻱﺍت ﻱخلص ﺏسرعة. ﺍﻝحﻱﻥ صﺍر لها ﻭايﺩ ومحد سوﺍ شﻱ. [NAME] - الحي,gulf,events,facilities,facilities
+L00585,ألغيت ورشة الأطفال دون إشعار.,msa,events,events,events
+L00130,السلام عليكم، شبكة الإنترنت في المكتبة ضعيفة. نرجو سرعة المعالجة. مقدم البلاغ: [NAME]، جوال [PHONE],msa,facilities,facilities,facilities
+L02149,ﻡﺭحﺏا ﺍﻝﻡكﺕﺏة ﺕِسكﺭ ﺏﺩﺭﻱ ﺏﺍﻝﻭﻱكنﺩ. اُﻝله يًعافيكﻡ شﻭفوا لنا حﻝ.,gulf,opening_hours,facilities,opening_hours
+L01737,يا جماعة المكتبة تسكر بدري بالويكند. تكفون بسرعة.,gulf,opening_hours,opening_hours,opening_hours
+L01186,اود الإبلاغ عن مشكلة: المكتبة تغلق مبكرا في نهاية الأسبوع.,msa,opening_hours,opening_hours,opening_hours
+L00238,المكتبة تغلق مبكرا في نهاية الأسبوع. وشكرا لكم.,msa,opening_hours,opening_hours,opening_hours
+L02479,التسجيل في الفعاليات يمتلئ بســـرعة. رقم جوالي [PHONE],msa,events,events,events
+L01823,The children's workshop was cancelled without notice. Please contact me. My mobile is [PHONE].,en,events,events,events
+L00973,لغوا ورشة الأطفال وما علمونا. وشكرا.,gulf,events,events,events
+L00569,لو سمحتوا المکیف فًی قاعة القرایة خربان. اًلدوام ما یناسب الطلاب أبد. الحین صار لها واید ومحد سوا شْی. انا [NAME] من سكان الحي.,gulf,facilities,opening_hours,facilities
+L01771,أوـــد الإبلاغ عن مشکلة: المکتبة تغلق مبکرا فی نهایة الأسبوع. نرجو سرعة المعالجة. أنا المواطن [NAME].,msa,opening_hours,opening_hours,opening_hours
+L01825,أود الإبلاغ عن مشكلة: ألغيت ورشة الأطفال دون إشعار. نرجو سرعة المعالجة.,msa,events,events,events
+L02103,تًحية طْيبة، شُبكة الإنترنت في المكتبة ضعيفة. للتواصل: [PHONE],msa,facilities,facilities,facilities
+L00773,محد رد على سؤالي بالمكتب. كلموني على [PHONE],gulf,staff,staff,staff
+L00748,السلام عليكم، شبكة الإنترنت في المكتبة ضعيفة. نرجو سرعة المعالجة. أنا المواطن [NAME].,msa,facilities,facilities,facilities
+L01310,طلبت كتابا مّنذ شهر وِلم يًصل.,msa,collections,collections,collections
+L00843,لم يجب احد على استفساري في المكتب. للتواصل: [PHONE],msa,staff,staff,staff
+L01195,يا جماعة النت في المكتبة ضعيف مره. الله يعافيكم شوفوا لنا حل.,gulf,facilities,facilities,facilities
+L01482,الكتب العربية الجديدة قليلة مره. الدوام ما يناسب الطلاب أبد. الله يعافيكم شوفوا لنا حل. انا [NAME] من سكان الحي.,gulf,collections,collections,collections
+L00663,السلام عليكم، التسجيل في الفعاليات يمتلئ بسرعة. طلبت كتابا منذ شهر ولم يصل. وشكرا لكم. اسمي [NAME].,msa,collections,collections,events
+L01445,الكتب العربية الحديثة قليلة جدا. أنا المواطن [NAME].,msa,collections,collections,collections
+L01016,النت في المكتبة ضعيف مره. وشكرا.,gulf,facilities,facilities,facilities
+L01907,الدوام ما یناسب الطلاب أبد. لغوا ورشه الأطفال وما علمونا. تکفون بسرعة. رقم هويتي [ID],gulf,events,events,opening_hours
+L02118,اِلدوام مُا يناسب اِلطلاب أبد.,gulf,opening_hours,opening_hours,opening_hours
+L01844,طلـــبﺕ كتﺍﺏ ﻡن شهﺭ ﻭًﻝلحﻱﻥ ﻡْﺍ ﻭصﻝ. ﺕكفوﻥ ﺏًسﺭعة.,gulf,collections,collections,collections
+L02282,"Hello, The children's workshop was cancelled without notice.",en,events,events,events
+L01068,"Dear team, The library's internet is very slow. The children's workshop was cancelled without notice. Please contact me. Regards, [NAME]",en,facilities,facilities,facilities
+L00423,"Dear team, There are very few new Arabic books. Thank you. [NAME], phone [PHONE]",en,facilities,collections,collections
+L01298,يا جماعة الدوام ما يناسب الطلاب أبد. كلموني على [PHONE],gulf,opening_hours,events,opening_hours
+L01674,تحية طيبة، شبكة الإنترنت في المكتبة ضعيفة.,msa,facilities,staff,facilities
+L01087,طﻝبﺕ كﺕﺍبﺍ ﻡﻥذ شهﺭ ﻭﻝم ﻱصل. ﻥﺭجﻭ سﺭـــعة ﺍﻝﻡعﺍﻝجة. رقم جوالي [PHONE],msa,collections,collections,collections
+L01017,الغيت ورشة الأطفال دون إشعار. وشكرا لكم. اسمي [NAME].,msa,events,events,events
+L01780,تحية طيبة، شبكة الإنترنت في المكتبة ضعيفة.,msa,facilities,facilities,facilities
+L01182,The children's workshop was cancelled without notice.,en,events,events,events
+L01319,"Hi, I requested a book a month ago and it never arrived. Thank you.",en,collections,opening_hours,collections
+L00260,السلام عليكم، التكييف في قاعة المطالعة معطل. آمل التواصل معي. أنا المواطن [NAME].,msa,facilities,facilities,facilities
+L01413,شبكة الإنترنت في المكتبة ضعيفة. مقدم البلاغ: [NAME]، جوال [PHONE],msa,facilities,facilities,facilities
+L00108,لغوا ورشة الأطفال وما علمونا. وشـــكرا.,gulf,events,events,events
+L00364,السلام عليكم لغوا ورشة الأطفال وما علمونا. وشكرا.,gulf,events,events,events
+L01006,اود الإبلاغ عن مُشكلة: التسجيل في الفعاليات يمتلئ بّسرعة. آمل التواصل مِعي. رقم الهوية [ID],msa,events,events,events
+L01618,السلام عليكم، التكييف في قاعة المطالعة معطل.,msa,facilities,facilities,facilities
+L00691,لو سمحتوا لغوا ورشة الأطفال وما علمونا. انا [NAME] وهذا رقمي [PHONE],gulf,events,events,events
+L02313,"Hi, The library closes too early at the weekend. The children's workshop was cancelled without notice. Please contact me. My name is [NAME].",en,opening_hours,opening_hours,opening_hours
+L01930,يا جماعة موظف الإعارة ما تعاون معي. كلموني على [PHONE],gulf,staff,staff,staff
+L01041,شبكه الإنترنت في المكتبه ضعيفة. آمل التواصل معي. [NAME] - الحي,msa,facilities,facilities,facilities
+L00251,مرحبا طلبت كتاب من شهر وللحين ما وصل. الله يعافيكم شوفوا لنا حل. ايميلي [EMAIL],gulf,collections,collections,collections
+L00721,المكيف في قاعة القراية خربان. الله يعافيكم شوفوا لنا حل.,gulf,facilities,facilities,facilities
+L02146,تحيه طيبة، شبكة الإنترنت في المكتبة ضعيفة.,msa,facilities,facilities,facilities
+L00189,السلام عًليكم الكتب العربيه الجديده قليلة مره. الحين صار لها وُايد ومحد سُوا شي. انا [NAME] من سكان الحي.,gulf,collections,collections,collections
+L00021,The children's workshop was cancelled without notice.,en,events,events,events
+L00497,مَرحبا اًلتسجيل بالفعاليات يخلص بسرعة. تُكفون بسرعة. انا [NAME] من سكان الحي.,gulf,events,events,events
+L01388,"Hello, The library's internet is very slow. Please contact me.",en,facilities,facilities,facilities
+L00937,شبكة اِلإنترنت فَي المكتبة ضعيفة. نَرجو سرعة المعالجة. مقدم البلاغ: [NAME]، جوال [PHONE],msa,facilities,facilities,facilities
+L00588,ﻡﺭحبا ﻡوظف ﺍﻝإعاﺭة ﻡا تعاﻭن ﻡعﻱ. ﺍﻝﺩﻭاﻡ مﺍ يﻥاسﺏ الطﻝاب ابﺩ.,gulf,staff,opening_hours,staff
+L00177,موظف اِلإعارة ما تعاون معي. الحين صّار لها وايد ومحد سِوا شي. ايميلي [EMAIL],gulf,staff,staff,staff
+L02251,ﺍلسﻝﺍم عﻝﻱكم، ﺍلﺕسجﻱل فﻱ ﺍﻝفعاﻝيﺍت يمﺕﻝئ ﺏسﺭعة. رقم جوالي [PHONE],msa,events,events,events
+L01690,تحية طيبة، التكييف في قاعة المطالعه معطل. نرجو سرعة المعالجة. للتواصل: [PHONE],msa,facilities,facilities,facilities
+L00668,أود الإبلاغ عن مشكلة: لا تتوافق ساعات العمل مع أوقات الطلاب. رقم الهوية [ID],msa,opening_hours,opening_hours,opening_hours
+L01223,السلام عليكم طلبت كتاب من شهر وللحين ما وصل. الله يعافيكم شوفوا لنا حل. كلموني على [PHONE],gulf,collections,collections,collections
+L01760,السلام عليكم، الكتب العربيه الحديثة قليله جدا. رقم جوالي [PHONE],msa,collections,collections,collections
+L00806,"Hi, I requested a book a month ago and it never arrived. The library's internet is very slow. Thank you. Call me on [PHONE].",en,collections,collections,collections
+L01635,الدوام ما يناسب الطلاب ابد. تكفون بسرعة. جوالي [PHONE],gulf,opening_hours,opening_hours,opening_hours
+L01721,السلام عليكم، اُلتكييف في قُاعه اًلمطالعه معطل. وشكرا لكم.,msa,facilities,facilities,facilities
+L01783,أود الإبلاغ عن مشكلة: الغيت ورشة الأطفال دون إشعار. آمل التواصل معي.,msa,events,events,events
+L00283,لو سمحتوا المكيف في قاعه القراية خربان. الله يعافيكم شوفوا لنا حل.,gulf,facilities,facilities,facilities
+L01917,التكييف في قاعه المطالعة معطل. وشكرا لكم. للتواصل: [PHONE],msa,facilities,facilities,facilities
+L00330,The children's workshop was cancelled without notice. Thank you. My name is [NAME].,en,events,collections,events
+L01871,السلام عْليكم، شَبكة الإنترنت فِي المكتبة ضعيفة.,msa,facilities,facilities,facilities
+L01160,اﻭﺩ ﺍﻝإبﻝﺍغ عﻥ مشكلة: ﺍﻝغﻱﺕ وﺭشة الأطفال ﺩون إشعﺍﺭ. آﻡﻝ الﺕﻭﺍصل ﻡعﻱ. [NAME] - الحي,msa,events,events,events
+L02158,أود الإبلاغ عن مشكلة: طلبت كتابا منذ شهر ولم يصـــل. نرجو سرعه المعالجة. مقدم البلاغ: [NAME]، جوال [PHONE],msa,collections,collections,collections
+L00678,الكتب العربيه الحديثه قليله جدا.,msa,collections,collections,collections
+L00676,تحية طيبة، الغيت ورشة الأطفال دون اشعار. الكتب العربية الحديثة قليلة جدا. آمل التواصل معي.,msa,events,events,events
+L00182,The staff at the loans desk were unhelpful. Please contact me. My name is [NAME].,en,staff,staff,staff
+L00129,The staff at the loans desk were unhelpful. Please contact me. My mobile is [PHONE].,en,staff,staff,staff
+L00014,تحیة طیبة، الموظف فی مکتب الإعارة لم یتعاون معی. وشکرا لکم. [NAME] - الحي,msa,staff,staff,staff
+L00249,يا جماعة النت في المكتبة ضعيف مره. الحين صار لها وايد ومحد سوا شي.,gulf,facilities,facilities,facilities
+L00342,لغوا وَرشة الأطفال وما علمونا. الله يعافيكم شِوفوا لنا حِل. كلموني على [PHONE],gulf,events,events,events
+L01908,لم يجب احد عَلى استفساري فًي المكتب. آَمل التواصل معي. مقدم البلاغ: [NAME]، جوال [PHONE],msa,staff,staff,staff
+L02065,ﺍوﺩ الإبلﺍغ عﻥ مشكﻝة: أﻝغيﺕ وﺭشة اًلأطفاﻝ دَﻭن إشعﺍﺭ. آِﻡﻝ اﻝتﻭاصل معي. رقم جوالي [PHONE],msa,events,events,events
+L01244,"Dear team, Event registration fills up too fast. This is the third time I report it. [NAME], phone [PHONE]",en,events,events,events
+L00194,"Dear team, The children's workshop was cancelled without notice. Please contact me.",en,events,events,events
+L01167,لو سمحتوا طلبت كتاب من شهر وللحين ما وصل.,gulf,collections,collections,collections
+L01173,"Hi, I requested a book a month ago and it never arrived. Thank you. Regards, [NAME]",en,collections,collections,collections
+L02176,"Dear team, The children's workshop was cancelled without notice. Please fix this soon.",en,events,events,events
+L00422,المكيف في قاعه القراية خربان. كلموني على [PHONE],gulf,facilities,facilities,facilities
+L01495,طلبت كتابا منذ شهر ولم يصل. اسمي [NAME].,msa,collections,collections,collections
+L02346,السلام علیکم، التکییف فی قاعة المطالعة معطل. آمل التواصل معی.,msa,facilities,facilities,facilities
+L00031,السلام عليكم، التكييف في قاعه المطالعة معطل. نرجو سرعة المعالجة. أنا المواطن [NAME].,msa,opening_hours,facilities,facilities
+L00210,الكتب العربية الحديثه قليلة جدا. آمل التواصل معي. رقم جوالي [PHONE],msa,collections,collections,collections
+L00502,مرحبا الكتب العربية الجديدة قليلة مره. الله يعافيكم شوفوا لنا حل. رقم هويتي [ID],gulf,collections,collections,collections
+L01584,The children's workshop was cancelled without notice.,en,events,events,events
+L02092,ﺍﻝكتﺏ اﻝعﺭبﻱة ﺍلحدﻱثة قَﻝيﻝة جﺩا. ﻥَﺭجﻭ سرعة ﺍِﻝمعاﻝجة. رقم جوالي [PHONE],msa,collections,collections,collections
+L01874,لغوا ورشة الأطفال وما علمونا.,gulf,events,events,events
+L00066,أود الإبلاغ عن مشكلة: طلبت كتابا منذ شهر ولم يصل. التسجيل في الفعاليات يمتلئ بسرعة. وشكرا لكم. أنا المواطن [NAME].,msa,collections,collections,collections
+L00406,التسجيل بالفعاليات يخلص بسرعة. وشكرا. انا [NAME] وهذا رقمي [PHONE],gulf,events,events,events
+L00038,مرحبا الدوام ما يناسب الطلاب ابد. وشكرا.,gulf,opening_hours,opening_hours,opening_hours
+L02128,الـــمكيف في قاعة القراية خربان. تكفون بسرعة. كلموني على [PHONE],gulf,facilities,facilities,facilities
+L01954,اود الإبلاغ عن مشكلة: الموظف فِي مًكتب الإعارة لم يتعاون معي. آمل اّلتواصل معي.,msa,staff,staff,staff
+L01811,المكتبة تغلق مبكرا في نهاية الأسبوع. وشكرا لكم.,msa,opening_hours,opening_hours,opening_hours
+L00923,أود الإبلاغ عن مشكلة: التكييف في قاعة المطالعة معطل. وشكرا لكم. بريدي الإلكتروني [EMAIL],msa,facilities,facilities,facilities
+L00075,ﻱا جﻡﺍعة ﺍﻝﻥﺕ فﻱ الﻡكﺕبة ضعﻱف مﺭه. اﻝحﻱﻥ صﺍﺭ لهﺍ ﻭﺍيﺩ وﻡحﺩ سوﺍ شي. جوالي [PHONE],gulf,collections,facilities,facilities
+L01916,اَلمكيف فّي قاعة اَلقراية خربان.,gulf,facilities,facilities,facilities
+L01311,يا جماعة الكتب العربية الجديدة قليلة مره. الحين صار لها وايد ومحد سوا شي. كلموني على [PHONE],gulf,collections,collections,collections
+L01031,السلام عليكم، ألغيت ورشة الأطفال دون إشعار. نرجو سرعة المعالجة.,msa,events,events,events
+L01729,مرحبا لغوا ورشة الأطفال وما علمونا. تكفون بسرعة. انا [NAME] من سكان الحي.,gulf,events,events,events
+L00380,الموظف في مكتب الإعارة لم يتعاون معي.,msa,staff,staff,staff
+L02305,أوـــد الإبلاغ عن مشكلة: المكتبة تغلق مبكرا في نهاية الأسبوع.,msa,opening_hours,opening_hours,opening_hours
+L00904,السلام عليكم، الـــكتب العربية الحديثة قليلة جدا. آمل التواصل معي. أنا المواطن [NAME].,msa,collections,collections,collections
+L02194,The library's internet is very slow. Please fix this soon. Contact: [EMAIL],en,facilities,facilities,facilities
+L01138,التسجیل فی الفعالیات یمتلئ بسرعة. رقم الهوية [ID],msa,events,events,events
+L00365,أود الإبلاغ عن مشكلة: ألغيت ورشة الأطفال دون اشعار. آمل التواصل معي. رقم الهوية [ID],msa,events,events,events
+L00236,يا جماعة لغوا ورشة الأطفال وما علمونا. الله يعافيكم شوفوا لنا حل.,gulf,events,events,events
+L01276,لم یجب أحد على استفساری فی المکتب.,msa,staff,staff,staff
+L02141,أود الإبلاغ عن مشكلة: التكييف في قاعة المطالعه معطل. آمل التواصل معي. مقدم البلاغ: [NAME]، جوال [PHONE],msa,facilities,facilities,facilities
+L00170,"Hello, The library's internet is very slow. Nobody at the desk answered my question.",en,facilities,staff,facilities
+L01218,ﻱﺍ جمﺍعة ﺍﻝمكﺕﺏة تسكﺭ ﺏدﺭي بالﻭيكﻥد. وشكﺭﺍ.,gulf,opening_hours,opening_hours,opening_hours
+L01531,"Hello, The library's internet is very slow. Thank you. Call me on [PHONE].",en,facilities,facilities,facilities
+L00481,يا جماعة الدوام ما يناسب الطلاب أبد. النت في المكتبة ضعيف مره. الله يعافيكم شوفوا لنا حل.,gulf,opening_hours,opening_hours,opening_hours
+L00513,التسجيل في الفعاليات يمتلئ بسرعة. نرجو سرعة المعالجة. رقم جوالي [PHONE],msa,events,events,events
+L02188,التكييف في قاعة المطالعه معطل. وشكرا لكم. [NAME] - الحي,msa,facilities,facilities,facilities
+L01556,There are very few new Arabic books. The air conditioning in the reading room is broken. Please fix this soon. My mobile is [PHONE].,en,facilities,collections,collections
+L00847,اود الإبلاغ عن مشكلة: شبكة الإنترنت في المكتبة ضعيفة. رقم جوالي [PHONE],msa,staff,facilities,facilities
+L01402,السلام عليكم، طلبت كتابا منذ شهر ولم يصل. نرجو سرعة المعالجة.,msa,collections,collections,collections
+L00938,لو سمحتوا طلبت كتاب من شهر وللحين ما وصل. الله يعافيكم شوفوا لنا حل. انا [NAME] وهذا رقمي [PHONE],gulf,collections,collections,collections
+L02244,لم يجب احد على استفساري في المكتب. آمل التواصل معي. مقدم البلاغ: [NAME]، جوال [PHONE],msa,staff,staff,staff
+L00032,النت في المكتبة ضعيف مره. انا [NAME] وهذا رقمي [PHONE],gulf,facilities,facilities,facilities
+L01647,I requested a book a month ago and it never arrived. This is the third time I report it. My name is [NAME].,en,collections,collections,collections
+L02266,التكييف في قاعة المطالعة معطل. رقم جوالي [PHONE],msa,facilities,facilities,facilities
+L01476,أود الإبلاغ عن مشكلة: المكتبة تغلق مبكرا في نهاية الأسبوع. التكييف في قاعة المطالعة معطل.,msa,opening_hours,facilities,opening_hours
+L01614,المكتبة تغلق مبكرا في نهاية الأسبوع. وشكرا لكم.,msa,opening_hours,opening_hours,opening_hours
+L01420,الموظف في مكتب الإعارة لم يتعاون معي. رقم جوالي [PHONE],msa,staff,staff,staff
+L01901,يا جماعة الدوام ما يناسب الطلاب أبد. جوالي [PHONE],gulf,opening_hours,opening_hours,opening_hours
+L01126,لو سمحتوا لغوا ورشه الأطفال وما علمونا. الحين صار لها وايد ومحد سوا شي. انا [NAME] من سكان الحي.,gulf,events,events,events
+L01377,تُحية طيبة، لا تتوافق ساعات العمل مع أوقات اَلطلاب. ألغيت ورشة الـــأطفال دًون اشعار. أنا المواطن [NAME].,msa,events,events,opening_hours
+L01292,المكتبة تغلق مبكرا في نهاية الأسبوع. التسجيل في الفعاليات يمتلئ بسرعة. أنا المواطن [NAME].,msa,opening_hours,opening_hours,opening_hours
+L00148,اود الإبلاغ عن مشكلة: لا تتوافق ساعات العمل مع أوقات الطلاب. آمل التواصل معي. مقدم البلاغ: [NAME]، جوال [PHONE],msa,opening_hours,staff,opening_hours
+L00696,لو سمحتوا اْلكتب الـــعربية اًلجديده قليلة مْره. وشكرا.,gulf,collections,staff,collections
+L02446,"Hi, Event registration fills up too fast. This is the third time I report it. ID number [ID]",en,events,events,events
+L01237,الموظف في مكتب الإعارة لم يتـــعاون معي.,msa,staff,staff,staff
+L00891,اَلتسجيل بالفعاليات يخلص بسرعة. اَلله يعافيكم شوفوا لُنا حل.,gulf,events,events,events
+L00896,أود الإبلاغ عن مشكلة: التكييف في قاعة المطالعة معطل. نرجو سرعة المعالجة. مقدم البلاغ: [NAME]، جوال [PHONE],msa,facilities,facilities,facilities
+L02205,المكتبة تغلق مبكرا في نهايه الأسبوع. طلبت كتابا منذ شهر ولم يصل. رقم جوالي [PHONE],msa,opening_hours,opening_hours,opening_hours
+L00181,"Hello, Opening hours do not suit students. Event registration fills up too fast. Please fix this soon.",en,opening_hours,events,opening_hours
+L02138,اﻝﺕسجﻱﻝ ﺏﺍﻝفعﺍﻝﻱﺍﺕ ﻱخلص ﺏسﺭعة. ﺍﻝﻝه ﻱعﺍفﻱكﻡ شﻭفﻭﺍ ﻝنﺍ حل.,gulf,events,events,events
+L01732,أُود الإبلاغ عن مشكلة: الكتب العربية الحديثة قُليله جّدا.,msa,collections,collections,collections
+L00191,The library's internet is very slow.,en,facilities,facilities,facilities
+L01875,يا جماعة التسجيل بالفعاليات يخلص بسرعة.,gulf,events,events,events
+L00559,لم يجب احد على استفساري في المكتب. آمل التواصل معي.,msa,staff,staff,staff
+L01144,The air conditioning in the reading room is broken. Please fix this soon.,en,facilities,facilities,facilities
+L00008,السلام عليكم، طلبت كتابا منذ شهر ولم يصل. للتواصل: [PHONE],msa,collections,collections,collections
+L01569,"The children's workshop was cancelled without notice. This is the third time I report it. [NAME], phone [PHONE]",en,events,events,events
+L00456,تحية طيبة، الكتب العربيه الحديثة قليلة جدا. أنا المواطن [NAME].,msa,collections,collections,collections
+L00651,طلبت كتابا منذ شهر ولم يصل. آمل التواصل معي.,msa,collections,collections,collections
+L01708,لو سمحتوا التسجيل بالفعاليات يخلص بسرعة. وشكرا. انا [NAME] وهذا رقمي [PHONE],gulf,events,events,events
+L00358,مرحبا النت في المكتبة ضعيف مره. الله يعافيكم شوفوا لنا حل. [NAME] - الحي,gulf,facilities,facilities,facilities
+L01391,أود الإبلاغ عن مشكلة: التسجيل في الفعاليات يمتلئ بسرعة.,msa,events,events,events
+L02164,الكتب العربية الجديدة قليلة مره. محد رد على سؤالي بالمكتب. وشكرا. جوالي [PHONE],gulf,staff,collections,collections
+L02390,"Hi, The library's internet is very slow. This is the third time I report it.",en,facilities,facilities,facilities
+L01214,تحية طيبة، ألـــغيت ورشة الأطفال دون إشعار. رقم جوالي [PHONE],msa,events,events,events
+L00353,اود الإبلاغ عن مشكلة: التكييف في قاعة المطالعة معطل. المكتبة تغلق مبكرا في نهاية الأسبوع. آمل التواصل معي.,msa,facilities,facilities,facilities
+L02153,"Hi, The library's internet is very slow. Thank you.",en,facilities,facilities,facilities
+L00292,تحﻱة طﻱبة، ﺍﻝﻡكتﺏة تغلق مبكرﺍ في ﻥهاﻱة ﺍلأسبﻭع. نﺭجو سﺭعه المعﺍﻝجة. اسمي [NAME].,msa,opening_hours,opening_hours,opening_hours
+L01798,أود الإبلاغ عن مشكلة: التكييف في قاعة المطالعة معطل. نرجو سرعة المعالجة. رقم جوالي [PHONE],msa,facilities,facilities,facilities

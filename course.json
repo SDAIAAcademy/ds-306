@@ -10,7 +10,7 @@
     "ar": "النصوص والبيانات غير المهيكلة في علم البيانات"
   },
   "tagline": "Turn Arabic and English text into measurements you can defend: clean and redact a corpus, score word lists, sparse, embedding and prompted classifiers on one gold set, test a language model with minimal pairs and as an annotator, and correct the estimates its labels feed",
-  "description": "Participants turn text into measurements they can defend. For the Sada Citizen Voice Centre, a fictional agency receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.",
+  "description": "Participants turn text into measurements they can defend. For a fictional government complaints centre (the case organisation) receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.",
   "track": "data-science",
   "level": 300,
   "badge": {
@@ -69,8 +69,8 @@
     }
   ],
   "case_study": {
-    "name": "Sada Citizen Voice Centre",
-    "summary": "Sada Citizen Voice Centre is a fictional government centre that receives complaints about municipal services in Modern Standard Arabic, Gulf dialect and English. Participants work on 20,000 synthetic complaints from 12 districts, a 300-document gold set coded by two people, 500 inspection reports and the recorded runs of Fahim, the centre's prompted labelling instruction on an open-weight model: they clean and redact the corpus, compare three classifiers, measure Fahim as an instrument and correct the district complaint rates its labels produce. All data are synthetic and written with a fixed seed; the recorded model runs are synthetic too."
+    "name": "A fictional government complaints centre",
+    "summary": "The case organisation receives complaints about municipal services in Modern Standard Arabic, Gulf dialect and English. Participants work on 20,000 synthetic complaints from 12 districts, a 300-document gold set coded by two people, 500 inspection reports and the recorded runs of the prompted labeller, the centre's labelling instruction on an open-weight model: they clean and redact the corpus, compare three classifiers, measure the prompted labeller as an instrument and correct the district complaint rates its labels produce. All data are synthetic and written with a fixed seed; the recorded model runs are synthetic too."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -445,7 +445,7 @@
           "lab": {
             "id": "3.1",
             "title": "Prompted classification",
-            "summary": "Classify the gold set with Fahim, a prompted open-weight model: ten documents live, the full recorded run scored with intervals by language and costed.",
+            "summary": "Classify the gold set with the prompted labeller, a labelling prompt on an open-weight model: ten documents live, the full recorded run scored with intervals by language and costed.",
             "minutes": 25,
             "href": "D3_1_prompted.ipynb",
             "steps": [
@@ -487,7 +487,7 @@
           "lab": {
             "id": "3.2",
             "title": "Testing with minimal pairs",
-            "summary": "Run five behavioural tests on the sparse classifier live and on Fahim's recorded outputs, give each failure rate an interval and build the test table.",
+            "summary": "Run five behavioural tests on the sparse classifier live and on the prompted labeller's recorded outputs, give each failure rate an interval and build the test table.",
             "minutes": 25,
             "href": "D3_2_minimal_pairs.ipynb",
             "steps": [
@@ -500,7 +500,7 @@
                 "minutes": 6
               },
               {
-                "text": "Fahim on the invariance tests, against its own baseline",
+                "text": "The prompted labeller on the invariance tests, against its own baseline",
                 "minutes": 5
               },
               {
@@ -512,7 +512,7 @@
                 "minutes": 5
               }
             ],
-            "stretch": "Where do Fahim's Gulf labels go?"
+            "stretch": "Where do the prompted labeller's Gulf labels go?"
           },
           "summary": "Behavioural tests: edits that should not change a label, edits that should not move it the wrong way"
         },
@@ -530,7 +530,7 @@
           "lab": {
             "id": "3.3",
             "title": "Dialect gaps",
-            "summary": "Measure Fahim's agreement on Modern Standard Arabic, Gulf dialect and English subsets, find the confusion behind the gap and its effect on a count.",
+            "summary": "Measure the prompted labeller's agreement on Modern Standard Arabic, Gulf dialect and English subsets, find the confusion behind the gap and its effect on a count.",
             "minutes": 25,
             "href": "D3_3_dialect_gaps.ipynb",
             "steps": [
@@ -568,7 +568,7 @@
           "lab": {
             "id": "3.4",
             "title": "A good annotator?",
-            "summary": "Decide whether Fahim's labels can replace a second human coder, against criteria written first that include the minimal-pair tests, and draft the reliability memo.",
+            "summary": "Decide whether the prompted labeller's labels can replace a second human coder, against criteria written first that include the minimal-pair tests, and draft the reliability memo.",
             "minutes": 25,
             "href": "D3_4_annotator.ipynb",
             "steps": [
@@ -577,7 +577,7 @@
                 "minutes": 4
               },
               {
-                "text": "Fahim against each coder and the gold label",
+                "text": "The prompted labeller against each coder and the gold label",
                 "minutes": 6
               },
               {
@@ -593,7 +593,7 @@
                 "minutes": 5
               }
             ],
-            "stretch": "Leave one coder out: how often does Fahim agree with the other coder as often as a human does?"
+            "stretch": "Leave one coder out: how often does the prompted labeller agree with the other coder as often as a human does?"
           },
           "summary": "A model as a second coder: criteria fixed before looking, evidence, and a written decision"
         }

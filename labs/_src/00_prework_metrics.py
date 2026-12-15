@@ -7,9 +7,9 @@
 #
 # About two hours, before Day 1. The course scores classifiers, prompted models and extractions all week; this
 # notebook makes sure the scores mean the same thing to everyone. It uses no model: the "classifier" is a list of
-# keywords (`U.keyword_label`), scored against the 300 human-coded complaints of Sada Citizen Voice Centre's gold
-# set. The course team wrote the list after reading the codebook and the complaints; keep its score in mind as the
-# baseline every method of the week has to beat.
+# keywords (`U.keyword_label`), scored against the 300 human-coded complaints of the gold set of a fictional
+# government complaints centre (the case organisation). The course team wrote the list after reading the codebook
+# and the complaints; keep its score in mind as the baseline every method of the week has to beat.
 #
 # **AI policy: AI-off.** The entry quiz on the practice page checks these ideas without help.
 #
@@ -32,14 +32,14 @@ if IN_COLAB:
     os.chdir("/content/ds-306/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 from sklearn.metrics import classification_report
-import sada as U
+import complaints as U
 
 gold = U.gold()
 gold["pred"] = gold.text.map(U.keyword_label)

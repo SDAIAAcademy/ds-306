@@ -1,4 +1,4 @@
-# Codebook: Nadwa Public Libraries Network (شبكة ندوة للمكتبات العامة)
+# Codebook: A fictional public libraries network (شبكة خيالية من المكتبات العامة)
 
 Synthetic capstone corpus. Assign one category per document: the main subject of the request.
 

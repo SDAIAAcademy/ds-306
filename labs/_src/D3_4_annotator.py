@@ -7,7 +7,7 @@
 #
 # Day 3 · Session 4 (Is the model a good annotator) · 25 min.
 #
-# The senior coder's team codes every complaint of the monthly sample twice. The centre director asks whether Fahim can
+# The senior coder's team codes every complaint of the monthly sample twice. The centre director asks whether the prompted labeller can
 # replace the second coder. You write the criteria **before** looking at the results, apply them to agreement, the
 # dialect gap and the minimal-pair tests of Lab 3.2, with the recorded runs' stability as a supplied fact, and draft
 # the reliability memo that answers her.
@@ -20,11 +20,11 @@
 #
 # **Tasks**
 # - [ ] 1 · Agreement between the two human coders (4')
-# - [ ] 2 · Fahim against each coder and the gold label (6')
+# - [ ] 2 · The prompted labeller against each coder and the gold label (6')
 # - [ ] 3 · Write the criteria before looking (4')
 # - [ ] 4 · Apply them: agreement, gaps, minimal pairs and the supplied stability (6')
 # - [ ] 5 · Draft the reliability memo (5')
-# - [ ] ✱ Stretch · Leave one coder out: how often does Fahim agree with the other coder as often as a human does?
+# - [ ] ✱ Stretch · Leave one coder out: how often does the prompted labeller agree with the other coder as often as a human does?
 
 # %%
 import os, sys, subprocess
@@ -38,14 +38,14 @@ if IN_COLAB:
     os.chdir("/content/ds-306/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 
 import pandas as pd
-import sada as U
+import complaints as U
 
 U.banner("Lab 3.4")
 OUT = U.lab_dir("day3")
@@ -58,7 +58,7 @@ w = gold.set_index("id").join(w)
 STABILITY = round(float(((w.P1_r1 == w.P1_r2) & (w.P1_r1 == w.P1_r3)).mean()), 3)
 mp_file = OUT / "minimal_pairs.json"
 pairs = pd.DataFrame(json.loads(mp_file.read_text(encoding="utf-8"))["table"] if mp_file.exists() else U.reference("d3_mp_table"))
-pairs = pairs[pairs.model == "Fahim"].set_index("test")
+pairs = pairs[pairs.model == "prompted"].set_index("test")
 print("supplied: three runs agree on", f"{STABILITY:.1%}", "of gold complaints")
 print(pairs[["kind", "n", "failures", "rate", "low", "high"]].to_string())
 
@@ -81,9 +81,9 @@ humans = U.attempt(human_bar, "d3_humans")
 print("human pair kappa:", humans)
 
 # %% [markdown]
-# ## 2 · Fahim against each coder and the gold label (6')
+# ## 2 · The prompted labeller against each coder and the gold label (6')
 #
-# ✏️ **Exercise** · Kappa of Fahim (prompt 1, run 1) against coder A, coder B and the adjudicated gold label,
+# ✏️ **Exercise** · Kappa of the prompted labeller (prompt 1, run 1) against coder A, coder B and the adjudicated gold label,
 # overall and by variety.
 
 # %%
@@ -106,7 +106,7 @@ print(mv.to_string(index=False))
 # Write the bar now, in the cell below, before task 4 prints a verdict. A criterion written after the results is a
 # description of the results. The solution's criteria are one defensible set; yours may differ if you can say why.
 #
-# ✏️ **Exercise** · Fill `CRITERIA`: the largest allowed shortfall of Fahim's kappa (against the gold label) below
+# ✏️ **Exercise** · Fill `CRITERIA`: the largest allowed shortfall of the prompted labeller's kappa (against the gold label) below
 # the human pair's kappa, in every variety; the smallest share of complaints whose three runs agree; the largest
 # allowed accuracy gap between varieties; the largest failure rate allowed on any minimal-pair test.
 
@@ -153,7 +153,7 @@ def apply_criteria() -> list[dict]:
 results = pd.DataFrame(U.attempt(apply_criteria, "d3_criteria_results"))
 print(results.to_string(index=False))
 replace_ok = bool(results["pass"].all())
-print("Fahim can replace the second coder:", replace_ok)
+print("The prompted labeller can replace the second coder:", replace_ok)
 
 # %% [markdown]
 # ## 5 · Draft the reliability memo (5')
@@ -168,10 +168,10 @@ def memo() -> str:
     # BEGIN SOLUTION
     r = results.set_index("test")
     return "\n\n".join([
-        "# Reliability memo: Fahim as a second coder",
-        "**Question.** Can Fahim (prompt 1, model and settings in the version record) replace the second human coder "
+        "# Reliability memo: the prompted labeller as a second coder",
+        "**Question.** Can the prompted labeller (prompt 1, model and settings in the version record) replace the second human coder "
         "of the monthly sample, and can its labels feed the district complaint rates?",
-        f"**Evidence.** On the 300-complaint gold set the two coders reach kappa {humans['all']}; Fahim reaches "
+        f"**Evidence.** On the 300-complaint gold set the two coders reach kappa {humans['all']}; the prompted labeller reaches "
         f"{mv.iloc[0].vs_gold} against the adjudicated label. The shortfall is {r.loc['kappa shortfall, msa', 'value']} "
         f"on formal Arabic, {r.loc['kappa shortfall, gulf', 'value']} on Gulf dialect and "
         f"{r.loc['kappa shortfall, en', 'value']} on English; the accuracy gap between varieties is "
@@ -196,13 +196,13 @@ except NotImplementedError:
     text = "# Reliability memo\n\n(write your memo in memo())"
 (OUT / "reliability_memo.md").write_text(text, encoding="utf-8")
 print(text)
-U.check(not replace_ok, "the criteria reject Fahim as a second coder")
+U.check(not replace_ok, "the criteria reject the prompted labeller as a second coder")
 
 # %% [markdown]
 # ## ✱ Stretch · Leave one coder out
 #
 # The alternative annotator test (Calderon, Reichart and Dror, 2025) asks whether the model agrees with the
-# remaining annotators at least as often as the annotator it would replace. With two coders: does Fahim agree with
+# remaining annotators at least as often as the annotator it would replace. With two coders: does the prompted labeller agree with
 # coder B as often as coder A does, and with coder A as often as coder B does?
 
 # %%
@@ -211,7 +211,7 @@ def stretch():
     for left_out, other in (("coder_a", "coder_b"), ("coder_b", "coder_a")):
         human = (w[left_out] == w[other]).mean()
         model = (w.P1_r1 == w[other]).mean()
-        print(f"replace {left_out}: human agrees with {other} on {human:.3f}, Fahim on {model:.3f}")
+        print(f"replace {left_out}: human agrees with {other} on {human:.3f}, the prompted labeller on {model:.3f}")
     # END SOLUTION
 
 
@@ -223,8 +223,8 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why compare Fahim with the human pair instead of with a fixed bar such as kappa 0.8?
-# 2. Fahim fails as a second coder. Why can its labels still feed an estimate?
+# 1. Why compare the prompted labeller with the human pair instead of with a fixed bar such as kappa 0.8?
+# 2. The prompted labeller fails as a second coder. Why can its labels still feed an estimate?
 # 3. What must be done again when the model behind the endpoint changes?
 #
 # <details><summary>Answers</summary>

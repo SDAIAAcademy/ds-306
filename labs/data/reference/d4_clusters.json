@@ -1,5 +1,5 @@
 {
- "silhouette_k5": 0.101,
+ "silhouette_k5": 0.102,
  "best_k": 10,
  "ari_labels": 0.005,
  "ari_variety": 0.642,

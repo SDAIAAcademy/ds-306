@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-306 · Level 300
 
 Turn Arabic and English text into measurements you can defend: clean and redact a corpus, score word lists, sparse, embedding and prompted classifiers on one gold set, test a language model with minimal pairs and as an annotator, and correct the estimates its labels feed
 
-Participants turn text into measurements they can defend. For the Sada Citizen Voice Centre, a fictional agency receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.
+Participants turn text into measurements they can defend. For a fictional government complaints centre (the case organisation) receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -39,7 +39,7 @@ Participants turn text into measurements they can defend. For the Sada Citizen V
 
 ## Case study
 
-**Sada Citizen Voice Centre (مركز صدى لصوت المواطن)** is a fictional government centre that receives complaints about municipal services in Modern Standard Arabic, Gulf dialect and English. Every lab works on its synthetic data, written by `labs/prepare_data.py` with a fixed seed:
+**A fictional government complaints centre** («مركز حكومي خيالي لشكاوى المواطنين», the case organisation) receives complaints about municipal services in Modern Standard Arabic, Gulf dialect and English. Every lab works on its synthetic data, written by `labs/prepare_data.py` with a fixed seed:
 
 | Data | What it holds | Used in |
 |---|---|---|
@@ -47,9 +47,9 @@ Participants turn text into measurements they can defend. For the Sada Citizen V
 | A redaction audit | 500 complaints whose personal data a person marked | Lab 1.4 |
 | A codebook and a gold set | Eight categories; 300 redacted complaints coded by two people, with the adjudicated label | Days 2 to 4 |
 | A training pool | 3,000 redacted complaints with the intake team's routing labels (not checked) | Labs 2.2, 2.3 |
-| Recorded runs of Fahim | The centre's prompted labelling instruction on an open-weight model: two prompts by three runs on the gold set, one run on all complaints | Days 3 and 4 |
+| Recorded runs of the prompted labeller | The centre's labelling instruction on an open-weight model: two prompts by three runs on the gold set, one run on all complaints | Days 3 and 4 |
 | 500 inspection reports | Arabic and English, with reference extractions of six fields and one recorded extraction run | Labs 4.1, 4.2 |
-| Two capstone corpora | Nadwa Public Libraries Network and Raafid Social Support Office: documents, a gold set, recorded runs, a codebook and a brief | Capstone |
+| Two capstone corpora | A fictional public libraries network and a fictional social support office: documents, a gold set, recorded runs, a codebook and a brief | Capstone |
 
 The recorded model runs are synthetic too: they imitate behaviours the course measures (a dialect gap, unstable answers on two-topic complaints, invented deadlines). With a free key, the labs' live cells call a hosted model and the results can be compared with the recorded runs. Without a key, a scripted stand-in replays the recorded runs and says so on screen.
 

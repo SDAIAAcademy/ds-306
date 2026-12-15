@@ -20,7 +20,7 @@
   "high": 0.297
  },
  {
-  "model": "Fahim",
+  "model": "prompted",
   "test": "negated_mention",
   "checked_on": "label",
   "n": 105,
@@ -50,7 +50,7 @@
   "high": 0.013
  },
  {
-  "model": "Fahim",
+  "model": "prompted",
   "test": "urgent_cue",
   "checked_on": "label",
   "n": 300,

@@ -131,7 +131,7 @@
       "correct": [
         2
       ],
-      "explanation": "A metadata field is a measurement with its own errors; in the Sada corpus the app default makes a quarter of its \"English\" rows Arabic.",
+      "explanation": "A metadata field is a measurement with its own errors; in the complaints centre's corpus the app default makes a quarter of its \"English\" rows Arabic.",
       "misconceptions": [
         "Checks a property unrelated to how the field was recorded",
         "Accepts the field as truth and explains the pattern it shows",
@@ -585,7 +585,7 @@
     {
       "id": "q-criteria-first",
       "type": "single",
-      "prompt": "Before reading Fahim's results, the team writes: \"Replace the second coder only if model-gold kappa is at least the human pair's kappa minus 0.05 in every variety.\" Why write it first?",
+      "prompt": "Before reading the prompted labeller's results, the team writes: \"Replace the second coder only if model-gold kappa is at least the human pair's kappa minus 0.05 in every variety.\" Why write it first?",
       "options": [
         "Because kappa cannot be computed afterwards",
         "To make the model look better",
@@ -614,7 +614,7 @@
     {
       "id": "q-dialect-gap-report",
       "type": "single",
-      "prompt": "Fahim reaches 0.85 accuracy overall and 0.66 on Gulf dialect complaints. What goes in the reliability memo?",
+      "prompt": "The prompted labeller reaches 0.85 accuracy overall and 0.66 on Gulf dialect complaints. What goes in the reliability memo?",
       "options": [
         "The overall 0.85, since it summarises all documents",
         "Accuracy by variety with intervals, the confusion behind the gap, and its effect on counts",
@@ -672,7 +672,7 @@
     {
       "id": "q-pipeline-order",
       "type": "single",
-      "prompt": "In which order does a text-measurement pipeline at Sada run?",
+      "prompt": "In which order does a text-measurement pipeline at the complaints centre run?",
       "options": [
         "Deduplicate, classify, correct, redact",
         "Normalise, classify, redact, report",
@@ -816,7 +816,7 @@
     {
       "id": "q-census-interval",
       "type": "single",
-      "prompt": "Sada counts every one of its 20,000 complaints, then corrects the count with 300 gold complaints. Where does the interval of the corrected district rate come from?",
+      "prompt": "The complaints centre counts every one of its 20,000 complaints, then corrects the count with 300 gold complaints. Where does the interval of the corrected district rate come from?",
       "options": [
         "From the three runs of the model",
         "There is no interval, because all complaints were counted",

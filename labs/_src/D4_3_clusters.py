@@ -45,7 +45,7 @@ if IN_COLAB:
     except Exception:  # noqa: BLE001  no secret set: the stand-in answers
         pass
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -54,7 +54,7 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import adjusted_rand_score, silhouette_score
-import sada as U
+import complaints as U
 
 U.banner("Lab 4.3")
 OUT = U.lab_dir("day4")

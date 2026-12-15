@@ -39,7 +39,7 @@ if IN_COLAB:
     os.chdir("/content/ds-306/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -48,7 +48,7 @@ import json
 
 import numpy as np
 import pandas as pd
-import sada as U
+import complaints as U
 
 U.banner("Lab 2.1")
 OUT = U.lab_dir("day2")

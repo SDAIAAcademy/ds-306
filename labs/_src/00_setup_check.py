@@ -28,7 +28,7 @@ if IN_COLAB:
     except Exception:  # noqa: BLE001  no secret set: the stand-in answers
         pass
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")
 sys.path.insert(0, os.getcwd())
 
@@ -47,7 +47,7 @@ for name in ("numpy", "pandas", "scipy", "sklearn", "pydantic", "openai", "doten
         print(f"  {name:<10} {getattr(mod, '__version__', '')}")
     except ImportError:
         missing.append(name)
-import sada as U
+import complaints as U
 
 U.check(ok_python, "Python 3.11 or newer")
 U.check(not missing, "packages installed" + (f" (missing: {', '.join(missing)})" if missing else ""))
@@ -61,7 +61,7 @@ U.check(not missing, "packages installed" + (f" (missing: {', '.join(missing)})"
 files = ["complaints.csv.gz", "districts.csv", "gold.csv", "pool.csv", "pair40.csv", "redaction_audit.csv",
          "model_runs_gold.csv", "model_labels_all.csv.gz", "minimal_pairs.csv", "inspections.jsonl",
          "inspections_reference.jsonl",
-         "inspection_runs.jsonl", "codebook.md", "prompts/fahim_p1.md", "prompts/extract_v1.md"]
+         "inspection_runs.jsonl", "codebook.md", "prompts/label_p1.md", "prompts/extract_v1.md"]
 absent = [f for f in files if not (U.DATA / f).exists()]
 U.check(not absent, "course data present" + (f" (missing: {', '.join(absent)})" if absent else ""))
 c = U.complaints()

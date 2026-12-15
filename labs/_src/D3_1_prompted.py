@@ -7,9 +7,10 @@
 #
 # Day 3 · Session 1 (Prompted classification) · 25 min.
 #
-# Fahim is the centre's labelling instruction: the codebook turned into a prompt for an open-weight model that has
-# never seen Sada's training data. You send it ten gold complaints, parse every reply, then score its full recorded
-# run on the gold set by language and work out what labelling a thousand complaints costs.
+# The prompted labeller is the labelling instruction of the complaints centre (a fictional government centre, the case
+# organisation): the codebook turned into a prompt for an open-weight model that has never seen the centre's training
+# data. You send it ten gold complaints, parse every reply, then score its full recorded run on the gold set by
+# language and work out what labelling a thousand complaints costs.
 #
 # **AI policy: models are measured here.** The labels come from the model; the judgement is yours.
 #
@@ -17,7 +18,7 @@
 # request). Without one, the scripted stand-in replays the course's **recorded run**, which is synthetic: it was
 # written by `prepare_data.py` to imitate the behaviour this day measures. The banner says which answered.
 #
-# **Reference state.** `data/gold.csv`, `data/prompts/fahim_p1.md`, `data/model_runs_gold.csv`. Nothing from Day 2.
+# **Reference state.** `data/gold.csv`, `data/prompts/label_p1.md`, `data/model_runs_gold.csv`. Nothing from Day 2.
 #
 # **Tasks**
 # - [ ] 1 · The prompt: codebook, labels, JSON (6')
@@ -44,7 +45,7 @@ if IN_COLAB:
     except Exception:  # noqa: BLE001  no secret set: the stand-in answers
         pass
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -52,7 +53,7 @@ import json
 from datetime import date
 
 import pandas as pd
-import sada as U
+import complaints as U
 
 U.banner("Lab 3.1")
 OUT = U.lab_dir("day3")
@@ -206,14 +207,14 @@ except NotImplementedError:
 #
 # 1. Why does the parser return `None` instead of the nearest category for a label outside the codebook?
 # 2. Which fields of the version record would you need to reproduce a label set a year from now?
-# 3. Fahim scores below the sparse classifier. Name one situation where it would still be the better choice.
+# 3. The prompted labeller scores below the sparse classifier. Name one situation where it would still be the better choice.
 #
 # <details><summary>Answers</summary>
 #
 # 1. A guessed label would be counted as the model's answer; `None` keeps the failure visible and countable.
 # 2. The model identifier, the prompt text (or its hash), the settings (temperature, batch size) and the date: the
 #    same model name can change behind an endpoint.
-# 3. A new category, a new corpus or a capstone with no training labels: Fahim needs a codebook, not 3,000 labelled
+# 3. A new category, a new corpus or a capstone with no training labels: the prompted labeller needs a codebook, not 3,000 labelled
 #    complaints.
 # </details>
 #

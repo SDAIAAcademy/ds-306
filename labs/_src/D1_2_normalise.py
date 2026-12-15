@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 2 (Preparing Arabic text) · 25 min.
 #
-# The same word reaches Sada in several spellings: with or without hamza on the alef, with a final ة or ه, with
+# The same word reaches the complaints centre in several spellings: with or without hamza on the alef, with a final ة or ه, with
 # marks, stretched with tatweel, typed on a Persian keyboard, or pasted from a PDF as presentation forms. You write
 # the normalisation in named layers and measure what each layer does to the vocabulary, so that every rule in the
 # cleaning script has a number and a reason next to it.
@@ -35,7 +35,7 @@ if IN_COLAB:
     os.chdir("/content/ds-306/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -44,7 +44,7 @@ import unicodedata
 from collections import Counter
 
 import pandas as pd
-import sada as U
+import complaints as U
 
 U.banner("Lab 1.2")
 c = U.complaints()

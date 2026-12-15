@@ -10,10 +10,10 @@
   <div class="kicker">Review of Day 3</div>
   <h2>What did the criteria decide?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Fahim failed the criteria on Gulf dialect (kappa 0.187 below the human pair), on the Gulf rewrite of the minimal pairs (27.9% of labels changed) and on stability (80.3% of complaints with three agreeing runs). What did the reliability memo recommend?</p>
+    <p class="lead">The prompted labeller failed the criteria on Gulf dialect (kappa 0.187 below the human pair), on the Gulf rewrite of the minimal pairs (27.9% of labels changed) and on stability (80.3% of complaints with three agreeing runs). What did the reliability memo recommend?</p>
     <div class="opts">
-      <div class="opt" data-why="Treats a failed annotator test as a ban on any use: counts can be corrected">Stop using Fahim's labels altogether</div>
-      <div class="opt" data-ok>Keep the second coder; use Fahim's labels for counts, corrected with the gold set by variety</div>
+      <div class="opt" data-why="Treats a failed annotator test as a ban on any use: counts can be corrected">Stop using its labels altogether</div>
+      <div class="opt" data-ok>Keep the second coder; use the prompted labeller's labels for counts, corrected with the gold set by variety</div>
       <div class="opt" data-why="Takes the majority vote as a fix for a systematic error: votes cancel noise, not bias">Replace the coder with the majority of three runs</div>
       <div class="opt" data-why="Moves the bar after the results were known">Relax the stability criterion to 80%</div>
     </div>
@@ -259,9 +259,9 @@
   <div class="kicker">Lab 4.3, step 2 (supplied)</div>
   <h2>The silhouette barely moves with k: complaints have no sharp borders</h2>
   <div class="bars">
-    <div class="row"><span>k = 3</span><div class="bar c-teal" style="--w:50%"></div><span class="val">0.100</span></div>
-    <div class="row"><span>k = 5</span><div class="bar c-coral" style="--w:50.5%"></div><span class="val">0.101</span></div>
-    <div class="row"><span>k = 8</span><div class="bar c-teal" style="--w:51%"></div><span class="val">0.102</span></div>
+    <div class="row"><span>k = 3</span><div class="bar c-teal" style="--w:50.5%"></div><span class="val">0.101</span></div>
+    <div class="row"><span>k = 5</span><div class="bar c-coral" style="--w:51%"></div><span class="val">0.102</span></div>
+    <div class="row"><span>k = 8</span><div class="bar c-teal" style="--w:51.5%"></div><span class="val">0.103</span></div>
     <div class="row"><span>k = 10</span><div class="bar c-teal" style="--w:55%"></div><span class="val">0.110</span></div>
     <div class="row"><span>k = 12</span><div class="bar c-teal" style="--w:43%"></div><span class="val">0.086</span></div>
   </div>
@@ -400,8 +400,8 @@
     <tr><th>Per 10,000 residents</th><th class="num">Al-Naseem</th><th class="num">Al-Khalij</th></tr>
     <tr><td>Starter word list (Day 2)</td><td class="num">23.1</td><td class="num">26.7</td></tr>
     <tr><td>Grown word list (Day 2)</td><td class="num">61.7</td><td class="num">32.5</td></tr>
-    <tr><td>Fahim's labels, naive</td><td class="num">46.5</td><td class="num">23.8</td></tr>
-    <tr class="hl"><td>Fahim's labels, corrected</td><td class="num">56.4 (49.6 to 63.7)</td><td class="num">23.8 (18.2 to 28.1)</td></tr>
+    <tr><td>Prompted labeller's labels, naive</td><td class="num">46.5</td><td class="num">23.8</td></tr>
+    <tr class="hl"><td>Prompted labeller's labels, corrected</td><td class="num">56.4 (49.6 to 63.7)</td><td class="num">23.8 (18.2 to 28.1)</td></tr>
   </table>
   <p class="small mt-s">Only in a course do we know the truth: Al-Naseem's true rate is 55.0.</p>
   <aside class="notes"><p>All four rows count the same complaints: copies removed, the campaign set aside as one issue. The word-list rows are from Lab 2.1, the others from Lab 4.4. The starter list ranks the districts the wrong way round; the grown list over-counts because it counts second sentences about water. The corrected rate is the only one measured against a human sample.</p></aside>
@@ -427,11 +427,11 @@
   <div class="kicker">Lab 4.4, step 5</div>
   <h2>Choose the corpus you will defend</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Nadwa libraries</h4><p class="small mb0">Facilities feedback per branch, corrected, for the renovation budget. Six branches, 2,575 documents.</p></div>
-    <div class="card c-coral"><h4>Raafid social support</h4><p class="small mb0">Late-payment enquiries per region and month, with intervals: national or regional?</p></div>
+    <div class="card c-teal"><h4>Public libraries network</h4><p class="small mb0">Facilities feedback per branch, corrected, for the renovation budget. Six branches, 2,575 documents.</p></div>
+    <div class="card c-coral"><h4>Social support office</h4><p class="small mb0">Late-payment enquiries per region and month, with intervals: national or regional?</p></div>
   </div>
   <p class="small mt">Each has personal data to redact, a 200-document gold set with two coders, recorded runs and a brief. A public corpus needs the trainer's approval.</p>
-  <aside class="notes"><p>Both corpora are synthetic and built like Sada's, so every lab of the course applies. The choice is saved to artifacts/day4/capstone_choice.json with the hardest measurement choice the participant expects to defend.</p></aside>
+  <aside class="notes"><p>Both corpora are synthetic and built like the corpus of the fictional government complaints centre (the case organisation), so every lab of the course applies. The choice is saved to artifacts/day4/capstone_choice.json with the hardest measurement choice the participant expects to defend.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-4" data-auto="lab" data-lab="4.4">
@@ -446,7 +446,7 @@
     <div class="card c-coral"><h4>A cluster is a lens</h4><p class="small mb0">It shows what the vectors see, here language and a campaign, not a category.</p></div>
     <div class="card c-purple"><h4>Correct, then compare</h4><p class="small mb0">A human sample turns a biased count into an estimate with an interval.</p></div>
   </div>
-  <aside class="notes"><p>Ask: which correction from today would change a decision at Sada? Usually the district comparison.</p></aside>
+  <aside class="notes"><p>Ask: which correction from today would change a decision at the complaints centre? Usually the district comparison.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">

@@ -46,7 +46,7 @@ if IN_COLAB:
     except Exception:  # noqa: BLE001  no secret set: the stand-in answers
         pass
 else:
-    while not Path("sada.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("complaints.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -57,7 +57,7 @@ from typing import Literal, Optional
 
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
-import sada as U
+import complaints as U
 
 U.banner("Lab 4.1")
 OUT = U.lab_dir("day4")

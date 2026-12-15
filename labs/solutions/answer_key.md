@@ -1,7 +1,7 @@
 # Answer key for trainers
 
 The numbers the solution notebooks print on the full data with the stand-in (no model key), as quoted in the
-decks. Quick mode (`SADA_QUICK=1`) samples and prints different numbers. With a working key, Labs 2.3, 3.1 (task
+decks. Quick mode (`COMPLAINTS_QUICK=1`) samples and prints different numbers. With a working key, Labs 2.3, 3.1 (task
 2), 4.1 and 4.3 call a model and their numbers will differ; every other lab reads recorded files and reproduces
 exactly.
 
@@ -19,8 +19,8 @@ complaint.
 | complaints | Phone and identity numbers in both digit systems, with spaces and dashes; names written in running text | Lab 1.4 |
 | gold set | A quarter of complaints are ambiguous (two problems): a second sentence about water makes a word list raise a false alarm | Lab 2.1 |
 | pool | 12% of routing labels are wrong, most of them to a neighbouring category | Lab 2.2 |
-| recorded runs | Fahim is less accurate on Gulf dialect, varies between runs, and moves with the wording of the prompt | Labs 3.1, 3.3, 3.4 |
-| minimal pairs | Fahim changes its label when a formal complaint is rewritten in Gulf spelling and, towards staff service, when "urgent" is added; district names and digits stay near its run-to-run baseline | Lab 3.2 |
+| recorded runs | The prompted labeller is less accurate on Gulf dialect, varies between runs, and moves with the wording of the prompt | Labs 3.1, 3.3, 3.4 |
+| minimal pairs | The prompted labeller changes its label when a formal complaint is rewritten in Gulf spelling and, towards staff service, when "urgent" is added; district names and digits stay near its run-to-run baseline | Lab 3.2 |
 | recorded runs | Gulf sewage complaints about a flooded street read as roads | Lab 3.3 |
 | extraction run | Invented deadlines (28% of reports without one), day and month swapped in dd/mm dates, "no risk" read as a risk, pothole and pavement confused, medium read as low in Arabic, district left empty for some spellings | Labs 4.1, 4.2 |
 | all complaints | Sewage under-counted where Gulf dialect is common; the campaign inflates Al-Naseem | Lab 4.4 |
@@ -31,7 +31,7 @@ complaint.
 - Lab 1.1: channels web 30.9%, app 27.1%, call centre 23.5%, social 9.7%, email 8.8%; language field wrong on
   1,752 complaints (8.8%); median length Arabic 126 characters, English 164.
 - Lab 1.2: distinct tokens 14,158 raw, 7,271 normalised, 7,212 after the dialect map.
-- Lab 1.3: exact copies 639 (more than the 555 planted: short template complaints sometimes coincide); 102,089 candidate pairs, 10,957 confirmed at Jaccard 0.7; 1,000 messages removed, 582
+- Lab 1.3: exact copies 639 (more than the 555 planted: short template complaints sometimes coincide); 102,222 candidate pairs, 10,957 confirmed at Jaccard 0.7; 1,000 messages removed, 582
   kept and flagged as the campaign. Threshold table (21-day window, 924 true copies): 0.6 removes 1,252 (839 true),
   0.7 removes 1,000 (812), 0.8 removes 798 (629).
 - Lab 1.4: 339 marked values in the audit sample; the naive pattern misses 80.6% of phone numbers; after redaction
@@ -51,14 +51,14 @@ complaint.
 **Day 3**
 - Lab 3.1: accuracy 0.810 [0.763, 0.853]; formal Arabic 0.868, Gulf 0.733, English 0.848; USD 0.027 per 1,000 on
   the paid endpoint.
-- Lab 3.2: Fahim's baseline (same text twice, temperature 0) 9 of 472, 1.9% [1.0%, 3.6%]. Sparse invariance:
-  district name 6 of 300 (2.0%), digits 0 of 139, variety pair 0 of 136. Fahim invariance: district name 5 of 300
+- Lab 3.2: the prompted labeller's baseline (same text twice, temperature 0) 9 of 472, 1.9% [1.0%, 3.6%]. Sparse invariance:
+  district name 6 of 300 (2.0%), digits 0 of 139, variety pair 0 of 136. Invariance of the prompted labeller: district name 5 of 300
   (1.7%), digits 6 of 139 (4.3%), variety pair 38 of 136 (27.9% [21.1%, 36.0%]). Directional: negated mention,
-  sparse label 0 of 105 but water probability up by more than 0.10 in 22 (21.0%), Fahim 4 of 105 (3.8%) moved to
-  water; urgent cue, sparse 2 of 300, Fahim 21 of 300 (7.0%), 15 of them to staff service.
+  sparse label 0 of 105 but water probability up by more than 0.10 in 22 (21.0%), the prompted labeller 4 of 105 (3.8%) moved to
+  water; urgent cue, sparse 2 of 300, the prompted labeller 21 of 300 (7.0%), 15 of them to staff service.
 - Lab 3.3: gap +0.135 [+0.025, +0.236]; 9 of 32 Gulf sewage complaints labelled roads; variety guess agrees on 95.7%;
   expected sewage recall from 0.752 (Al-Naseem) to 0.910 (Al-Khalij).
-- Lab 3.4: Fahim fails on Gulf (shortfall 0.187), on the gap (0.135), on two minimal-pair tests (variety pair
+- Lab 3.4: the prompted labeller fails on Gulf (shortfall 0.187), on the gap (0.135), on two minimal-pair tests (variety pair
   0.279, urgent cue 0.070) and on the supplied stability (80.3% of complaints with three agreeing runs).
 
 **Day 4**
@@ -73,4 +73,4 @@ complaint.
   the true rate; with the campaign counted, Al-Naseem's naive rate is 98.6.
 
 **Pre-work**: the keyword list scores 0.857 on the gold set, macro F1 0.827. It was written after reading the
-templates of a synthetic corpus, so it is a strong baseline here; say so if participants ask why it beats Fahim.
+templates of a synthetic corpus, so it is a strong baseline here; say so if participants ask why it beats the prompted labeller.
