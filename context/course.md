@@ -71,6 +71,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Profile a corpus by language, length and channel
 - Measure the exact duplicate rate and say what it does to a count
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#who-writes] Complaints sample the people who write, not the people who are affected
 
 *A corpus is a sample*
@@ -193,6 +195,8 @@ Profile the corpus by language, length, channel and duplicate rate, and test the
 - Identify the script variants in an Arabic corpus
 - Write a normalisation function in named layers
 - Measure the vocabulary change of each layer and name what it merges
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#recap-encodings-keys] You already repair encodings and build matching keys; today the goal is measurement
 
@@ -324,6 +328,8 @@ Normalise letter variants and diacritics in named layers, measure the vocabulary
 - Find near-duplicate candidates with MinHash and banding
 - Write a keep rule that separates resubmissions from a campaign
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#three-kinds] A copy, a resubmission and a campaign need three different decisions
 
 *Not all copies are the same*
@@ -436,6 +442,8 @@ Find near-duplicate complaints with character shingles and MinHash, group them, 
 - Explain why identifiers are removed before text reaches a hosted model
 - Write patterns for phone and identity numbers in both digit systems
 - Measure a redaction miss rate by type and language on an audited sample
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#redact-before] Identifiers come out before any text goes to a model
 
@@ -607,6 +615,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Measure the list's precision and recall by language on a gold set
 - Show how dialect spellings, second topics and negation defeat a list, and grow it from the training pool
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#recall-gold] You built gold sets in DS-311; here one is supplied with its agreement measured
 
 *Recall from DS-311*
@@ -755,6 +765,8 @@ Write a word list for water and sewage complaints, score it by language on the g
 - Train a linear classifier on a noisy training pool
 - Score it on the gold set with bootstrap intervals by language
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#baseline-first] A sparse baseline sets the bar every other classifier must clear
 
 *The first rung*
@@ -869,6 +881,8 @@ Train a character n-gram classifier on the 3,000-document pool and score it on t
 - Train a classifier on embeddings fetched within a call budget
 - Report scores per language with the cost of the vectors
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#what-a-vector-is] An embedding places texts so that similar meanings sit close together
 
 *Embeddings*
@@ -971,6 +985,8 @@ Embed the pool and the gold set with a free hosted model within a call budget, t
 - Explain why scores on the same documents are compared in pairs
 - Compute a paired bootstrap interval for a difference in accuracy
 - Decide between classifiers by language with cost in view
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#recap-pairing] In AE-201 you compared a challenger with a champion on the same folds; here you pair them by document
 
@@ -1120,6 +1136,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Classify documents in batches within a call budget and parse every reply
 - Record model, prompt version and settings with every label set
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#prompt-as-instrument] The codebook becomes a prompt with fixed labels and a fixed output format
 
 *A prompt is an instrument*
@@ -1232,6 +1250,8 @@ Classify the gold set with the prompted labeller, a labelling prompt on an open-
 - Write invariance and directional tests as minimal pairs of complaints
 - Compute the failure rate of each test with an interval, against the model's run-to-run baseline
 - Read a probability shift that the labels do not show
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#recall-stability] In DS-206 you asked a model twice; here its run-to-run variation is a supplied fact
 
@@ -1382,6 +1402,8 @@ Run five behavioural tests on the sparse classifier live and on the prompted lab
 - Find the confusion that drives a dialect gap
 - Estimate how a gap under-counts a category in some districts
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#gap-by-variety] The prompted labeller falls short of the human coders on Gulf dialect, not elsewhere
 
 *Lab 3.3, step 1*
@@ -1470,6 +1492,8 @@ Measure the prompted labeller's agreement on Modern Standard Arabic, Gulf dialec
 - Compare model-human agreement with human-human agreement
 - Set decision criteria before reading the results
 - Write a reliability memo from agreement, minimal-pair tests and gaps, with a decision and its limits
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#the-question] Can the prompted labeller replace the second coder, and can its labels feed an estimate?
 
@@ -1631,6 +1655,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Request schema-constrained output and validate every reply
 - Return a null for a field the text does not state
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#report-to-row] One report, six fields, each with a type and a rule
 
 *From report to row*
@@ -1729,6 +1755,8 @@ Extract six fields from inspection reports into a validated schema, repair repli
 - Define precision and recall for a field that may be empty
 - Compute them per field over 500 reports
 - List the commonest errors per field and the rule that would catch each
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#outcomes] A field that may be empty has five outcomes, not two
 
@@ -1838,6 +1866,8 @@ Compute per-field precision and recall of the recorded extraction run over 500 r
 - Name clusters from their terms and examples
 - Compare clusters with codebook categories and say what each shows
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#recall-kmeans] You met k-means and choosing k in DS-203; here the vectors are complaints and the question is whether a cluster is a category
 
 *Recall from DS-203*
@@ -1919,6 +1949,8 @@ Cluster complaint embeddings, name five clusters from their terms and examples, 
 - Compute a naive district rate from model labels
 - Correct it with the gold set, stratified by language
 - Report naive and corrected rates with intervals and a version record
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#rectifier] The gold set measures how far the model's share is off, one variety at a time
 

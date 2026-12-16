@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Classify documents in batches within a call budget and parse every reply
 - Record model, prompt version and settings with every label set
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#prompt-as-instrument] The codebook becomes a prompt with fixed labels and a fixed output format
 
 *A prompt is an instrument*
@@ -165,6 +167,8 @@ Classify the gold set with the prompted labeller, a labelling prompt on an open-
 - Write invariance and directional tests as minimal pairs of complaints
 - Compute the failure rate of each test with an interval, against the model's run-to-run baseline
 - Read a probability shift that the labels do not show
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#recall-stability] In DS-206 you asked a model twice; here its run-to-run variation is a supplied fact
 
@@ -315,6 +319,8 @@ Run five behavioural tests on the sparse classifier live and on the prompted lab
 - Find the confusion that drives a dialect gap
 - Estimate how a gap under-counts a category in some districts
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#gap-by-variety] The prompted labeller falls short of the human coders on Gulf dialect, not elsewhere
 
 *Lab 3.3, step 1*
@@ -403,6 +409,8 @@ Measure the prompted labeller's agreement on Modern Standard Arabic, Gulf dialec
 - Compare model-human agreement with human-human agreement
 - Set decision criteria before reading the results
 - Write a reliability memo from agreement, minimal-pair tests and gaps, with a decision and its limits
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#the-question] Can the prompted labeller replace the second coder, and can its labels feed an estimate?
 

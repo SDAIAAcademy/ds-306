@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Request schema-constrained output and validate every reply
 - Return a null for a field the text does not state
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#report-to-row] One report, six fields, each with a type and a rule
 
 *From report to row*
@@ -151,6 +153,8 @@ Extract six fields from inspection reports into a validated schema, repair repli
 - Define precision and recall for a field that may be empty
 - Compute them per field over 500 reports
 - List the commonest errors per field and the rule that would catch each
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#outcomes] A field that may be empty has five outcomes, not two
 
@@ -260,6 +264,8 @@ Compute per-field precision and recall of the recorded extraction run over 500 r
 - Name clusters from their terms and examples
 - Compare clusters with codebook categories and say what each shows
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#recall-kmeans] You met k-means and choosing k in DS-203; here the vectors are complaints and the question is whether a cluster is a category
 
 *Recall from DS-203*
@@ -341,6 +347,8 @@ Cluster complaint embeddings, name five clusters from their terms and examples, 
 - Compute a naive district rate from model labels
 - Correct it with the gold set, stratified by language
 - Report naive and corrected rates with intervals and a version record
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#rectifier] The gold set measures how far the model's share is off, one variety at a time
 

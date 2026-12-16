@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Measure the list's precision and recall by language on a gold set
 - Show how dialect spellings, second topics and negation defeat a list, and grow it from the training pool
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#recall-gold] You built gold sets in DS-311; here one is supplied with its agreement measured
 
 *Recall from DS-311*
@@ -201,6 +203,8 @@ Write a word list for water and sewage complaints, score it by language on the g
 - Train a linear classifier on a noisy training pool
 - Score it on the gold set with bootstrap intervals by language
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#baseline-first] A sparse baseline sets the bar every other classifier must clear
 
 *The first rung*
@@ -315,6 +319,8 @@ Train a character n-gram classifier on the 3,000-document pool and score it on t
 - Train a classifier on embeddings fetched within a call budget
 - Report scores per language with the cost of the vectors
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#what-a-vector-is] An embedding places texts so that similar meanings sit close together
 
 *Embeddings*
@@ -417,6 +423,8 @@ Embed the pool and the gold set with a free hosted model within a call budget, t
 - Explain why scores on the same documents are compared in pairs
 - Compute a paired bootstrap interval for a difference in accuracy
 - Decide between classifiers by language with cost in view
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#recap-pairing] In AE-201 you compared a challenger with a champion on the same folds; here you pair them by document
 

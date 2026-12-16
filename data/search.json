@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T15:00:50Z",
     "version": "2027.2.1",
@@ -42,7 +42,7 @@
       "n": 4,
       "session": 1,
       "title": "Text as a data source",
-      "text": "Session 1 Text as a data source Describe how a complaint corpus samples the people affected Profile a corpus by language, length and channel Measure the exact duplicate rate and say what it does to a count 01",
+      "text": "Session 1 Text as a data source Describe how a complaint corpus samples the people affected Profile a corpus by language, length and channel Measure the exact duplicate rate and say what it does to a count 01 Day 1 Text into clean data You are here Day 2 From word lists to learned… Day 3 Language models as instruments Day 4 From documents to tables Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -132,7 +132,7 @@
       "n": 14,
       "session": 2,
       "title": "Preparing Arabic text",
-      "text": "Session 2 Preparing Arabic text Identify the script variants in an Arabic corpus Write a normalisation function in named layers Measure the vocabulary change of each layer and name what it merges 02",
+      "text": "Session 2 Preparing Arabic text Identify the script variants in an Arabic corpus Write a normalisation function in named layers Measure the vocabulary change of each layer and name what it merges 02 Day 1 Text into clean data You are here Day 2 From word lists to learned… Day 3 Language models as instruments Day 4 From documents to tables Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 3,
       "title": "Near-duplicates",
-      "text": "Session 3 Near-duplicates Compute the Jaccard similarity of two texts from character shingles Find near-duplicate candidates with MinHash and banding Write a keep rule that separates resubmissions from a campaign 03",
+      "text": "Session 3 Near-duplicates Compute the Jaccard similarity of two texts from character shingles Find near-duplicate candidates with MinHash and banding Write a keep rule that separates resubmissions from a campaign 03 Day 1 Text into clean data You are here Day 2 From word lists to learned… Day 3 Language models as instruments Day 4 From documents to tables Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -312,7 +312,7 @@
       "n": 34,
       "session": 4,
       "title": "Redacting personal data",
-      "text": "Session 4 Redacting personal data Explain why identifiers are removed before text reaches a hosted model Write patterns for phone and identity numbers in both digit systems Measure a redaction miss rate by type and language on an audited sample 04",
+      "text": "Session 4 Redacting personal data Explain why identifiers are removed before text reaches a hosted model Write patterns for phone and identity numbers in both digit systems Measure a redaction miss rate by type and language on an audited sample 04 Day 1 Text into clean data You are here Day 2 From word lists to learned… Day 3 Language models as instruments Day 4 From documents to tables Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -447,7 +447,7 @@
       "n": 4,
       "session": 1,
       "title": "Counting with word lists",
-      "text": "Session 1 Counting with word lists Write a word list for a category in formal Arabic, Gulf spellings and English Measure the list's precision and recall by language on a gold set Show how dialect spellings, second topics and negation defeat a list, and grow it from the training pool 01",
+      "text": "Session 1 Counting with word lists Write a word list for a category in formal Arabic, Gulf spellings and English Measure the list's precision and recall by language on a gold set Show how dialect spellings, second topics and negation defeat a list, and grow it from the training pool 01 Day 1 Text into clean data Day 2 From word lists to learned classifiers You are here Day 3 Language models as instruments Day 4 From documents to tables Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -555,7 +555,7 @@
       "n": 16,
       "session": 2,
       "title": "Sparse baselines",
-      "text": "Session 2 Sparse baselines Build character n-gram features for Arabic and English text Train a linear classifier on a noisy training pool Score it on the gold set with bootstrap intervals by language 02",
+      "text": "Session 2 Sparse baselines Build character n-gram features for Arabic and English text Train a linear classifier on a noisy training pool Score it on the gold set with bootstrap intervals by language 02 Day 1 Text into clean data Day 2 From word lists to learned classifiers You are here Day 3 Language models as instruments Day 4 From documents to tables Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -645,7 +645,7 @@
       "n": 26,
       "session": 3,
       "title": "Embeddings as features",
-      "text": "Session 3 Embeddings as features Explain what an embedding vector keeps and loses Train a classifier on embeddings fetched within a call budget Report scores per language with the cost of the vectors 03",
+      "text": "Session 3 Embeddings as features Explain what an embedding vector keeps and loses Train a classifier on embeddings fetched within a call budget Report scores per language with the cost of the vectors 03 Day 1 Text into clean data Day 2 From word lists to learned classifiers You are here Day 3 Language models as instruments Day 4 From documents to tables Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -726,7 +726,7 @@
       "n": 35,
       "session": 4,
       "title": "Comparing classifiers fairly",
-      "text": "Session 4 Comparing classifiers fairly Explain why scores on the same documents are compared in pairs Compute a paired bootstrap interval for a difference in accuracy Decide between classifiers by language with cost in view 04",
+      "text": "Session 4 Comparing classifiers fairly Explain why scores on the same documents are compared in pairs Compute a paired bootstrap interval for a difference in accuracy Decide between classifiers by language with cost in view 04 Day 1 Text into clean data Day 2 From word lists to learned classifiers You are here Day 3 Language models as instruments Day 4 From documents to tables Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -852,7 +852,7 @@
       "n": 4,
       "session": 1,
       "title": "Prompted classification",
-      "text": "Session 1 Prompted classification Write a classification prompt from a codebook with a fixed output format Classify documents in batches within a call budget and parse every reply Record model, prompt version and settings with every label set 01",
+      "text": "Session 1 Prompted classification Write a classification prompt from a codebook with a fixed output format Classify documents in batches within a call budget and parse every reply Record model, prompt version and settings with every label set 01 Day 1 Text into clean data Day 2 From word lists to learned… Day 3 Language models as instruments You are here Day 4 From documents to tables Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -933,7 +933,7 @@
       "n": 13,
       "session": 2,
       "title": "Testing with minimal pairs",
-      "text": "Session 2 Testing with minimal pairs Write invariance and directional tests as minimal pairs of complaints Compute the failure rate of each test with an interval, against the model's run-to-run baseline Read a probability shift that the labels do not show 02",
+      "text": "Session 2 Testing with minimal pairs Write invariance and directional tests as minimal pairs of complaints Compute the failure rate of each test with an interval, against the model's run-to-run baseline Read a probability shift that the labels do not show 02 Day 1 Text into clean data Day 2 From word lists to learned… Day 3 Language models as instruments You are here Day 4 From documents to tables Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1050,7 +1050,7 @@
       "n": 26,
       "session": 3,
       "title": "Dialect gaps",
-      "text": "Session 3 Dialect gaps Measure agreement by language variety with intervals Find the confusion that drives a dialect gap Estimate how a gap under-counts a category in some districts 03",
+      "text": "Session 3 Dialect gaps Measure agreement by language variety with intervals Find the confusion that drives a dialect gap Estimate how a gap under-counts a category in some districts 03 Day 1 Text into clean data Day 2 From word lists to learned… Day 3 Language models as instruments You are here Day 4 From documents to tables Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1122,7 +1122,7 @@
       "n": 34,
       "session": 4,
       "title": "Is the model a good annotator",
-      "text": "Session 4 Is the model a good annotator Compare model-human agreement with human-human agreement Set decision criteria before reading the results Write a reliability memo from agreement, minimal-pair tests and gaps, with a decision and its limits 04",
+      "text": "Session 4 Is the model a good annotator Compare model-human agreement with human-human agreement Set decision criteria before reading the results Write a reliability memo from agreement, minimal-pair tests and gaps, with a decision and its limits 04 Day 1 Text into clean data Day 2 From word lists to learned… Day 3 Language models as instruments You are here Day 4 From documents to tables Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1257,7 +1257,7 @@
       "n": 4,
       "session": 1,
       "title": "Schema-constrained extraction",
-      "text": "Session 1 Schema-constrained extraction Define a schema with types, ranges and allowed values for six fields Request schema-constrained output and validate every reply Return a null for a field the text does not state 01",
+      "text": "Session 1 Schema-constrained extraction Define a schema with types, ranges and allowed values for six fields Request schema-constrained output and validate every reply Return a null for a field the text does not state 01 Day 1 Text into clean data Day 2 From word lists to learned… Day 3 Language models as instruments Day 4 From documents to tables You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1329,7 +1329,7 @@
       "n": 12,
       "session": 2,
       "title": "Field-level validation",
-      "text": "Session 2 Field-level validation Define precision and recall for a field that may be empty Compute them per field over 500 reports List the commonest errors per field and the rule that would catch each 02",
+      "text": "Session 2 Field-level validation Define precision and recall for a field that may be empty Compute them per field over 500 reports List the commonest errors per field and the rule that would catch each 02 Day 1 Text into clean data Day 2 From word lists to learned… Day 3 Language models as instruments Day 4 From documents to tables You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1410,7 +1410,7 @@
       "n": 21,
       "session": 3,
       "title": "Structure in text",
-      "text": "Session 3 Structure in text Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k Name clusters from their terms and examples Compare clusters with codebook categories and say what each shows 03",
+      "text": "Session 3 Structure in text Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k Name clusters from their terms and examples Compare clusters with codebook categories and say what each shows 03 Day 1 Text into clean data Day 2 From word lists to learned… Day 3 Language models as instruments Day 4 From documents to tables You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1473,7 +1473,7 @@
       "n": 28,
       "session": 4,
       "title": "Errors downstream",
-      "text": "Session 4 Errors downstream Compute a naive district rate from model labels Correct it with the gold set, stratified by language Report naive and corrected rates with intervals and a version record 04",
+      "text": "Session 4 Errors downstream Compute a naive district rate from model labels Correct it with the gold set, stratified by language Report naive and corrected rates with intervals and a version record 04 Day 1 Text into clean data Day 2 From word lists to learned… Day 3 Language models as instruments Day 4 From documents to tables You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

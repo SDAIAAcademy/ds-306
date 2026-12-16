@@ -55,6 +55,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Profile a corpus by language, length and channel
 - Measure the exact duplicate rate and say what it does to a count
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#who-writes] Complaints sample the people who write, not the people who are affected
 
 *A corpus is a sample*
@@ -177,6 +179,8 @@ Profile the corpus by language, length, channel and duplicate rate, and test the
 - Identify the script variants in an Arabic corpus
 - Write a normalisation function in named layers
 - Measure the vocabulary change of each layer and name what it merges
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#recap-encodings-keys] You already repair encodings and build matching keys; today the goal is measurement
 
@@ -308,6 +312,8 @@ Normalise letter variants and diacritics in named layers, measure the vocabulary
 - Find near-duplicate candidates with MinHash and banding
 - Write a keep rule that separates resubmissions from a campaign
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#three-kinds] A copy, a resubmission and a campaign need three different decisions
 
 *Not all copies are the same*
@@ -420,6 +426,8 @@ Find near-duplicate complaints with character shingles and MinHash, group them, 
 - Explain why identifiers are removed before text reaches a hosted model
 - Write patterns for phone and identity numbers in both digit systems
 - Measure a redaction miss rate by type and language on an audited sample
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#redact-before] Identifiers come out before any text goes to a model
 
