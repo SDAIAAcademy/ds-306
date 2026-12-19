@@ -18,16 +18,16 @@
   <h2>One question, one corpus, one corrected number you can defend</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The director's question from your brief, in one sentence</li>
-      <li>The corpus prepared and redacted, with its miss rate</li>
-      <li>A gold set with agreement, and a model scored on it</li>
-      <li>Fields extracted and validated per field</li>
-      <li>The corrected estimate with its interval</li>
-      <li>The reliability memo and the version record</li>
+      <li class="frag" data-frag="a">The director's question from your brief, in one sentence</li>
+      <li class="frag" data-frag="a">The corpus prepared and redacted, with its miss rate</li>
+      <li class="frag" data-frag="b">A gold set with agreement, and a model scored on it</li>
+      <li class="frag" data-frag="b">Fields extracted and validated per field</li>
+      <li class="frag" data-frag="c">The corrected estimate with its interval</li>
+      <li class="frag" data-frag="c">The reliability memo and the version record</li>
     </ul>
     <div class="card c-teal"><h4>Corpora</h4><p class="small mb0">A public libraries network or a social support office (synthetic, in <code>labs/data/capstone/</code>), or a public corpus the trainer approved. Extraction uses the course's 500 inspection reports unless your corpus has its own fields.</p></div>
   </div>
-  <aside class="notes">Every item maps to a lab: Day 1 for preparation, Day 2 for agreement and classifiers, Day 3 for the memo, Day 4 for extraction and the corrected rate. The capstone corpora have no fields to extract, so the extraction criterion is scored on the inspection reports or on a reference set of at least 50 documents the participant built from their own corpus.</aside>
+  <aside class="notes">Press 1: the question and the corpus, from Day 1. Press 2: the gold set, the model and the fields, from Days 2 and 4. Press 3: the estimate, the memo and the record, from Days 3 and 4. The capstone corpora have no fields to extract, so the extraction criterion is scored on the inspection reports or on a reference set of at least 50 documents the participant built from their own corpus.</aside>
 </section>
 
 <section class="slide" id="rubric" data-label="The rubric" data-lo="LO6">
@@ -49,25 +49,25 @@
   <h2>Each criterion has one thing that separates a pass from full marks</h2>
   <table class="t small">
     <tr><th>Criterion</th><th>Full marks</th></tr>
-    <tr><td>Preparation and redaction</td><td>A near-duplicate rule justified by a threshold table; a redaction miss rate with its interval</td></tr>
-    <tr><td>Gold set and agreement</td><td>Kappa by group, and the disagreements read and explained</td></tr>
-    <tr><td>Models and extraction</td><td>Two methods compared on the same gold set, paired; precision and recall per field</td></tr>
-    <tr><td>Reliability memo</td><td>Criteria set before the results; separate answers for per-document and aggregate use</td></tr>
-    <tr><td>Reproducibility</td><td>Lock file, prompts, saved outputs and a version record for every label set</td></tr>
+    <tr><td>Preparation and redaction</td><td class="frag" data-frag="a">A near-duplicate rule justified by a threshold table; a redaction miss rate with its interval</td></tr>
+    <tr><td>Gold set and agreement</td><td class="frag" data-frag="b">Kappa by group, and the disagreements read and explained</td></tr>
+    <tr><td>Models and extraction</td><td class="frag" data-frag="c">Two methods compared on the same gold set, paired; precision and recall per field</td></tr>
+    <tr><td>Reliability memo</td><td class="frag" data-frag="d">Criteria set before the results; separate answers for per-document and aggregate use</td></tr>
+    <tr><td>Reproducibility</td><td class="frag" data-frag="e">Lock file, prompts, saved outputs and a version record for every label set</td></tr>
   </table>
-  <aside class="notes">These are the examples to give when someone asks what "good" means. The most common gap in a first draft is a corrected estimate with no interval, or an interval without saying where its uncertainty comes from.</aside>
+  <aside class="notes">Before each press, ask what would earn full marks on that row. Press 1: preparation. Press 2: the gold set. Press 3: models and extraction. Press 4: the memo. Press 5: reproducibility. The most common gap in a first draft is a corrected estimate with no interval, or an interval without saying where its uncertainty comes from.</aside>
 </section>
 
 <section class="slide" id="format" data-label="Format" data-lo="LO6">
   <div class="kicker">Format</div>
   <h2>Eight minutes to defend, seven to label live and answer</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>1 · The question</h4><p class="small mb0">Who asked, what decision it feeds. One slide.</p></div>
-    <div class="card c-cyan"><h4>2 · The pipeline</h4><p class="small mb0">Each measurement choice with the number that justified it.</p></div>
-    <div class="card c-coral"><h4>3 · The estimate</h4><p class="small mb0">Naive and corrected, the interval, the limits, the memo's decision.</p></div>
+    <div class="card c-teal frag" data-frag="a"><h4>1 · The question</h4><p class="small mb0">Who asked, what decision it feeds. One slide.</p></div>
+    <div class="card c-cyan frag" data-frag="b"><h4>2 · The pipeline</h4><p class="small mb0">Each measurement choice with the number that justified it.</p></div>
+    <div class="card c-coral frag" data-frag="c"><h4>3 · The estimate</h4><p class="small mb0">Naive and corrected, the interval, the limits, the memo's decision.</p></div>
   </div>
-  <div class="callout note mt"><b>Then live.</b> The assessor picks ten documents; you label them from your codebook and explain any disagreement with your gold set.</div>
-  <aside class="notes">Peer feedback after each defence: one strength, one question, one suggestion, written on the shared sheet.</aside>
+  <div class="callout note mt frag" data-frag="d"><b>Then live.</b> The assessor picks ten documents; you label them from your codebook and explain any disagreement with your gold set.</div>
+  <aside class="notes">Press 1 to 3: the three parts of the eight minutes. Press 4: the seven minutes that follow. Peer feedback after each defence: one strength, one question, one suggestion, written on the shared sheet.</aside>
 </section>
 
 <section class="slide" id="live-labelling" data-lo="LO6">
@@ -78,8 +78,8 @@
     <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Label</b>From your codebook, aloud, about two minutes</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · Explain</b>Where you differ from your gold label, say why</div>
   </div>
-  <div class="callout tip mt frag"><b>Assessor.</b> Pick at least two documents with two problems and one in each language variety.</div>
-  <aside class="notes">Press once per step. A disagreement with one's own gold set is not a failure: explaining it from the codebook is what earns the marks. Remaining minutes are questions on any measurement choice.</aside>
+  <div class="callout tip mt frag" data-frag="d"><b>Assessor.</b> Pick at least two documents with two problems and one in each language variety.</div>
+  <aside class="notes">Press 1: labelling. Press 2: explaining. A disagreement with one's own gold set is not a failure: explaining it from the codebook is what earns the marks. Press 3: the rule for choosing the ten. Remaining minutes are questions on any measurement choice.</aside>
 </section>
 
 <section class="slide order" id="running-order" data-label="Running order">
@@ -132,11 +132,11 @@
   <div class="kicker">After the course</div>
   <h2>Keep going</h2>
   <ul class="bullets">
-    <li><b>The follow-up task:</b> audit one labelling process, at your own organisation or in a published source, with the course's checks, due in four weeks (labs/followup/)</li>
-    <li><b>Your project stays yours:</b> keep it reproducible and add the next improvement you named today</li>
-    <li><b>Next Academy course:</b> DS-311, labelling guidelines, pilots and adjudication: building the gold set this course supplied</li>
+    <li class="frag" data-frag="a"><b>The follow-up task:</b> audit one labelling process, at your own organisation or in a published source, with the course's checks, due in four weeks (labs/followup/)</li>
+    <li class="frag" data-frag="b"><b>Your project stays yours:</b> keep it reproducible and add the next improvement you named today</li>
+    <li class="frag" data-frag="c"><b>Next Academy course:</b> DS-309, privacy, fairness and documentation: what to do about a model that serves one group less well</li>
   </ul>
-  <aside class="notes">The follow-up is tracked: remind participants of the date and where to submit it.</aside>
+  <aside class="notes">Press 1: the follow-up is tracked; remind participants of the date and where to submit it. Press 2: the project. Press 3: where to go next.</aside>
 </section>
 
 <section class="slide dark" id="thanks" data-label="Thank you">
