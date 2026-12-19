@@ -3,7 +3,24 @@
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>Today nothing is modelled. Every lab ends with a number that goes into the cleaning report: the profile, the vocabulary change, the duplicates kept and removed, the redaction miss rate. Each lab starts from the supplied raw file, so nobody depends on an earlier lab.</p></aside>
+  <aside class="notes"><p>Today nothing is modelled. Every lab ends with a number that goes into the cleaning report: the profile, the vocabulary change, the duplicates kept and removed, and the share of personal data that the masking missed. Each lab starts from the supplied raw file, so nobody depends on an earlier lab.</p></aside>
+</section>
+
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The course map, drawn from the course plan: four days of four sessions, then the capstone. Walk it one column at a time, as the path of one number, sewage complaints per 10,000 residents. Day 1: the texts are made clean and safe to share. Day 2: simple classifiers count them. Day 3: a language model labels them and is tested like any other instrument. Day 4: documents become tables, and the count is corrected for the model's errors. The capstone repeats the path on another corpus. Every section slide shows this map in small, with "You are here".</p></aside>
+</section>
+
+<section class="slide" id="course-assumes" data-label="What this course assumes" data-lo="LO1">
+  <div class="kicker">Refresher</div>
+  <h2>Four ideas this course uses from the first day</h2>
+  <ul class="bullets">
+    <li class="frag" data-frag="a">A <dfn>codebook</dfn> is the written rules that say which category a text belongs to.</li>
+    <li class="frag" data-frag="a">A <dfn>classifier</dfn> gives each text one category. Training examples teach it; a separate test set scores it.</li>
+    <li class="frag" data-frag="b">An <dfn data-term="open-weight model|open-weight">open-weight model</dfn> is a language model that anyone can download and run.</li>
+    <li class="frag" data-frag="b">An <dfn data-term="interval|intervals">interval</dfn> is the range of values the data allow. A small sample gives a wide one.</li>
+  </ul>
+  <p class="xsmall muted mt-s">More depth: DS-311, AE-201, DS-201.</p>
+  <aside class="notes"><p>Two minutes: a refresher, not a lesson. Press 1: codebook and classifier, the two ways to put a text into a category, by people and by a program. Press 2: the open-weight model, because the case uses one, and the interval, because every score this week carries one (95% unless we say otherwise).</p><p>If the room is unsure of a line, the line is all the course needs. Depth: codebooks in DS-311, classifiers in AE-201, intervals in DS-201. Other ideas from earlier work come back in one line where they are first used.</p></aside>
 </section>
 
 <section class="slide" id="the-case" data-lo="LO1">
@@ -11,15 +28,15 @@
   <h2>A fictional government complaints centre wants numbers it can defend</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>20,000 complaints</b> from 12 districts, in formal Arabic, Gulf dialect and English</li>
-      <li><b>The prompted labeller</b>: the centre's labelling prompt on an open-weight model</li>
-      <li><b>500 inspection reports</b> whose fields go into a table</li>
-      <li>By Day 4: sewage complaints per 10,000 residents, by district</li>
+      <li><b>20,000 complaints</b>, the <dfn>corpus</dfn> (the texts we measure): 12 districts, formal Arabic (Modern Standard Arabic), Gulf dialect and English</li>
+      <li class="frag" data-frag="a"><b>The prompted labeller</b>: the centre's labelling prompt on an open-weight model</li>
+      <li class="frag" data-frag="a"><b>500 inspection reports</b> whose fields go into a table</li>
+      <li class="frag" data-frag="b">By Day 4: sewage complaints per 10,000 residents, by district</li>
     </ul>
-    <div class="card c-teal"><h4>The people</h4><p class="small mb0">The centre director. The head of complaint intake, who owns the codebook. The data protection officer. You are the junior data scientist.</p></div>
+    <div class="card c-teal"><h4>The people</h4><p class="small mb0">The centre director; the head of complaint intake, who owns the codebook; the data protection officer. You are the junior data scientist.</p></div>
   </div>
-  <div class="callout note mt"><b>All synthetic.</b> Every complaint, name and number, and every recorded model run, is generated with a fixed seed.</div>
-  <aside class="notes"><p>Two more people appear during the week: the senior coder who leads the gold set, and the head of field inspections. Say once, clearly, that the corpus is synthetic and that so are the recorded runs of the prompted labeller used on Days 3 and 4: they imitate behaviour the course measures. With a working key, participants can make real runs with the live cells and compare. The question on the slide is the thread of the week: every lab removes one reason not to trust the final rate.</p></aside>
+  <div class="callout note mt"><b>All synthetic.</b> Every complaint, name, number and recorded model run is generated with a fixed seed.</div>
+  <aside class="notes"><p>Read the first bullet and the people, then press. Press 1: the two other sources of the week, the prompted labeller and the inspection reports. Press 2: the number the director will publish. It is the thread of the week: every lab removes one reason not to trust it.</p><p>Two more people appear later: the senior coder who leads the labelled sample, and the head of field inspections. Say once, clearly, that the corpus is synthetic and that so are the recorded runs of the prompted labeller used on Days 3 and 4: they imitate behaviour the course measures. With a working key, participants can make real runs with the live cells and compare.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -30,14 +47,14 @@
 
 <section class="slide" id="who-writes" data-lo="LO1">
   <div class="kicker">A corpus is a sample</div>
-  <h2>Complaints sample the people who write, not the people who are affected</h2>
+  <h2>Whose voice is in 20,000 complaints?</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Who writes</h4><p class="small mb0">Residents with the app, time and confidence to complain. A street with older residents may suffer more and write less.</p></div>
-    <div class="card c-coral"><h4>How they write</h4><p class="small mb0">The channel shapes the text: a call-centre transcript, a form field, a social post, an email pasted from a PDF.</p></div>
-    <div class="card c-purple"><h4>What it can answer</h4><p class="small mb0">"What do complaints say?" directly. "Where are services worst?" only with a check against something else, such as inspections.</p></div>
+    <div class="card c-teal frag"><h4>Who writes</h4><p class="small mb0">Residents with the app, time and confidence. A street with older residents may suffer more and write less.</p></div>
+    <div class="card c-coral frag"><h4>How they write</h4><p class="small mb0">The channel shapes the text: a call-centre transcript, a form field, a social post, an email pasted from a PDF.</p></div>
+    <div class="card c-purple frag"><h4>What it can answer</h4><p class="small mb0">"What do complaints say?" directly. "Where are services worst?" only with a check against something else, such as inspections.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A rate of complaints is read as a rate of problems. It is a rate of people who wrote.</div>
-  <aside class="notes"><p>Ask the room for one group that writes less than it suffers. Answers usually include older residents, workers without the app, and people who gave up after an earlier report. Day 4 returns to this when the corrected rate is reported: correcting the labels does not correct who wrote.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> A rate of complaints is read as a rate of problems. It is a rate of people who wrote.</div>
+  <aside class="notes"><p>Ask for one group that suffers a problem and rarely writes to the centre. Answers usually include older residents, workers without the app, and people who gave up after an earlier report.</p><p>Press 1: who writes. Press 2: the channel shapes the words. Press 3: what the corpus can and cannot answer. Press 4: the mistake to avoid all week. Day 4 returns to it: correcting the labels does not correct who wrote.</p></aside>
 </section>
 
 <section class="slide" id="three-units" data-lo="LO1">
@@ -49,12 +66,12 @@
     <tr><td><b>Complaint</b></td><td>One citizen's report of one problem, copies removed</td><td>How many residents complained?</td></tr>
     <tr><td><b>Issue</b></td><td>One problem in the world, however many reported it</td><td>How many problems need a crew?</td></tr>
   </table>
-  <p class="small mt-s">A campaign of 600 messages about one overflowing sewer is 600 messages, about 600 complaints and one issue.</p>
-  <aside class="notes"><p>Write the three words on the board and keep them there all week. Most disputes about a number at the complaints centre turn out to be disputes about the unit. The campaign appears in Lab 1.1's stretch and is found in Lab 1.3.</p></aside>
+  <p class="small mt-s">Residents send 600 messages about one overflowing sewer. <span class="frag">That is 600 messages, about 600 complaints and one issue.</span></p>
+  <aside class="notes"><p>Read the table, then the line below it. Ask the room for the three counts, one for each unit. Press 1: 600, about 600, and one.</p><p>Write the three words on the board and keep them there all week. Most disputes about a number at the complaints centre turn out to be disputes about the unit. These messages appear in Lab 1.1's stretch and are found in Lab 1.3.</p></aside>
 </section>
 
 <section class="slide" id="channels" data-lo="LO1">
-  <div class="kicker">Lab 1.1, the channels</div>
+  <div class="kicker">Channels</div>
   <h2>Five channels deliver the corpus, and each leaves its mark on the text</h2>
   <div class="bars">
     <div class="row"><span>Web form</span><div class="bar c-teal" style="--w:30.9%"></div><span class="val">30.9%</span></div>
@@ -63,16 +80,16 @@
     <div class="row"><span>Social media</span><div class="bar c-purple" style="--w:9.7%"></div><span class="val">9.7%</span></div>
     <div class="row"><span>Email</span><div class="bar c-amber" style="--w:8.8%"></div><span class="val">8.8%</span></div>
   </div>
-  <p class="small mt">Call-centre transcripts carry more Gulf dialect; app text arrives with a Persian keyboard layout; emails carry letters pasted from PDF files.</p>
-  <aside class="notes"><p>Shares of the 20,000 rows from the Lab 1.1 run. The channel matters again in session 2: the script problems cluster by channel, which is how you find their cause rather than only their symptom.</p></aside>
+  <p class="small mt frag">Call-centre transcripts carry more Gulf dialect; app text arrives with a Persian keyboard layout; emails carry letters pasted from PDF files.</p>
+  <aside class="notes"><p>Ask which channel carries the most Gulf dialect, and why. Press 1: the call centre, because a transcript is speech; then the marks of the app and of email.</p><p>Shares of the 20,000 rows from the Lab 1.1 run. The channel matters again in session 2: the script problems cluster by channel, which is how you find their cause and not only their symptom.</p></aside>
 </section>
 
 <section class="slide" id="form-field" data-lo="LO1">
-  <div class="kicker">Lab 1.1, metadata</div>
-  <h2>The form's language field is wrong for about one complaint in eleven</h2>
+  <div class="kicker">The language field</div>
+  <h2>The form records a language for every complaint. How often does the text disagree?</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">8.8%</div><div class="lbl">of complaints: the form field contradicts the script of the text</div></div>
-    <table class="t small">
+    <div class="stat center frag" data-frag="a"><div class="big">8.8%</div><div class="lbl">of complaints: the form field contradicts the script of the text</div></div>
+    <table class="t small frag" data-frag="b">
       <tr><th>Channel</th><th class="num">Field contradicts the text</th></tr>
       <tr class="hl"><td>App</td><td class="num">25.1%</td></tr>
       <tr><td>Social media</td><td class="num">4.8%</td></tr>
@@ -81,55 +98,54 @@
       <tr><td>Email</td><td class="num">1.8%</td></tr>
     </table>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A dashboard reports "English complaints" from the field. A quarter of the app's "English" rows are Arabic.</div>
-  <aside class="notes"><p>From Lab 1.1: 1,752 of 20,000 rows. The field records how the form was set, often by the app's default, not what the citizen wrote. The lesson generalises: a metadata field is a measurement made by somebody else, with its own errors. Measure it against the text before you use it to split a corpus.</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>What goes wrong.</b> A dashboard counts "English complaints" from the field, and a quarter of the app's are Arabic. The field is <dfn>metadata</dfn>: data about the text, with errors of its own.</div>
+  <aside class="notes"><p>Ask for a guess: in how many complaints out of a hundred? Press 1: almost nine. Ask which channel is worst. Press 2: the app, by far, because its default language is often left as it is. Press 3: what this does to a dashboard, and the word for such a field, metadata.</p><p>From Lab 1.1: 1,752 of 20,000 rows. The field records how the form was set, not what the citizen wrote. The lesson generalises: a field about the text is a measurement made by somebody else. Measure it against the text before you use it to split a corpus.</p></aside>
 </section>
 
 <section class="slide" id="profile-first" data-lo="LO1">
   <div class="kicker">Before any model</div>
-  <h2>A profile is the first table of every text project</h2>
+  <h2>Start with a <dfn data-term="profile|profiles">profile</dfn>: one table that describes the corpus</h2>
   <div class="flow">
     <div class="step c-teal"><b>Count</b>Rows, dates, channels, districts</div>
     <div class="arrow">→</div>
     <div class="step c-cyan"><b>Language</b>From the text, compared with the fields</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Length</b>By language and channel</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Copies</b>Exact first, near next</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-coral frag" data-frag="a"><b>Length</b>By language and channel</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-purple frag" data-frag="b"><b>Copies</b>Exact first, near next</div>
   </div>
-  <p class="small mt">The profile is saved as a file and opens the cleaning report: anyone who reruns the script can compare their numbers with it.</p>
-  <aside class="notes"><p>Walk the four steps in the order of the lab. The point of saving the profile as a file is reproducibility: on Day 4 the capstone repository must rerun from the raw corpus and print the same profile.</p></aside>
+  <p class="small mt frag" data-frag="c">The profile is saved as a file and opens the cleaning report: anyone who reruns the script can compare their numbers with it.</p>
+  <aside class="notes"><p>The first two steps are done: the last two slides showed them. Ask what else the room would measure before any model. Press 1: length. Press 2: copies. Press 3: the profile is a file, because on Day 4 the capstone repository must rerun from the raw corpus and print the same profile. The steps are in the order of the lab.</p></aside>
 </section>
 
 <section class="slide" id="lengths" data-lo="LO1 LO2">
-  <div class="kicker">Lab 1.1, length</div>
-  <h2>English complaints are longer in characters and words than Arabic ones</h2>
+  <div class="kicker">Length</div>
+  <h2>How long is a complaint?</h2>
   <table class="t">
     <tr><th>Script</th><th class="num">Median characters</th><th class="num">Median words</th></tr>
-    <tr><td>Arabic</td><td class="num">126</td><td class="num">22</td></tr>
-    <tr><td>English</td><td class="num">164</td><td class="num">29</td></tr>
-    <tr><td>Mixed</td><td class="num">98</td><td class="num">14</td></tr>
+    <tr><td>Arabic</td><td class="num frag" data-frag="a">126</td><td class="num frag" data-frag="a">22</td></tr>
+    <tr><td>English</td><td class="num frag" data-frag="a">164</td><td class="num frag" data-frag="a">29</td></tr>
+    <tr><td>Mixed</td><td class="num frag" data-frag="a">98</td><td class="num frag" data-frag="a">14</td></tr>
   </table>
-  <ul class="bullets mt">
+  <ul class="bullets mt frag" data-frag="b">
     <li>Length differs by language, hardly by channel</li>
-    <li>A word count is not a token count: models split Arabic into more pieces per word</li>
-    <li>Cost per document, on Day 3, depends on both</li>
+    <li>Models count <dfn data-term="token|tokens">tokens</dfn>, pieces of words, and split Arabic into more of them per word. Day 3's cost depends on that</li>
   </ul>
-  <aside class="notes"><p>Medians from the Lab 1.1 run, web channel; the other channels are within a few characters. The token point is a bridge to Day 3: the cost per thousand documents is computed from tokens, not words, and Arabic text usually takes more tokens per word in tokenisers trained mostly on English.</p></aside>
+  <aside class="notes"><p>Ask which script has the longer complaints. Press 1: English, in characters and in words. Press 2: why a word count is not enough: cost per document is computed from tokens, and Arabic text usually takes more tokens per word in models trained mostly on English.</p><p>Medians from the Lab 1.1 run, web channel; the other channels are within a few characters.</p></aside>
 </section>
 
 <section class="slide" id="exact-copies" data-lo="LO1">
-  <div class="kicker">Lab 1.1, copies</div>
-  <h2>One message in thirty is an exact copy of an earlier one</h2>
+  <div class="kicker">Exact copies</div>
+  <h2>How many messages arrive twice, word for word?</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">3.2%</div><div class="lbl">639 exact copies after whitespace is collapsed</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">3.2%</div><div class="lbl">one message in thirty: 639 exact copies after whitespace is collapsed</div></div>
     <ul class="bullets">
-      <li>Most copies arrive through the app (4.7%) and the web form (4.0%): a second press of "send"</li>
-      <li>Copies inflate every count by district</li>
-      <li>A copy in the training data and its twin in the test data flatter every score</li>
+      <li class="frag" data-frag="b">Most copies arrive through the app (4.7%) and the web form (4.0%): a second press of "send"</li>
+      <li class="frag" data-frag="c">Copies inflate every count by district</li>
+      <li class="frag" data-frag="c">A copy in the training data and its twin in the test data flatter every score</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 1.1. Exact copies are the easy part; session 3 finds the copies that differ by a sentence or a phone number. Ask: which of the three units from earlier does removing exact copies move us towards? From messages to complaints.</p></aside>
+  <aside class="notes"><p>Ask for a guess, as a share of all messages. Press 1: about one in thirty. Ask what makes a person send the same text twice. Press 2: a second press of "send", in the app and on the web form. Press 3: the two harms, to a count and to a score.</p><p>From Lab 1.1. Exact copies are the easy part; session 3 finds the copies that differ by a sentence or a phone number. Removing exact copies moves the count from messages towards complaints: point at the three words on the board.</p></aside>
 </section>
 
 <section class="slide" id="check-form-field" data-lo="LO1">
@@ -145,7 +161,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> The language of a text is a property of the text. The form field disagrees with it for 8.8% of complaints, and for a quarter of the app's.</div>
   </div>
-  <aside class="notes"><p>Answer: the script of the text. If the room picks the field, show the app row of the previous slide again. Mixed-script complaints need a decision of their own: the lab gives them their own label rather than forcing them into one team.</p></aside>
+  <aside class="notes"><p>Answer: the script of the text. If the room picks the field, go back to the slide on the language field and show the app row again. Mixed-script complaints need a decision of their own: the lab gives them their own label rather than forcing them into one team.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
@@ -159,91 +175,92 @@
 </section>
 
 <section class="slide" id="recap-encodings-keys" data-lo="LO1">
-  <div class="kicker">Recap from FN-101 and FN-104</div>
-  <h2>You already repair encodings and build matching keys; today the goal is measurement</h2>
+  <div class="kicker">One word, two spellings</div>
+  <h2>People and tools write the same Arabic word in different ways</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>In FN-101 and FN-104</h4><p class="small mb0">Encoding repair (Windows-1256 read as UTF-8) in FN-101; a normalised Arabic name key for matching records, kept beside the stored name, in FN-104.</p></div>
-    <div class="card c-coral"><h4>Here</h4><p class="small mb0">Normalising whole texts for counting and classifying: which rules, in which order, and what each does to the vocabulary a model sees.</p></div>
+    <div class="card c-coral"><h4>The problem</h4><p class="small mb0">To a program, الحديقة and الحديقه are two words. The <dfn>vocabulary</dfn>, the list of distinct words in the corpus, grows with every variant.</p></div>
+    <div class="card c-teal frag"><h4>The step</h4><p class="small mb0"><dfn data-term="normalisation|normalise|normalised|normalises|normalising">Normalisation</dfn> rewrites all the variants in one agreed form, by written rules, before anything is counted.</p></div>
   </div>
-  <aside class="notes"><p>One slide only: FN-101 Day 3 session 2 covers text, bytes and encodings, and FN-104 Day 4 session 2 covers Arabic names as matching keys. If participants did not take them, the important habit is the same: the normalised text is a new column; the raw text stays.</p></aside>
+  <div class="callout recap mt frag"><b>Recap.</b> Repair text decoded with the wrong character table first, and keep the raw text beside the result.</div>
+  <p class="xsmall muted mt-s">More depth: FN-101, FN-104.</p>
+  <aside class="notes"><p>Read the problem: both spellings mean "the garden", and a search for one misses the other. Press 1: the step that solves it, and its name. Today it runs on whole texts, for counting and classifying: which rules, in which order, and what each does to the vocabulary. Press 2: two habits that the session relies on. The recap line is all the room needs; depth on encodings is in FN-101, and on Arabic names as matching keys in FN-104.</p></aside>
 </section>
 
 <section class="slide" id="same-word-many-codes" data-lo="LO1">
   <div class="kicker">What a computer sees</div>
-  <h2>Text pasted from a PDF looks Arabic and is made of different characters</h2>
-  <pre class="code" data-file="lab 1.2"><code class="language-python">"تحية"  →  U+062A U+062D U+064A U+0629      # letters
-"ﺕحﻱة"  →  U+FE95 U+062D U+FEF1 U+0629      # presentation forms
-
-unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True</code></pre>
+  <h2>"ﺕحﻱة" came from a PDF. Is it the same word as "تحية"?</h2>
+  <pre class="code frag" data-file="lab 1.2" data-frag="a"><code class="language-python">"تحية"  →  U+062A U+062D U+064A U+0629
+"ﺕحﻱة"  →  U+FE95 U+062D U+FEF1 U+0629</code></pre>
   <ul class="bullets mt">
-    <li>Presentation forms are the shapes a PDF stores; NFKC folds them back into letters</li>
-    <li>To a classifier, the two spellings are two unrelated words</li>
+    <li class="frag" data-frag="a">To a classifier, they are two unrelated words</li>
+    <li class="frag" data-frag="b"><dfn data-term="presentation form|presentation forms">Presentation forms</dfn> are the letter shapes a PDF stores. NFKC, a standard Unicode rule, folds them back into letters</li>
   </ul>
-  <aside class="notes"><p>From Lab 1.2: the first complaint with presentation forms, an email. Type both strings in a notebook and compare them with == to show they differ, then apply NFKC. Unicode normalisation forms are defined in Unicode Standard Annex 15. Sources: Python unicodedata documentation.</p></aside>
+  <pre class="code frag" data-file="lab 1.2" data-frag="b"><code class="language-python">unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True</code></pre>
+  <aside class="notes"><p>Ask twice: is it the same word for you, and is it the same for a program? Press 1: the codes of the first and third letters differ, so a program sees two words. Press 2: where the odd codes come from, and the rule that repairs them.</p><p>From Lab 1.2: the first complaint with presentation forms, an email. Type both strings in a notebook and compare them with == to show they differ, then apply NFKC. Unicode normalisation forms are defined in Unicode Standard Annex 15. Sources: Python unicodedata documentation.</p></aside>
 </section>
 
 <section class="slide" id="variants-found" data-lo="LO1">
-  <div class="kicker">Lab 1.2, step 1</div>
+  <div class="kicker">Variants in the corpus</div>
   <h2>Every Arabic complaint carries at least one spelling choice</h2>
   <table class="t small">
-    <tr><th>Variant</th><th class="num">Arabic complaints with it</th><th>Where it comes from</th></tr>
-    <tr><td>Teh marbuta (ة)</td><td class="num">90.0%</td><td>Spelling, written either ة or ه</td></tr>
-    <tr><td>Hamza on alef (أ إ آ)</td><td class="num">69.3%</td><td>Spelling, often typed without hamza</td></tr>
-    <tr><td>Alef maqsura (ى)</td><td class="num">43.8%</td><td>Spelling, often confused with ي</td></tr>
-    <tr><td>Arabic-Indic digits</td><td class="num">28.8%</td><td>Keyboard</td></tr>
-    <tr><td>Diacritics</td><td class="num">14.8%</td><td>Emphasis or habit</td></tr>
-    <tr><td>Tatweel (ـ)</td><td class="num">9.8%</td><td>Stretching a word for emphasis</td></tr>
-    <tr><td>Persian yeh or kaf</td><td class="num">6.5%</td><td>Keyboard layout, mostly the app</td></tr>
-    <tr><td>Presentation forms</td><td class="num">2.8%</td><td>Pasted from PDF files, the email channel</td></tr>
+    <tr><th>Variant</th><th class="num">Arabic complaints with it</th><th class="frag" data-frag="a">Where it comes from</th></tr>
+    <tr><td>Teh marbuta (ة)</td><td class="num">90.0%</td><td class="frag" data-frag="a">Spelling, written either ة or ه</td></tr>
+    <tr><td>Hamza on alef (أ إ آ)</td><td class="num">69.3%</td><td class="frag" data-frag="a">Spelling, often typed without hamza</td></tr>
+    <tr><td>Alef maqsura (ى)</td><td class="num">43.8%</td><td class="frag" data-frag="a">Spelling, often confused with ي</td></tr>
+    <tr><td>Arabic-Indic digits (٢٣)</td><td class="num">28.8%</td><td class="frag" data-frag="b">Keyboard</td></tr>
+    <tr><td>Diacritics (مِياه)</td><td class="num">14.8%</td><td class="frag" data-frag="a">Emphasis or habit</td></tr>
+    <tr><td>Tatweel (ـ)</td><td class="num">9.8%</td><td class="frag" data-frag="a">Stretching a word for emphasis</td></tr>
+    <tr><td>Persian yeh or kaf</td><td class="num">6.5%</td><td class="frag" data-frag="b">Keyboard layout, mostly the app</td></tr>
+    <tr><td>Presentation forms</td><td class="num">2.8%</td><td class="frag" data-frag="b">Pasted from PDF files, the email channel</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 1.2 over 15,964 complaints in Arabic or mixed script. The first three are spelling habits of the writer; the last four come from tools. That difference matters: a tool problem has one fix at its source, a spelling habit is handled by normalisation forever.</p></aside>
+  <aside class="notes"><p>Ask which rows are a writer's habit, and which come from a tool. Press 1: the five habits. Press 2: the three that come from tools.</p><p>The difference matters: a tool problem has one fix at its source; a spelling habit is handled by normalisation forever. From Lab 1.2 over 15,964 complaints in Arabic or mixed script.</p></aside>
 </section>
 
 <section class="slide" id="layers" data-lo="LO1">
   <div class="kicker">One function, named layers</div>
   <h2>Write normalisation as layers you can switch on and measure one by one</h2>
   <table class="t small">
-    <tr><th>Layer</th><th>Rule</th><th>Mirrors in CAMeL Tools</th></tr>
-    <tr><td><code>unicode</code></td><td>NFKC: presentation forms to letters</td><td><code>normalize_unicode</code></td></tr>
-    <tr><td><code>persian</code></td><td>ی to ي, ک to ك</td><td></td></tr>
-    <tr><td><code>marks</code></td><td>Remove diacritics and tatweel</td><td></td></tr>
-    <tr><td><code>alef</code></td><td>أ إ آ ٱ to ا</td><td><code>normalize_alef_ar</code></td></tr>
-    <tr><td><code>yeh_teh</code></td><td>ى to ي, ة to ه</td><td><code>normalize_alef_maksura_ar</code>, <code>normalize_teh_marbuta_ar</code></td></tr>
-    <tr><td><code>digits</code></td><td>Arabic-Indic and Persian digits to 0 to 9</td><td></td></tr>
+    <tr><th>Layer</th><th>Rule</th></tr>
+    <tr><td><code>unicode</code></td><td>NFKC: presentation forms to letters</td></tr>
+    <tr><td><code>persian</code></td><td>ی to ي, ک to ك</td></tr>
+    <tr><td><code>marks</code></td><td>Remove diacritics and tatweel</td></tr>
+    <tr><td><code>alef</code></td><td>أ إ آ ٱ to ا</td></tr>
+    <tr><td><code>yeh_teh</code></td><td>ى to ي, ة to ه</td></tr>
+    <tr><td><code>digits</code></td><td>Arabic-Indic and Persian digits to 0 to 9</td></tr>
   </table>
-  <p class="small mt-s">The course uses its own rules: CAMeL Tools 1.6 installs a deep learning framework that these labs do not need.</p>
-  <aside class="notes"><p>CAMeL Tools is a real option and a good one for morphology; its normalize module provides the functions in the third column. Version and dependencies checked on PyPI this month. Sources: CAMeL Tools documentation, utils.normalize; PyPI page for camel-tools.</p></aside>
+  <p class="small mt-s">CAMeL Tools has functions for several of these. The course uses its own rules: version 1.6 installs a deep learning framework that these labs do not need.</p>
+  <aside class="notes"><p>A reference table: read two rows aloud and match each to a row of the slide before. CAMeL Tools is a real option and a good one for the structure of Arabic words. Its normalize module has <code>normalize_unicode</code> for the first layer, <code>normalize_alef_ar</code> for alef, and <code>normalize_alef_maksura_ar</code> and <code>normalize_teh_marbuta_ar</code> for yeh_teh. Check its version and dependencies on PyPI before a cohort. Sources: CAMeL Tools documentation, utils.normalize; PyPI page for camel-tools.</p></aside>
 </section>
 
 <section class="slide" id="vocab-drop" data-lo="LO1">
-  <div class="kicker">Lab 1.2, step 3</div>
-  <h2>Three layers do almost all the work: forms, marks and digits</h2>
+  <div class="kicker">Vocabulary, layer by layer</div>
+  <h2>Which layer removes the most distinct words?</h2>
   <div class="bars">
-    <div class="row"><span>unicode</span><div class="bar c-teal" style="--w:100%"></div><span class="val">−2,935</span></div>
-    <div class="row"><span>persian</span><div class="bar c-cyan" style="--w:12%"></div><span class="val">−346</span></div>
-    <div class="row"><span>marks</span><div class="bar c-coral" style="--w:85%"></div><span class="val">−2,488</span></div>
-    <div class="row"><span>alef</span><div class="bar c-purple" style="--w:1.1%"></div><span class="val">−33</span></div>
-    <div class="row"><span>yeh_teh</span><div class="bar c-amber" style="--w:2.3%"></div><span class="val">−68</span></div>
-    <div class="row"><span>digits</span><div class="bar c-green" style="--w:35%"></div><span class="val">−1,027</span></div>
+    <div class="row"><span>unicode</span><div class="bar c-teal frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">−2,935</span></div>
+    <div class="row"><span>persian</span><div class="bar c-teal frag" data-frag="a" style="--w:12%"></div><span class="val frag" data-frag="a">−346</span></div>
+    <div class="row"><span>marks</span><div class="bar c-teal frag" data-frag="a" style="--w:85%"></div><span class="val frag" data-frag="a">−2,488</span></div>
+    <div class="row"><span>alef</span><div class="bar c-teal frag" data-frag="a" style="--w:1.1%"></div><span class="val frag" data-frag="a">−33</span></div>
+    <div class="row"><span>yeh_teh</span><div class="bar c-teal frag" data-frag="a" style="--w:2.3%"></div><span class="val frag" data-frag="a">−68</span></div>
+    <div class="row"><span>digits</span><div class="bar c-teal frag" data-frag="a" style="--w:35%"></div><span class="val frag" data-frag="a">−1,027</span></div>
   </div>
-  <p class="small mt">Distinct tokens over the Arabic complaints: 14,166 raw, 7,270 after all six layers.</p>
-  <aside class="notes"><p>From Lab 1.2. The alef and yeh_teh layers remove few distinct tokens here because both spellings of most words already occur; what they change is how often each token is counted. Ask why digits remove so many: every street number in two digit systems was two tokens.</p></aside>
+  <p class="small mt frag" data-frag="b">Three layers do almost all the work. Distinct words in the Arabic complaints: 14,166 raw, 7,270 after all six.</p>
+  <aside class="notes"><p>Take a vote on the heading. Press 1: presentation forms first, then marks, then digits. Press 2: the vocabulary is cut almost in half.</p><p>Many voters choose alef or teh marbuta, the commonest variants two slides ago. Those layers remove few distinct words because both spellings of most words already occur; what they change is how often each word is counted. Digits remove many because every street number written in two digit systems was two words. From Lab 1.2, where the notebook calls the words tokens.</p></aside>
 </section>
 
 <section class="slide" id="rules-cost" data-lo="LO1">
   <div class="kicker">Every rule is a decision</div>
-  <h2>A normalisation rule removes noise and, sometimes, a difference that mattered</h2>
+  <h2>A rule removes noise and, sometimes, a difference that mattered</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>ة to ه</b> merges a feminine ending with a pronoun suffix</li>
-      <li><b>Digits</b> merge ٢٣ and 23, which is right for counting streets</li>
-      <li><b>Marks</b> remove emphasis the writer chose</li>
-      <li>53 normalised tokens in this corpus came from both a final ة and a final ه</li>
+      <li><b>ة to ه</b><span class="frag" data-frag="a"> merges مرة ("once") with مره, Gulf for "very"</span></li>
+      <li class="frag" data-frag="b">53 normalised words in this corpus came from both a final ة and a final ه</li>
+      <li class="frag" data-frag="b"><b>Digits</b> merge ٢٣ and 23, which is right for counting streets</li>
+      <li class="frag" data-frag="b"><b>Marks</b> remove emphasis the writer chose</li>
     </ul>
-    <div class="card c-teal"><h4>The habit</h4><p class="small mb0">Keep the raw text in its own column. Write each rule with its layer name. Rerun with a layer off when a result surprises you.</p></div>
+    <div class="card c-teal frag" data-frag="c"><h4>The habit</h4><p class="small mb0">Keep the raw text in its own column. Name each layer. Rerun with a layer off when a result surprises you.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Normalised text overwrites the raw text, and a rule that turns out wrong cannot be undone.</div>
-  <aside class="notes"><p>The 53 comes from the stretch of Lab 1.2. Most are the same word spelled two ways, such as الحديقة and الحديقه, which is what the rule is for. Ask the room for a pair that is two words; in Gulf text مره ("very") and مرة ("once") are the classic example.</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>What goes wrong.</b> Normalised text overwrites the raw text, and a wrong rule cannot be undone.</div>
+  <aside class="notes"><p>Ask the room for two different words that the first rule makes the same. Press 1: the classic Gulf example. Press 2: how often it happens here, and what two other rules lose. Press 3: the habit that makes every rule reversible, and what happens without it.</p><p>The 53 comes from the stretch of Lab 1.2. Most are the same word spelled two ways, such as الحديقة and الحديقه, which is what the rule is for. The rule also merges a feminine ending with a pronoun suffix ("his").</p></aside>
 </section>
 
 <section class="slide" id="dialect-spellings" data-lo="LO1">
@@ -256,9 +273,9 @@ unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True</code></pre>
     <tr><td>شنو, ويش</td><td>وش</td><td>what</td></tr>
     <tr><td>واااايد</td><td>وايد</td><td>a lot (letters repeated three times or more)</td></tr>
   </table>
-  <p class="small mt-s">Lab 1.2: the stretched letters fired in 872 complaints; the map took the vocabulary from 7,270 to 7,206.</p>
-  <div class="callout note mt"><b>Why not translate?</b> وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.</div>
-  <aside class="notes"><p>The map in data/dialect_map.csv is the course's own: sixteen rules, each with its meaning. The point to stress is the callout: the dialect is a property of the writer and a group in the analysis. Day 3 asks whether the prompted labeller labels Gulf complaints as well as formal ones; translating them away would make that impossible to see.</p></aside>
+  <p class="small mt-s frag">Stretched letters appeared in 872 complaints; the map took the vocabulary from 7,270 to 7,206.</p>
+  <div class="callout note mt frag"><b>Why not translate?</b> وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.</div>
+  <aside class="notes"><p>Read two rows. Press 1: the effect in Lab 1.2; it is small. Ask what we would lose by translating these words into formal Arabic as well. Press 2: the dialect itself, a property of the writer and a group in the analysis. Day 3 asks whether the prompted labeller labels Gulf complaints as well as formal ones; translating them away would make that impossible to see.</p><p>The map in data/dialect_map.csv is the course's own: sixteen rules, each with its meaning.</p></aside>
 </section>
 
 <section class="slide" id="check-normalise" data-lo="LO1">
@@ -284,105 +301,106 @@ unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True</code></pre>
 <!-- Session 3 -->
 
 <section class="slide section" id="s3" data-auto="section" data-session="3">
-  <aside class="notes"><p>The June week from Lab 1.1 is the hook: open by asking what the 300 or so extra complaints could be.</p></aside>
+  <aside class="notes"><p>The June week from Lab 1.1 is the hook: about 300 complaints more than a usual week. Say that the session finds out what they are, and leave it there.</p></aside>
 </section>
 
 <section class="slide" id="three-kinds" data-lo="LO1">
-  <div class="kicker">Not all copies are the same</div>
-  <h2>A copy, a resubmission and a campaign need three different decisions</h2>
+  <div class="kicker">Almost the same text</div>
+  <h2><dfn data-term="near-duplicate|near-duplicates">Near-duplicates</dfn>, texts that differ by a few words, come in different kinds</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Exact copy</h4><p class="small mb0">The same text twice within days. One citizen pressed send twice. Keep the first.</p></div>
-    <div class="card c-cyan"><h4>Resubmission</h4><p class="small mb0">The same complaint with a sentence added: "this is my second report". One citizen, one complaint. Keep the first, note the repeat.</p></div>
-    <div class="card c-coral"><h4>Campaign</h4><p class="small mb0">Many residents paste one message and change a few words. Many complaints, one issue. Keep all, flag them.</p></div>
+    <div class="card c-teal"><h4>Exact copy</h4><p class="small mb0">The same text twice within days. One citizen pressed send twice. <span class="frag" data-frag="a"><b>Keep the first.</b></span></p></div>
+    <div class="card c-cyan"><h4>Resubmission</h4><p class="small mb0">The same complaint with a sentence added: "this is my second report". <span class="frag" data-frag="b"><b>One citizen, one complaint: keep the first, note the repeat.</b></span></p></div>
+    <div class="card c-coral"><h4>Campaign</h4><p class="small mb0">Many residents paste one message and change a few words. <span class="frag" data-frag="c"><b>Many complaints, one issue: keep all, flag them.</b></span></p></div>
   </div>
-  <aside class="notes"><p>The three units of session 1 come back: a copy changes the message count only; a campaign changes the issue count. The keep rule in Lab 1.3 encodes these three decisions.</p></aside>
+  <aside class="notes"><p>For each card, read the situation and ask: keep or remove? Press 1: the exact copy. Press 2: the resubmission. Press 3: the campaign.</p><p>The three units of session 1 come back: a copy changes the message count only; a campaign is many complaints about one issue. The keep rule in Lab 1.3 encodes these three decisions.</p></aside>
 </section>
 
 <section class="slide" id="shingles" data-lo="LO1">
   <div class="kicker">Comparing texts</div>
-  <h2>Shingles turn a text into a set of overlapping five-character pieces</h2>
+  <h2><dfn data-term="shingle|shingles">Shingles</dfn> turn a text into a set of overlapping five-character pieces</h2>
   <div class="tokens"><span>المجا</span><span>لمجار</span><span>مجاري</span><span>جاري </span><span>اري ط</span><span>ري طا</span><span>ي طاف</span><span> طافح</span></div>
   <ul class="bullets mt">
-    <li>Normalise first, so spelling variants share shingles</li>
-    <li>Mask long numbers: two copies with different phone numbers should still match</li>
-    <li>Keep short numbers: Street 12 and Street 46 are different places</li>
+    <li class="frag" data-frag="a">Normalise first, so spelling variants share shingles</li>
+    <li class="frag" data-frag="b">Mask long numbers: two copies with different phone numbers should still match</li>
+    <li class="frag" data-frag="b">Keep short numbers: Street 12 and Street 46 are different places</li>
   </ul>
-  <aside class="notes"><p>The chips are the first shingles of "المجاري طافحة". Characters rather than words suit Arabic: a prefix such as ال or a suffix does not stop two forms of one word from sharing most of their shingles. The masking rule is the first line of the lab's prepare() function.</p></aside>
+  <aside class="notes"><p>The chips are the first shingles of "المجاري طافحة" ("the sewers are overflowing"). Press 1: why Session 2 came first. Then ask: two messages differ only in a phone number, two others only in a street number. Which pair should match? Press 2: the phone pair matches, the street pair does not.</p><p>Characters rather than words suit Arabic: a prefix such as ال or a suffix does not stop two forms of one word from sharing most of their shingles. The masking rule is the first line of the lab's prepare() function.</p></aside>
 </section>
 
 <section class="slide" id="jaccard" data-lo="LO1">
   <div class="kicker">One number for overlap</div>
-  <h2>Jaccard similarity is the shared shingles over all the shingles of the two texts</h2>
+  <h2><dfn data-term="Jaccard similarity|Jaccard">Jaccard similarity</dfn> is the shared shingles over all the shingles of the two texts</h2>
   <div class="cols cols-2">
     <div class="stat center"><div class="big">|A ∩ B| / |A ∪ B|</div><div class="lbl">1 for identical sets, 0 for nothing shared</div></div>
     <ul class="bullets">
-      <li>Two campaign messages written in different words: <b>0.21</b></li>
-      <li>Two unrelated complaints: <b>0.03</b></li>
-      <li>A resubmission and its original: usually above 0.7</li>
+      <li>Two campaign messages in different words: <b class="frag" data-frag="a">0.21</b></li>
+      <li>Two unrelated complaints: <b class="frag" data-frag="b">0.03</b></li>
+      <li>A resubmission and its original: <span class="frag" data-frag="b">usually above <b>0.7</b></span></li>
     </ul>
   </div>
-  <div class="callout note mt"><b>Same issue, different words.</b> Jaccard finds copied wording, not the same problem described twice. The campaign is found as several groups, one per template.</div>
-  <aside class="notes"><p>Numbers from Lab 1.3, task 1. The 0.21 is the honest surprise: two residents complaining about the same sewer in their own words are not near-duplicates by text. That is correct behaviour for this tool, and the reason a campaign is found as a few groups that the keep rule then flags by size.</p></aside>
+  <div class="callout note mt frag" data-frag="c"><b>Same issue, different words.</b> Jaccard finds copied wording, not the same problem described twice. The campaign is found as several groups, one per template.</div>
+  <aside class="notes"><p>Ask for a value for the first line: near 1, in the middle, or near 0? Press 1: 0.21, the honest surprise. Press 2: the two other lines, for scale. Press 3: what the number measures.</p><p>Two residents complaining about the same sewer in their own words are not near-duplicates by text. That is correct behaviour for this tool, and the reason a campaign is found as a few groups that the keep rule then flags by size. Numbers from Lab 1.3, task 1.</p></aside>
 </section>
 
 <section class="slide" id="minhash" data-lo="LO1">
   <div class="kicker">Fast candidates</div>
-  <h2>MinHash compares 20,000 complaints without comparing every pair</h2>
+  <h2><dfn>MinHash</dfn> finds likely pairs without comparing every pair</h2>
+  <p class="small">All pairs of 20,000 complaints: about 200 million comparisons.</p>
   <div class="flow">
-    <div class="step c-teal"><b>Signature</b>64 minimum hash values per complaint</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Agreement</b>The share of equal positions estimates Jaccard</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Bands</b>16 bands of 4: equal in one band makes a candidate</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Confirm</b>The true Jaccard on candidates only</div>
+    <div class="step c-teal frag" data-frag="a"><b>Signature</b>64 numbers computed from each complaint's shingles</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>Agreement</b>The share of equal positions estimates Jaccard</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>Bands</b>16 bands of 4: equal in one band makes a candidate</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-purple frag" data-frag="c"><b>Confirm</b>The true Jaccard on candidates only</div>
   </div>
-  <p class="small mt">All pairs would be about 200 million comparisons. The bands leave about 102,000 candidates.</p>
-  <aside class="notes"><p>The probability that two signatures agree at one position equals the Jaccard similarity of the sets; that is the whole trick. Bands tune the trade-off: more rows per band means fewer, closer candidates. Sources: Leskovec, Rajaraman and Ullman, Mining of Massive Datasets, chapter 3 (Finding Similar Items). The lab writes it in numpy to see it.</p></aside>
+  <p class="small mt frag" data-frag="c">The bands leave about 102,000 candidates.</p>
+  <aside class="notes"><p>Press 1: replace each long set of shingles by a short signature; two signatures agree at one position with a probability equal to the Jaccard similarity of the sets. That is the whole trick. Press 2: cut the signatures into bands, so that only complaints with one equal band ever meet. Press 3: compute the true Jaccard for those, and read the saving: 200 million to about 102,000.</p><p>Each number is the minimum of a hash over the shingles, hence the name. Bands tune the trade-off: more rows per band means fewer, closer candidates. Sources: Leskovec, Rajaraman and Ullman, Mining of Massive Datasets, chapter 3 (Finding Similar Items). The lab writes it in numpy to see it.</p></aside>
 </section>
 
 <section class="slide" id="blocking" data-lo="LO1">
-  <div class="kicker">Lab 1.3, step 3</div>
-  <h2>Short complaints look alike, so district and date join the rule</h2>
+  <div class="kicker">Two messages, one sentence</div>
+  <h2>Two complaints say "The street lights on Street 12 are off". Is one a copy?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>"The street lights on Street 12 are off" is written by many residents, independently</li>
-      <li><b>Block</b> by district: only complaints from the same district can pair</li>
-      <li><b>Window</b>: confirm a pair only within 21 days</li>
-      <li><b>Threshold</b>: Jaccard of 0.7 or more</li>
+      <li class="frag" data-frag="a">Text alone cannot say: many residents write this independently</li>
+      <li class="frag" data-frag="b"><b><dfn>Blocking</dfn></b>: only complaints from the same district can pair</li>
+      <li class="frag" data-frag="b"><b>Window</b>: confirm a pair only within 21 days</li>
+      <li class="frag" data-frag="b"><b>Threshold</b>: Jaccard of 0.7 or more</li>
     </ul>
-    <table class="t small">
+    <table class="t small frag" data-frag="c">
       <tr><th>Step</th><th class="num">Pairs</th></tr>
       <tr><td>Candidates from the bands</td><td class="num">102,421</td></tr>
       <tr class="hl"><td>Confirmed</td><td class="num">10,976</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>From Lab 1.3. Without blocking and the window, the first version of this lab chained more than 5,000 unrelated complaints into one group: formulaic text is the norm in complaints. The metadata is part of the definition of a duplicate, not a speed trick.</p></aside>
+  <aside class="notes"><p>Take the question in the heading, and ask what else you would need to know. Press 1: the text cannot settle it. Press 2: the rule of the lab adds where and when. Press 3: what the full rule leaves.</p><p>From Lab 1.3. Without blocking and the window, the first version of this lab chained more than 5,000 unrelated complaints into one group: formulaic text is the norm in complaints. District and date are part of the definition of a duplicate, not a speed trick.</p></aside>
 </section>
 
 <section class="slide" id="keep-rule" data-lo="LO1">
-  <div class="kicker">Lab 1.3, step 4</div>
-  <h2>The keep rule removes 998 messages and flags 582 as one campaign</h2>
+  <div class="kicker">The keep rule</div>
+  <h2>Confirmed pairs chain into groups, and the size of the group decides</h2>
   <table class="t">
     <tr><th>Group</th><th>Rule</th><th class="num">Messages</th></tr>
-    <tr><td>Fewer than 20 members</td><td>Keep the earliest; the others are copies</td><td class="num">998 removed</td></tr>
-    <tr class="hl"><td>20 members or more</td><td>Keep all, flag <code>campaign</code></td><td class="num">582 flagged</td></tr>
+    <tr><td>Fewer than 20 members</td><td>Keep the earliest; the others are copies</td><td class="num frag" data-frag="a">998 removed</td></tr>
+    <tr><td>20 members or more</td><td>Keep all, flag <code>campaign</code></td><td class="num frag" data-frag="b">582 flagged</td></tr>
   </table>
-  <p class="small mt-s">All 582 flagged messages are from District D-05, sent in ten days of June, about one sewer on Street 12.</p>
-  <aside class="notes"><p>From Lab 1.3. The campaign carries over to Day 4: a rate per message counts 582 residents; a rate per issue counts one. Neither is wrong; the report says which one it gives.</p></aside>
+  <p class="small mt-s frag" data-frag="b">All 582 are from District D-05, sent in ten days of June, about one sewer on Street 12.</p>
+  <aside class="notes"><p>Read the two rules. Ask for a guess: of 20,000 messages, how many does the first rule remove? Press 1: 998. Press 2: the second rule, and the story behind it, which is the June week that looked odd in Lab 1.1.</p><p>From Lab 1.3. The campaign carries over to Day 4: a rate per message counts 582 residents; a rate per issue counts one. Neither is wrong; the report says which one it gives.</p></aside>
 </section>
 
 <section class="slide" id="threshold-tradeoff" data-lo="LO1">
-  <div class="kicker">What the answer key shows</div>
-  <h2>A threshold trades copies missed against real complaints dropped</h2>
+  <div class="kicker">The threshold, tested</div>
+  <h2>What changes when the threshold goes from 0.6 to 0.8?</h2>
   <table class="t">
     <tr><th class="num">Jaccard threshold</th><th class="num">Messages removed</th><th class="num">Of them, true copies</th><th class="num">True copies found</th></tr>
-    <tr><td class="num">0.6</td><td class="num">1,252</td><td class="num">839</td><td class="num">91%</td></tr>
-    <tr class="hl"><td class="num">0.7</td><td class="num">1,000</td><td class="num">812</td><td class="num">88%</td></tr>
-    <tr><td class="num">0.8</td><td class="num">798</td><td class="num">629</td><td class="num">68%</td></tr>
+    <tr><td class="num">0.6</td><td class="num frag" data-frag="a">1,252</td><td class="num frag" data-frag="a">839</td><td class="num frag" data-frag="a">91%</td></tr>
+    <tr><td class="num">0.7</td><td class="num frag" data-frag="a">1,000</td><td class="num frag" data-frag="a">812</td><td class="num frag" data-frag="a">88%</td></tr>
+    <tr><td class="num">0.8</td><td class="num frag" data-frag="a">798</td><td class="num frag" data-frag="a">629</td><td class="num frag" data-frag="a">68%</td></tr>
   </table>
-  <p class="small mt-s">924 messages are true copies or resubmissions. Synthetic data has an answer key; real data has a sample you read.</p>
-  <aside class="notes"><p>From the generator's answer key, run with the lab's rule at a 21-day window. At 0.7, about four in five removed messages are true copies; the rest are independent complaints worded alike. In real work there is no key: read 50 removed pairs and count how many are true copies. That reading is the evidence for the threshold.</p></aside>
+  <p class="small mt-s frag" data-frag="b">A higher threshold drops fewer real complaints and misses more copies. Synthetic data has an answer key (924 true copies); real data has a sample you read.</p>
+  <aside class="notes"><p>Ask what we gain and what we lose as the threshold rises. Press 1: the table; give the room a moment to compare the last two columns. Press 2: the trade, and where the evidence comes from in real work.</p><p>From the generator's answer key, run with the lab's rule at a 21-day window; 924 messages are true copies or resubmissions. At 0.7, about four in five removed messages are true copies; the rest are independent complaints worded alike. In real work there is no key: read 50 removed pairs and count how many are true copies. That reading is the evidence for the threshold.</p></aside>
 </section>
 
 <section class="slide" id="check-near-dups" data-lo="LO1">
@@ -412,49 +430,49 @@ unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True</code></pre>
 </section>
 
 <section class="slide" id="redact-before" data-lo="LO1">
-  <div class="kicker">Why first</div>
-  <h2>Identifiers come out before any text goes to a model</h2>
+  <div class="kicker">Before any model</div>
+  <h2><dfn data-term="redaction|redact|redacted|redacts">Redaction</dfn>: personal details are masked before text goes to a model</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The Data Classification Policy has four levels: Top Secret, Secret, Restricted, Public</li>
-      <li>The Generative AI Guideline for government asks employees not to enter data classified Restricted or higher into generative AI tools</li>
-      <li>It limits their use, and data analysis with them, to data classified Public</li>
-      <li>Complaints with names and numbers are not Public</li>
+      <li class="frag" data-frag="a">The Generative AI Guideline for Government asks employees not to enter data classified Restricted or higher into these tools, and limits their use to data classified Public</li>
+      <li class="frag" data-frag="b">Complaints with names and numbers are not Public</li>
     </ul>
-    <div class="card c-coral"><h4>At the complaints centre</h4><p class="small mb0">Redacted text is classified again by the data protection officer. Text that stays above Public goes to a locally served model (llama.cpp, Ollama), never to a free hosted one.</p></div>
+    <div class="card c-coral frag" data-frag="c"><h4>At the complaints centre</h4><p class="small mb0">The data protection officer classifies redacted text again. Text that stays above Public goes to a locally served model (llama.cpp, Ollama), never to a free hosted one.</p></div>
   </div>
-  <aside class="notes"><p>Both points are read from the documents: the four levels from the NDMO Data Classification Policy, and section 3.5 and the data-analysis practices of SDAIA's Generative AI Guideline for Government. The labs send only synthetic text to hosted models. The Personal Data Protection Law and its implementing regulations govern the processing itself: name them and leave their reading to the data protection officer. Sources: Data Classification Policy; Generative AI Guideline for Government; Personal Data Protection Law.</p></aside>
+  <aside class="notes"><p>Ask which of the four levels may be typed into a generative AI tool at work. Press 1: what the guideline says. Press 2: where raw complaints stand. Press 3: the centre's rule after redaction.</p><p>Both points are read from the documents: the four levels from the NDMO Data Classification Policy, and section 3.5 and the data-analysis practices of SDAIA's Generative AI Guideline for Government, which limits data analysis with these tools to Public data as well. The labs send only synthetic text to hosted models. The Personal Data Protection Law and its implementing regulations govern the processing itself: name them and leave their reading to the data protection officer. Sources: Data Classification Policy; Generative AI Guideline for Government; Personal Data Protection Law.</p></aside>
 </section>
 
 <section class="slide" id="what-is-there" data-lo="LO1">
   <div class="kicker">The audited sample</div>
   <h2>A person marked 339 personal values in 500 complaints</h2>
-  <div class="bars">
+  <div class="bars frag" data-frag="a">
     <div class="row"><span>Phone numbers</span><div class="bar c-teal" style="--w:100%"></div><span class="val">160</span></div>
     <div class="row"><span>Names</span><div class="bar c-coral" style="--w:76%"></div><span class="val">122</span></div>
     <div class="row"><span>Identity numbers</span><div class="bar c-purple" style="--w:24%"></div><span class="val">38</span></div>
     <div class="row"><span>Emails</span><div class="bar c-amber" style="--w:12%"></div><span class="val">19</span></div>
   </div>
-  <p class="small mt">The marking is the reference. Without it, a redaction can only report what it found, never what it missed.</p>
-  <aside class="notes"><p>From data/redaction_audit.csv in Lab 1.4. In real work the sample is drawn at random from the corpus and marked by two people; 500 is enough to put an interval on the miss rate of the common types, not of rare ones.</p></aside>
+  <p class="small mt frag" data-frag="b">The marking is the reference. Without it, a redaction can only report what it found, never what it missed.</p>
+  <aside class="notes"><p>Ask which kind of personal detail the room expects to find most often in a complaint. Press 1: the four kinds and their counts. Press 2: why a person had to mark them.</p><p>From data/redaction_audit.csv in Lab 1.4. In real work the sample is drawn at random from the corpus and marked by two people; 500 is enough to put an interval on the miss rate of the common types, not of rare ones.</p></aside>
 </section>
 
 <section class="slide" id="naive-pattern" data-lo="LO1">
-  <div class="kicker">Lab 1.4, step 1</div>
-  <h2>"05 and eight digits" misses four phone numbers in five</h2>
+  <div class="kicker">A first pattern</div>
+  <h2>How many phone numbers does "05 and eight digits" miss?</h2>
+  <p class="small">A pattern (a regular expression) describes the shape of a text: <code>05\d{8}</code></p>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">80.6%</div><div class="lbl">of marked phone numbers missed by <code>05\d{8}</code></div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">80.6%</div><div class="lbl">of marked phone numbers missed</div></div>
     <ul class="bullets">
-      <li><span class="ar">٠٥٥ ٩٥٠ ٨٤١٤</span>: Arabic-Indic digits, with spaces</li>
-      <li><code>+966 59 158 0751</code>: international form</li>
-      <li><code>059-386-9528</code>: dashes</li>
+      <li class="frag" data-frag="b"><span class="ar">٠٥٥ ٩٥٠ ٨٤١٤</span>: Arabic-Indic digits, with spaces</li>
+      <li class="frag" data-frag="b"><code>+966 59 158 0751</code>: international form</li>
+      <li class="frag" data-frag="b"><code>059-386-9528</code>: dashes</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 1.4, step 1. The five numbers it printed show the three reasons: digit system, country code, separators. Ask the room to guess the miss rate before revealing it; most guess under 20%.</p></aside>
+  <aside class="notes"><p>Ask for a guess; most say under 20%. Press 1: four in five. Ask how people write a phone number so that this pattern fails. Press 2: three real reasons: digit system, country code, separators. From Lab 1.4, step 1, which prints five of the missed numbers.</p></aside>
 </section>
 
 <section class="slide" id="one-pattern" data-lo="LO1">
-  <div class="kicker">Lab 1.4, step 2</div>
+  <div class="kicker">A better pattern</div>
   <h2>One pattern covers both digit systems, the country code and the separators</h2>
   <pre class="code" data-file="redact.py"><code class="language-python">D = "[0-9٠-٩]"
 PHONE = rf"(?:\+?(?:966|٩٦٦)[\s\-]?|[0٠])?[5٥]{D}(?:[\s\-]?{D}){{7}}(?!{D})"
@@ -462,59 +480,59 @@ ID    = rf"(?&lt;!{D})[12١٢]{D}{{9}}(?!{D})"
 EMAIL = r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"</code></pre>
   <ul class="bullets mt">
     <li>The digit class keeps the citizen's text as written: no translation before masking</li>
-    <li>Phones first, then emails, then identity numbers</li>
+    <li class="frag">Phones first, then emails, then identity numbers</li>
   </ul>
-  <aside class="notes"><p>Walk the phone pattern left to right: optional country code or leading zero, a 5, then eight more digits with optional separators, and nothing digit-like after. Order matters: an email's local part can hold digits, and a phone in 966 form must not be half-masked by the identity pattern.</p></aside>
+  <aside class="notes"><p>Walk the phone pattern left to right: optional country code or leading zero, a 5, then eight more digits with optional separators, and nothing digit-like after. Ask whether it matters which pattern runs first. Press 1: it does. A phone in 966 form must not be half-masked by the identity pattern, and an email's local part can hold digits.</p></aside>
 </section>
 
 <section class="slide" id="names-cues" data-lo="LO1">
-  <div class="kicker">Lab 1.4, step 4</div>
-  <h2>Names have no shape, so the pattern looks for the words that introduce them</h2>
+  <div class="kicker">Names</div>
+  <h2>A name has no fixed shape. How can a pattern find one?</h2>
   <table class="t small">
-    <tr><th>Cue</th><th>Example after masking</th></tr>
-    <tr><td>اسمي</td><td><span class="ar">اسمي [NAME]، جوالي [PHONE]</span></td></tr>
-    <tr><td>معك, انا</td><td><span class="ar">معك [NAME].</span></td></tr>
-    <tr><td>My name is, Regards,</td><td>My name is [NAME]. Call me on [PHONE].</td></tr>
-    <tr><td><em>No cue</em></td><td><em>Fulanv Al-Fulansi, phone [PHONE]</em></td></tr>
+    <tr><th class="frag" data-frag="a">Cue word</th><th class="frag" data-frag="a">Example after masking</th></tr>
+    <tr><td class="frag" data-frag="a">اسمي</td><td class="frag" data-frag="a"><span class="ar">اسمي [NAME]، جوالي [PHONE]</span></td></tr>
+    <tr><td class="frag" data-frag="a">معك, انا</td><td class="frag" data-frag="a"><span class="ar">معك [NAME].</span></td></tr>
+    <tr><td class="frag" data-frag="a">My name is, Regards,</td><td class="frag" data-frag="a">My name is [NAME]. Call me on [PHONE].</td></tr>
+    <tr><td class="frag" data-frag="b"><em>No cue</em></td><td class="frag" data-frag="b"><em>Fulanv Al-Fulansi, phone [PHONE]</em></td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> A name written with no cue word passes untouched. Patterns reach their limit here.</div>
-  <aside class="notes"><p>The last row is from the stretch of Lab 1.4. Options beyond patterns: a list of common names (cheap, misses rare names, masks words that are also names), a named-entity model (better, needs its own evaluation on Gulf text), a person for high-risk releases. Each has a miss rate to measure the same way.</p></aside>
+  <div class="callout warn mt frag" data-frag="b"><b>What goes wrong.</b> A name written with no cue word passes untouched. Patterns reach their limit here.</div>
+  <aside class="notes"><p>Ask the heading. Press 1: by the words that introduce it; the rule masks the two words after the cue. Ask which names still get through. Press 2: the ones nobody introduces.</p><p>The last row is from the stretch of Lab 1.4. Options beyond patterns: a list of common names (cheap, misses rare names, masks words that are also names), a named-entity model (better, needs its own evaluation on Gulf text), a person for high-risk releases. Each has misses to measure the same way.</p></aside>
 </section>
 
 <section class="slide" id="miss-rate" data-lo="LO1">
-  <div class="kicker">Lab 1.4, step 5</div>
-  <h2>The redaction misses 7.7% of personal values, all of them names</h2>
+  <div class="kicker">What is left</div>
+  <h2>The <dfn>miss rate</dfn> is the share of marked values that are still readable</h2>
   <div class="cols cols-2">
     <table class="t">
       <tr><th>Type</th><th class="num">Missed</th></tr>
-      <tr><td>Phone numbers</td><td class="num">0 of 160</td></tr>
-      <tr><td>Identity numbers</td><td class="num">0 of 38</td></tr>
-      <tr><td>Emails</td><td class="num">0 of 19</td></tr>
-      <tr class="hl"><td>Names</td><td class="num">26 of 122 (21.3%)</td></tr>
+      <tr><td>Phone numbers</td><td class="num frag" data-frag="a">0 of 160</td></tr>
+      <tr><td>Identity numbers</td><td class="num frag" data-frag="a">0 of 38</td></tr>
+      <tr><td>Emails</td><td class="num frag" data-frag="a">0 of 19</td></tr>
+      <tr><td>Names</td><td class="num frag" data-frag="a">26 of 122 (21.3%)</td></tr>
     </table>
     <ul class="bullets">
-      <li>Arabic-script complaints: 5.7% missed</li>
-      <li>English complaints: 15.1% missed</li>
-      <li>The interval on 26 of 122 runs from about 15% to 29%</li>
+      <li class="frag" data-frag="b">All types together: 7.7% missed</li>
+      <li class="frag" data-frag="b">Arabic-script complaints 5.7%, English 15.1%</li>
+      <li class="frag" data-frag="c">The interval on 26 of 122 runs from about 15% to 29%</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 1.4. The language gap is the first of the week: English names are more often written without a cue ("Name, phone"), and so are bare names at the end of Arabic complaints. The interval is a Wilson 95% interval computed by hand for this slide. The Wilson interval is taught in DS-309; it is used for a proportion because it stays inside 0 to 1 and keeps close to its 95% coverage with small counts, where the plus-or-minus formula does not. The miss rate and its interval go into the profile report: that is the LO1 evidence.</p></aside>
+  <aside class="notes"><p>The room knows that names are the weak point. Ask how many names in a hundred stay readable. Press 1: about one in five, and nothing else leaks. Press 2: the overall rate hides this, and the two languages differ. Press 3: the sample is small, so the rate has a range.</p><p>From Lab 1.4. The language gap is the first of the week: English names are more often written without a cue ("Name, phone"), and so are bare names at the end of Arabic complaints. The interval is a Wilson 95% interval computed by hand for this slide; it suits a proportion because it stays inside 0 to 1 and keeps close to its 95% coverage with small counts, where the plus-or-minus formula does not (depth is in DS-309). The miss rate and its interval go into the profile report, the evidence of the first outcome.</p></aside>
 </section>
 
 <section class="slide" id="zero-matches" data-lo="LO1">
   <div class="kicker">The rule of the session</div>
   <h2>Zero matches is a statement about the pattern, not about the text</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Sample</b>Draw complaints at random</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Mark</b>A person marks every personal value</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Redact</b>Run the script on the sample</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Count misses</b>By type and language, with an interval</div>
+    <div class="step c-teal frag" data-frag="a"><b>Sample</b>Draw complaints at random</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>Mark</b>A person marks every personal value</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>Redact</b>Run the script on the sample</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-purple frag" data-frag="b"><b>Count misses</b>By type and language, with an interval</div>
   </div>
-  <p class="small mt">The profile report carries the miss rate next to the profile: <code>artifacts/day1/profile_report.md</code>.</p>
-  <aside class="notes"><p>This is the measurement idea of the whole course applied to cleaning: a tool's output is compared with a human reference on a sample. Tomorrow the same idea is applied to labels.</p></aside>
+  <p class="small mt frag" data-frag="b">The profile report carries the miss rate next to the profile.</p>
+  <aside class="notes"><p>Read the heading: a script that finds nothing has not shown that nothing is there. Then put the session together as one method. Press 1: a random sample, marked by a person. Press 2: run the script on it, count what is left, and put the rate in the report (artifacts/day1/profile_report.md).</p><p>This is the measurement idea of the whole course applied to cleaning: a tool's output is compared with a human reference on a sample. Tomorrow the same idea is applied to labels.</p></aside>
 </section>
 
 <section class="slide" id="check-redaction" data-lo="LO1">
@@ -541,11 +559,11 @@ EMAIL = r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"</code></pre>
   <div class="kicker">Day 1 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Profile first</h4><p class="small mb0">Language from the text, not the form; copies counted; the profile saved as a file.</p></div>
-    <div class="card c-coral"><h4>Rules are decisions</h4><p class="small mb0">Each normalisation layer and each keep rule has a name, a number and a reason. The raw text stays.</p></div>
-    <div class="card c-purple"><h4>Measure misses</h4><p class="small mb0">A redaction is reported with its miss rate on a human-marked sample, by type and language.</p></div>
+    <div class="card c-teal frag"><h4>Profile first</h4><p class="small mb0">Language from the text, not the form; copies counted; the profile saved as a file.</p></div>
+    <div class="card c-coral frag"><h4>Rules are decisions</h4><p class="small mb0">Each normalisation layer and each keep rule has a name, a number and a reason. The raw text stays.</p></div>
+    <div class="card c-purple frag"><h4>Measure misses</h4><p class="small mb0">A redaction is reported with its miss rate on a human-marked sample, by type and language.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table to name the number from today they would put in front of the centre director first. The usual answer is the name miss rate; the campaign is the runner-up.</p></aside>
+  <aside class="notes"><p>Ask each table for the number from today they would put in front of the centre director first. The usual answer is the name miss rate; the campaign is the runner-up. Then three presses, one for each session's lesson. Press 1: profile. Press 2: rules. Press 3: misses.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
