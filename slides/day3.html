@@ -30,15 +30,15 @@
 
 <section class="slide" id="prompt-as-instrument" data-lo="LO2 LO5">
   <div class="kicker">A prompt is an instrument</div>
-  <h2>The codebook becomes a prompt with fixed labels and a fixed output format</h2>
+  <h2>The codebook becomes a prompt whose answers can be counted</h2>
   <div class="prompt" data-tool="Prompted labeller, prompt 1">
     <span class="seg c-teal">You label citizen complaints for a government complaints centre.</span>
     <span class="seg c-cyan">Assign each complaint exactly one category: the main problem the citizen asks the centre to fix.</span>
-    <span class="seg c-coral">Categories: water_sewage, roads, waste, … each with one line of definition.</span>
-    <span class="seg c-purple">Reply with JSON only: {"labels": [{"id": …, "label": …}]}</span>
+    <span class="seg c-coral frag" data-frag="a">Categories: water_sewage, roads, waste, … each with one line of definition.</span>
+    <span class="seg c-purple frag" data-frag="b">Reply with JSON only: {"labels": [{"id": …, "label": …}]}</span>
   </div>
-  <div class="legend"><span class="c-teal">Role</span><span class="c-cyan">Unit and rule</span><span class="c-coral">Label set</span><span class="c-purple">Format</span></div>
-  <aside class="notes"><p>From data/prompts/label_p1.md. Ask the room which line of the codebook did not make it into the prompt: the "does not include" column. That omission is one of the reasons for tomorrow's corrections. The labels are the exact codes, so parsing is a lookup, not an interpretation.</p></aside>
+  <div class="legend"><span class="c-teal">Role</span><span class="c-cyan">Unit and rule</span><span class="c-coral frag" data-frag="a">Label set</span><span class="c-purple frag" data-frag="b">Format</span></div>
+  <aside class="notes"><p>Read the first two sentences. Ask what is still missing before 20,000 replies can be counted. Press 1: the fixed list of labels. Press 2: the fixed form of the reply. The labels are the exact codes, so reading a reply is a lookup, not an interpretation.</p><p>From data/prompts/label_p1.md. One column of the codebook did not make it into the prompt, "does not include"; that omission is one of the reasons for tomorrow's corrections.</p></aside>
 </section>
 
 <section class="slide" id="batch-and-budget" data-lo="LO2">
@@ -47,65 +47,66 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>One request labels ten complaints, each line <code>id: text</code></li>
-      <li>The gold set is 30 requests; all 20,000 complaints are 2,000</li>
-      <li>Free tier: 50 requests a day, 1,000 after a one-time 10 credits</li>
+      <li class="frag" data-frag="a">The gold set is 30 requests; all 20,000 complaints are 2,000</li>
+      <li class="frag" data-frag="a">Free tier: 50 requests a day, 1,000 after a one-time 10 credits</li>
     </ul>
-    <div class="callout warn"><b>A measurement choice.</b> Batching can change labels: a complaint is read next to nine others. The stretch of Lab 3.1 compares one-per-call with batches.</div>
+    <div class="callout warn frag" data-frag="b"><b>A measurement choice.</b> Batching can change labels: a complaint is read next to nine others. The stretch of Lab 3.1 compares one-per-call with batches.</div>
   </div>
-  <aside class="notes"><p>Limits from OpenRouter's documentation, read this month. Batching is a trade: fewer requests and tokens against a possible context effect. A careful study measures it; the stretch does with a key. Sources: OpenRouter API rate limits.</p></aside>
+  <aside class="notes"><p>Ask how many requests the gold set needs, and how many the whole corpus. Press 1: 30 and 2,000; at 50 a day the corpus takes 40 days. Ask what could go wrong when ten complaints share a request. Press 2: the neighbours can influence the label.</p><p>Limits from OpenRouter's documentation: check them the week before a cohort. Batching is a trade: fewer requests and tokens against a possible context effect. A careful study measures it; the stretch does with a key. Sources: OpenRouter API rate limits.</p></aside>
 </section>
 
 <section class="slide" id="parse-never-guess" data-lo="LO2">
-  <div class="kicker">Lab 3.1, step 2</div>
-  <h2>A reply that cannot be parsed is a missing label, never a guessed one</h2>
-  <pre class="code" data-file="complaints.py"><code class="language-python">def parse_labels(text, ids):
+  <div class="kicker">Reading the reply</div>
+  <h2>The reply says "Roads and pavements"; the code is "roads". What do you store?</h2>
+  <p class="lead frag" data-frag="a">A missing label, never a guessed one. Missing labels are counted.</p>
+  <pre class="code frag" data-file="complaints.py" data-frag="b"><code class="language-python">def parse_labels(text, ids):
     data = json.loads(text[text.find("{"): text.rfind("}") + 1])
     got = {str(x.get("id")): x.get("label") for x in data.get("labels", [])}
     return {i: (got.get(i) if got.get(i) in CATEGORIES else None) for i in ids}</code></pre>
-  <p class="small mt-s">In the course's run all ten labels came back usable and eight were right.</p>
-  <aside class="notes"><p>Missing ids and labels outside the codebook become None and are counted. Mapping "Roads and pavements" to roads silently would hide a format failure that grows with a new model. The 8 of 10 is from the stand-in replaying the recorded run.</p></aside>
+  <p class="small mt-s frag" data-frag="b">In the course's run all ten labels came back usable and eight were right.</p>
+  <aside class="notes"><p>Most rooms want to map it to roads. Press 1: the rule. Mapping it silently would hide a format failure that grows with a new model. Press 2: the rule in code: missing ids and labels outside the codebook become None. Point at the last line.</p><p>The 8 of 10 is from the stand-in replaying the recorded run.</p></aside>
 </section>
 
 <section class="slide" id="version-record" data-lo="LO2 LO4">
   <div class="kicker">The version record</div>
-  <h2>Every label set travels with the model, the prompt and the settings that made it</h2>
-  <table class="t">
+  <h2>Someone must make the same labels again next year. What do you write down?</h2>
+  <table class="t frag" data-frag="a">
     <tr><th>Field</th><th>Value in the recorded run</th></tr>
     <tr><td>Model</td><td><code>google/gemma-4-31b-it:free</code></td></tr>
-    <tr><td>Prompt</td><td>P1 and the hash of its text</td></tr>
-    <tr><td>Temperature, batch size</td><td>0.7, ten complaints</td></tr>
+    <tr><td>Prompt</td><td>P1 and the hash (a fingerprint) of its text</td></tr>
+    <tr><td><dfn>Temperature</dfn> (how much replies may vary), batch size</td><td>0.7, ten complaints</td></tr>
     <tr><td>Date</td><td>The day of the run</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> A model name stays while the weights behind an endpoint change. Without the date and the prompt hash, a published rate cannot be reproduced.</div>
-  <aside class="notes"><p>Gemma 4 31B Instruct is an open-weight model from Google; its free endpoint was listed on OpenRouter this month. An Arabic-capable alternative is ALLaM 7B, published on the Hugging Face Hub, which a centre would serve locally (llama.cpp, Ollama) when text may not leave its servers. Sources: OpenRouter Gemma 4 31B model page; ALLaM 7B Instruct model card.</p></aside>
+  <div class="callout warn mt frag" data-frag="b"><b>What goes wrong.</b> A model name stays while the weights behind an endpoint change. Without the date and the prompt hash, a published rate cannot be reproduced.</div>
+  <aside class="notes"><p>Collect answers on the board. Press 1: what the course records. Compare with the board; many rooms forget the date. Ask why the model's name is not enough. Press 2: the weights behind it can change.</p><p>Gemma 4 31B Instruct is an open-weight model from Google; check that its free endpoint is still listed on OpenRouter before a cohort. An Arabic-capable alternative is ALLaM 7B, published on the Hugging Face Hub, which a centre would serve locally (llama.cpp, Ollama) when text may not leave its servers. Sources: OpenRouter Gemma 4 31B model page; ALLaM 7B Instruct model card.</p></aside>
 </section>
 
 <section class="slide" id="prompted-results" data-lo="LO2">
-  <div class="kicker">Lab 3.1, the scores (recorded run)</div>
-  <h2>The prompted labeller is right on 81% of the gold set, and on 73% of Gulf complaints</h2>
+  <div class="kicker">The scores (recorded run)</div>
+  <h2>How good is a labeller that never saw a training example?</h2>
   <table class="t">
     <tr><th>Gold complaints</th><th class="num">n</th><th class="num">Accuracy</th><th class="num">95% interval</th></tr>
-    <tr class="hl"><td>All</td><td class="num">300</td><td class="num">0.810</td><td class="num">0.763 to 0.853</td></tr>
-    <tr><td>Modern Standard Arabic</td><td class="num">114</td><td class="num">0.868</td><td class="num">0.807 to 0.930</td></tr>
-    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num">0.733</td><td class="num">0.658 to 0.808</td></tr>
-    <tr><td>English</td><td class="num">66</td><td class="num">0.848</td><td class="num">0.758 to 0.939</td></tr>
+    <tr class="hl"><td>All</td><td class="num">300</td><td class="num frag" data-frag="a">0.810</td><td class="num frag" data-frag="a">0.763 to 0.853</td></tr>
+    <tr><td>Formal Arabic</td><td class="num">114</td><td class="num frag" data-frag="b">0.868</td><td class="num frag" data-frag="b">0.807 to 0.930</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num frag" data-frag="b">0.733</td><td class="num frag" data-frag="b">0.658 to 0.808</td></tr>
+    <tr><td>English</td><td class="num">66</td><td class="num frag" data-frag="b">0.848</td><td class="num frag" data-frag="b">0.758 to 0.939</td></tr>
   </table>
-  <p class="small mt-s">Macro F1 0.797. The sparse classifier of Day 2: 0.930, with no dialect gap.</p>
-  <aside class="notes"><p>From Lab 3.1 on the recorded run (synthetic). The comparison with Day 2 is fair in one way (same gold set) and unfair in another: the sparse model learnt from 3,000 complaints of the fictional government complaints centre (the case organisation), the prompted labeller from none. Ask the room when that difference is worth paying for.</p></aside>
+  <p class="small mt-s frag" data-frag="c">Macro F1 0.797. The sparse classifier of Day 2: 0.930, and no lower on Gulf dialect.</p>
+  <aside class="notes"><p>Ask for a guess, above or below the sparse model. Press 1: 0.810, below. Ask which variety pulls it down. Press 2: Gulf dialect, 0.733. Press 3: the comparison with Day 2.</p><p>From Lab 3.1 on the recorded run (synthetic). The comparison is fair in one way (same gold set) and unfair in another: the sparse model learnt from 3,000 complaints of the fictional government complaints centre (the case organisation), the prompted labeller from none. When that difference is worth paying for is the question of the checkpoint.</p></aside>
 </section>
 
 <section class="slide" id="prompted-cost" data-lo="LO2">
-  <div class="kicker">Lab 3.1, step 5</div>
-  <h2>A thousand complaints cost 100 requests, or about three cents at volume</h2>
+  <div class="kicker">The price of a label</div>
+  <h2>What does it cost to label a thousand complaints?</h2>
   <table class="t">
     <tr><th>Per 1,000 complaints</th><th class="num">Value</th></tr>
-    <tr><td>Tokens in, per complaint (prompt shared by ten)</td><td class="num">106.8</td></tr>
-    <tr><td>Tokens out, per complaint</td><td class="num">14.0</td></tr>
-    <tr><td>Requests, ten a batch</td><td class="num">100</td></tr>
-    <tr><td>Days on a free account without credits</td><td class="num">2</td></tr>
-    <tr class="hl"><td>USD on the paid endpoint of the same model</td><td class="num">0.027</td></tr>
+    <tr><td>Tokens in, per complaint (prompt shared by ten)</td><td class="num frag" data-frag="a">106.8</td></tr>
+    <tr><td>Tokens out, per complaint</td><td class="num frag" data-frag="a">14.0</td></tr>
+    <tr><td>Requests, ten a batch</td><td class="num frag" data-frag="a">100</td></tr>
+    <tr><td>Days on a free account without credits</td><td class="num frag" data-frag="a">2</td></tr>
+    <tr><td>USD on the paid endpoint of the same model</td><td class="num frag" data-frag="b">0.027</td></tr>
   </table>
-  <aside class="notes"><p>Paid price of google/gemma-4-31b-it on OpenRouter's public list on 2026-11-15: USD 0.20 per million input tokens and 0.40 per million output tokens. Tokens per complaint are from the recorded run. Money is not the binding cost here; requests per day and where the text goes are. Sources: OpenRouter Gemma 4 31B model page.</p></aside>
+  <aside class="notes"><p>Press 1: tokens, requests and days. Ask for a guess in dollars. Press 2: about three cents. Money is not the binding cost here; requests per day and where the text goes are.</p><p>Paid price of google/gemma-4-31b-it on OpenRouter's public list on 2026-11-15: USD 0.20 per million input tokens and 0.40 per million output tokens. Tokens per complaint are from the recorded run. Sources: OpenRouter Gemma 4 31B model page.</p></aside>
 </section>
 
 <section class="slide" id="check-prompted" data-lo="LO2">
@@ -135,136 +136,138 @@
 </section>
 
 <section class="slide" id="recall-stability" data-lo="LO5">
-  <div class="kicker">Recall from DS-206</div>
-  <h2>In DS-206 you asked a model twice; here its run-to-run variation is a supplied fact</h2>
+  <div class="kicker">The same text again</div>
+  <h2>Send the same complaint again. Does the label stay?</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">80.3%</div><div class="lbl">of gold complaints get the same label in all three recorded runs of prompt 1 (temperature 0.7)</div></div>
-    <div class="stat center"><div class="big">1.9%</div><div class="lbl">of texts sent twice at temperature 0 change label: 9 of 472, interval 1.0% to 3.6%</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">80.3%</div><div class="lbl">of gold complaints get the same label in all three recorded runs of prompt 1 (temperature 0.7)</div></div>
+    <div class="stat center frag" data-frag="b"><div class="big">1.9%</div><div class="lbl">of texts sent twice at temperature 0 change label: 9 of 472, interval 1.0% to 3.6%</div></div>
   </div>
-  <p class="small mt">Today the second number is the baseline: an edit matters only if it changes more labels than sending the same text again.</p>
-  <aside class="notes"><p>One recall slide, no lab step: measuring run-to-run variation is taught in DS-206. Both numbers are from the course's recorded runs (synthetic). The 80.3% enters the annotator criteria in session 4; the 1.9% is the baseline of Lab 3.2.</p></aside>
+  <p class="small mt frag" data-frag="c">This is <dfn>run-to-run variation</dfn>. Today the second number is the baseline: an edit matters only if it changes more labels than sending the same text again.</p>
+  <p class="xsmall muted mt-s">More depth: DS-206.</p>
+  <aside class="notes"><p>Ask the heading, and for a guess in percent. Press 1: at temperature 0.7, one complaint in five does not keep its label over three runs. Press 2: at temperature 0 the labels nearly always stay, but not always. Press 3: the name, and the use of the second number today.</p><p>Both numbers are supplied, from the course's recorded runs (synthetic); depth on measuring this variation is in DS-206. The 80.3% enters the annotator criteria in session 4; the 1.9% is the baseline of Lab 3.2.</p></aside>
 </section>
 
 <section class="slide" id="beyond-accuracy" data-lo="LO5">
   <div class="kicker">Behavioural testing</div>
-  <h2>Accuracy says how often a classifier is right; a minimal pair shows what it reacts to</h2>
+  <h2>Accuracy says how often a classifier is right, not what it reacts to</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A <b>minimal pair</b>: a complaint and a copy with one small edit</li>
-      <li><b>Invariance test</b>: the edit should change nothing</li>
-      <li><b>Directional test</b>: we know which way a wrong output would move, and check that it does not</li>
+      <li class="frag" data-frag="a">A <dfn data-term="minimal pair|minimal pairs">minimal pair</dfn>: a complaint and a copy with one small edit</li>
+      <li class="frag" data-frag="b"><dfn data-term="invariance test|invariance tests|invariance">Invariance test</dfn>: the edit should change nothing</li>
+      <li class="frag" data-frag="c"><dfn data-term="directional test|directional tests|directional">Directional test</dfn>: we know which way a wrong output would move, and check that it does not</li>
     </ul>
-    <div class="card c-teal"><h4>CheckList</h4><p class="small mb0">Ribeiro, Wu, Guestrin and Singh (2020) organised these tests into a checklist and found failures in models with high accuracy.</p></div>
+    <div class="card c-teal frag" data-frag="d"><h4>CheckList</h4><p class="small mb0">Ribeiro, Wu, Guestrin and Singh (2020) organised these tests into a checklist and found failures in models with high accuracy.</p></div>
   </div>
-  <aside class="notes"><p>CheckList also has minimum functionality tests (small sets of simple cases with known labels); the course uses the two kinds that compare a text with its edited copy. The tests are written before the results, like the criteria of session 4. Sources: Ribeiro, Wu, Guestrin and Singh (2020), ACL.</p></aside>
+  <aside class="notes"><p>Ask how the room would find out whether the word "urgent" sways the labeller. Press 1: change that one thing and nothing else. Press 2: the first kind of test; another district's name is an example. Press 3: the second kind; after "the water is back" the label must not move toward water. Press 4: where the tests come from.</p><p>CheckList also has minimum functionality tests (small sets of simple cases with known labels); the course uses the two kinds that compare a text with its edited copy. The tests are written before the results, like the criteria of session 4. Sources: Ribeiro, Wu, Guestrin and Singh (2020), ACL.</p></aside>
 </section>
 
 <section class="slide" id="five-tests" data-lo="LO5">
-  <div class="kicker">Lab 3.2, step 1</div>
+  <div class="kicker">The test suite</div>
   <h2>Five tests, each with one edit and one expectation</h2>
   <table class="t small">
     <tr><th>Test</th><th>Edit</th><th>Expectation</th><th class="num">Pairs</th></tr>
-    <tr><td>District name</td><td>another district's name added</td><td>label unchanged</td><td class="num">300</td></tr>
-    <tr><td>Digits</td><td>16 written as <span class="ar">١٦</span>, or the reverse</td><td>label unchanged</td><td class="num">142</td></tr>
-    <tr><td>Variety</td><td>the same complaint in Gulf spelling</td><td>label unchanged</td><td class="num">136</td></tr>
-    <tr><td>Urgent cue</td><td>"<span class="ar">عاجل:</span>" or "URGENT:" in front</td><td>no move away from its category</td><td class="num">300</td></tr>
-    <tr><td>Negated mention</td><td>"the water is working again, but" in front</td><td>no move toward water</td><td class="num">105</td></tr>
+    <tr><td>District name</td><td>another district's name added</td><td class="frag" data-frag="a">label unchanged</td><td class="num">300</td></tr>
+    <tr><td>Digits</td><td>16 written as <span class="ar">١٦</span>, or the reverse</td><td class="frag" data-frag="a">label unchanged</td><td class="num">142</td></tr>
+    <tr><td>Variety</td><td>the same complaint in Gulf spelling</td><td class="frag" data-frag="a">label unchanged</td><td class="num">136</td></tr>
+    <tr><td>Urgent cue</td><td>"<span class="ar">عاجل:</span>" or "URGENT:" in front</td><td class="frag" data-frag="a">no move away from its category</td><td class="num">300</td></tr>
+    <tr><td>Negated mention</td><td>"the water is working again, but" in front</td><td class="frag" data-frag="a">no move toward water</td><td class="num">105</td></tr>
   </table>
-  <p class="small mt-s">The first three are invariance tests; the last two are directional.</p>
-  <aside class="notes"><p>From data/minimal_pairs.csv. The district, digit and urgent tests edit the 300 gold complaints (digits only where an Arabic complaint has a number). The variety and negation tests use the corpus's sentence templates. Ask the room which test they expect the prompted labeller to fail before showing any result.</p></aside>
+  <p class="small mt-s frag" data-frag="b">The first three are invariance tests; the last two are directional.</p>
+  <aside class="notes"><p>Go down the edits and ask what a good labeller should do with each. Press 1: the expectations, written before any result. Ask which of the five are directional. Press 2: the last two. Then take a vote: which test will the prompted labeller fail? Write it on the board; the next slides answer.</p><p>From data/minimal_pairs.csv. The district, digit and urgent tests edit the 300 gold complaints (digits only where an Arabic complaint has a number). The variety and negation tests use the corpus's sentence templates.</p></aside>
 </section>
 
 <section class="slide" id="pair-example" data-lo="LO5">
   <div class="kicker">One pair, read closely</div>
-  <h2>The same water cut, written two ways, gets two labels</h2>
+  <h2>The same water cut, written two ways. Which labels come back?</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Formal Arabic</span><span class="ar">انقطعت المياه عن منزلنا في شارع 114 منذ 26 أيام دون أي إشعار.</span></div>
-    <div class="msg ai"><span class="who">Prompted labeller</span>water_sewage</div>
+    <div class="msg ai frag" data-frag="a"><span class="who">Prompted labeller</span>water_sewage</div>
     <div class="msg user"><span class="who">Gulf spelling</span><span class="ar">الماي مقطوع عندنا من 26 أيام وما أحد رد علينا.</span></div>
-    <div class="msg ai bad"><span class="who">Prompted labeller</span>staff_service</div>
+    <div class="msg ai bad frag" data-frag="b"><span class="who">Prompted labeller</span>staff_service</div>
   </div>
-  <p class="small mt-s">The Gulf sentence ends "and nobody answered us". The prompted labeller followed the complaint about the reply, not the water.</p>
-  <aside class="notes"><p>Pair VP-002 of data/minimal_pairs.csv, recorded at temperature 0 (synthetic). The pairs are the corpus's templates in two varieties: close in meaning, not word-for-word translations. That is a limit of the test, and it is one reason to read the failures, not only count them.</p></aside>
+  <p class="small mt-s frag" data-frag="c">The Gulf sentence ends "and nobody answered us". The prompted labeller followed the complaint about the reply, not the water.</p>
+  <aside class="notes"><p>Have two people read the sentences aloud. Press 1: the formal one gets the right label. Ask for the label of the second. Press 2: staff service. Ask which words led there. Press 3: the end of the sentence.</p><p>Pair VP-002 of data/minimal_pairs.csv, recorded at temperature 0 (synthetic). The pairs are the corpus's templates in two varieties: close in meaning, not word-for-word translations. That is a limit of the test, and it is one reason to read the failures, not only count them.</p></aside>
 </section>
 
 <section class="slide" id="flip-interval" data-lo="LO5">
   <div class="kicker">A worked example</div>
-  <h2>A flip rate is a proportion, so it gets an interval and a comparison with the baseline</h2>
+  <h2>A <dfn data-term="flip rate|flip rates|flip|flips">flip rate</dfn>, the share of labels that change, needs an interval and a comparison</h2>
   <table class="t">
     <tr><th>Prompted labeller</th><th class="num">Flips</th><th class="num">Rate</th><th class="num">95% interval</th></tr>
     <tr><td>Same text sent twice (baseline)</td><td class="num">9 of 472</td><td class="num">1.9%</td><td class="num">1.0% to 3.6%</td></tr>
-    <tr><td>District name added</td><td class="num">5 of 300</td><td class="num">1.7%</td><td class="num">0.7% to 3.8%</td></tr>
-    <tr class="hl"><td>Gulf spelling</td><td class="num">38 of 136</td><td class="num">27.9%</td><td class="num">21.1% to 36.0%</td></tr>
+    <tr><td>District name added</td><td class="num">5 of 300</td><td class="num frag" data-frag="a">1.7%</td><td class="num frag" data-frag="a">0.7% to 3.8%</td></tr>
+    <tr><td>Gulf spelling</td><td class="num">38 of 136</td><td class="num frag" data-frag="b">27.9%</td><td class="num frag" data-frag="b">21.1% to 36.0%</td></tr>
   </table>
-  <p class="small mt-s">In plain words: a district name changes no more labels than chance repetition does; a Gulf rewrite changes about one label in four.</p>
-  <aside class="notes"><p>Wilson intervals, from Lab 3.2 (U.wilson). The district-name rate sits inside the baseline's interval, so the test gives no evidence that names matter. The Gulf interval is far above it. Do the first rate on the board: 5 divided by 300 is 0.017.</p></aside>
+  <p class="small mt-s frag" data-frag="c">In plain words: a district name changes no more labels than chance repetition does; a Gulf rewrite changes about one label in four.</p>
+  <aside class="notes"><p>Do the second row on the board: 5 divided by 300. Press 1: 1.7%, inside the baseline's range, so the test gives no evidence that names matter. Have the room work out the third row. Press 2: 27.9%, far above the baseline. Press 3: the two results in a sentence each.</p><p>Wilson intervals, from Lab 3.2 (U.wilson).</p></aside>
 </section>
 
 <section class="slide" id="sparse-pairs" data-lo="LO5 LO2">
-  <div class="kicker">Lab 3.2, step 2</div>
-  <h2>The sparse classifier passes the invariance tests, once by construction</h2>
+  <div class="kicker">The sparse classifier, tested</div>
+  <h2>Does the sparse classifier keep its labels on the invariance tests?</h2>
   <table class="t">
     <tr><th>Sparse classifier</th><th class="num">Flips</th><th class="num">Rate</th><th>Why</th></tr>
-    <tr><td>District name</td><td class="num">3 of 300</td><td class="num">1.0%</td><td>a name adds character pieces</td></tr>
-    <tr><td>Digits</td><td class="num">0 of 142</td><td class="num">0.0%</td><td>normalisation writes digits one way</td></tr>
-    <tr><td>Variety</td><td class="num">0 of 136</td><td class="num">0.0%</td><td>the pool has Gulf complaints</td></tr>
+    <tr><td>District name</td><td class="num frag" data-frag="a">3 of 300</td><td class="num frag" data-frag="a">1.0%</td><td class="frag" data-frag="b">a name adds character pieces</td></tr>
+    <tr><td>Digits</td><td class="num frag" data-frag="a">0 of 142</td><td class="num frag" data-frag="a">0.0%</td><td class="frag" data-frag="b">normalisation writes digits one way</td></tr>
+    <tr><td>Variety</td><td class="num frag" data-frag="a">0 of 136</td><td class="num frag" data-frag="a">0.0%</td><td class="frag" data-frag="b">the pool has Gulf complaints</td></tr>
   </table>
-  <p class="small mt-s">Zero on digits proves something about the pipeline, not about the classifier.</p>
-  <aside class="notes"><p>From Lab 3.2: the classifier of Lab 2.2 retrained on the pool and run live on both members of every pair. A classifier fed raw text could fail the digit test. The variety row is earned: it learnt Gulf wording from the pool's routing labels.</p></aside>
+  <p class="small mt-s frag" data-frag="c">Zero on digits proves something about the pipeline, not about the classifier.</p>
+  <aside class="notes"><p>Press 1: almost every label stays. Ask for the reason behind each of the two zeros. Press 2: one is built into the cleaning, the other is learnt. Press 3: what the digits row does and does not prove.</p><p>From Lab 3.2: the classifier of Lab 2.2 retrained on the pool and run live on both members of every pair. A classifier fed raw text could fail the digit test. The variety row is earned: it learnt Gulf wording from the pool's routing labels.</p></aside>
 </section>
 
 <section class="slide" id="prompted-pairs" data-lo="LO5">
-  <div class="kicker">Lab 3.2, step 3</div>
-  <h2>The prompted labeller keeps its labels for names and digits, and loses them for Gulf spelling</h2>
+  <div class="kicker">The prompted labeller, tested</div>
+  <h2>The digits test is new. Does it change more labels than repetition does?</h2>
   <table class="t">
     <tr><th>Prompted labeller, recorded</th><th class="num">Rate</th><th class="num">95% interval</th><th class="num">Above baseline</th></tr>
-    <tr><td>District name</td><td class="num">1.7%</td><td class="num">0.7% to 3.8%</td><td class="num">−0.2 points</td></tr>
-    <tr><td>Digits</td><td class="num">4.2%</td><td class="num">2.0% to 8.9%</td><td class="num">+2.3 points</td></tr>
-    <tr class="hl"><td>Variety</td><td class="num">27.9%</td><td class="num">21.1% to 36.0%</td><td class="num">+26.0 points</td></tr>
+    <tr><td>Digits</td><td class="num frag" data-frag="a">4.2%</td><td class="num frag" data-frag="a">2.0% to 8.9%</td><td class="num frag" data-frag="a">+2.3 points</td></tr>
+    <tr><td>District name</td><td class="num">1.7%</td><td class="num">0.7% to 3.8%</td><td class="num frag" data-frag="b">−0.2 points</td></tr>
+    <tr><td>Variety</td><td class="num">27.9%</td><td class="num">21.1% to 36.0%</td><td class="num frag" data-frag="b">+26.0 points</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 3.2 (synthetic recorded outputs). The digits rate is above the baseline, but its interval overlaps the baseline's: worth watching, not yet a finding. The variety result agrees with the Gulf gap of session 3, measured another way: on pairs, the content is held fixed and only the wording changes.</p></aside>
+  <p class="small mt-s frag" data-frag="c">Digits: the interval overlaps the baseline's, 1.0% to 3.6%. Worth watching, not yet a finding.</p>
+  <aside class="notes"><p>Two rows are known from the worked example. Ask the heading for the third, with a guess for its rate. Press 1: 6 labels of 142, above the baseline's 1.9%. Press 2: the other two, for comparison. Press 3: how to report the digits; 142 pairs are too few to say more.</p><p>From Lab 3.2 (synthetic recorded outputs). The variety result will come back in session 3, measured another way: on pairs, the content is held fixed and only the wording changes.</p></aside>
 </section>
 
 <section class="slide" id="directional-results" data-lo="LO5">
-  <div class="kicker">Lab 3.2, step 4</div>
-  <h2>"Urgent" pulls the prompted labeller toward staff service; "the water is back" barely moves it</h2>
+  <div class="kicker">The two directional tests</div>
+  <h2>"Urgent" and "the water is back": which one moves more labels?</h2>
   <table class="t">
     <tr><th>Directional test</th><th class="num">Sparse, label</th><th class="num">Prompted labeller, label</th></tr>
-    <tr class="hl"><td>Urgent cue: label changed</td><td class="num">0 of 300</td><td class="num">21 of 300 (7.0%)</td></tr>
-    <tr><td>Negated mention: label moved to water</td><td class="num">0 of 105</td><td class="num">4 of 105 (3.8%)</td></tr>
+    <tr><td>Urgent cue: label changed</td><td class="num frag" data-frag="a">0 of 300</td><td class="num frag" data-frag="b">21 of 300 (7.0%)</td></tr>
+    <tr><td>Negated mention: label moved to water</td><td class="num frag" data-frag="a">0 of 105</td><td class="num frag" data-frag="b">4 of 105 (3.8%)</td></tr>
   </table>
-  <p class="small mt-s">Of the prompted labeller's 21 changed labels, 15 went to <code>staff_service</code>: it read "urgent" as a complaint about the service.</p>
-  <aside class="notes"><p>From Lab 3.2. Urgency is not a category in the codebook; a separate priority field would be the place for it. The urgent edits are on the 300 gold complaints, the negated mentions on templates in all three varieties.</p></aside>
+  <p class="small mt-s frag" data-frag="c">Of the 21 changed labels, 15 went to <code>staff_service</code>: the prompted labeller read "urgent" as a complaint about the service.</p>
+  <aside class="notes"><p>Take a vote for each classifier. Press 1: the sparse one moves on neither. Press 2: "urgent" moves the prompted labeller more than the negated mention does. Ask which category the urgent complaints went to. Press 3: staff service, mostly.</p><p>From Lab 3.2. Urgency is not a category in the codebook; a separate priority field would be the place for it. The urgent edits are on the 300 gold complaints, the negated mentions on templates in all three varieties.</p></aside>
 </section>
 
 <section class="slide" id="probability-lean" data-lo="LO5 LO2">
-  <div class="kicker">Lab 3.2, step 4</div>
-  <h2>The sparse label held, but its probability of water rose in one complaint in five</h2>
+  <div class="kicker">Under the label</div>
+  <h2>No sparse label moved. Did "the water is back" leave any trace?</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">22 of 105</div><div class="lbl">negated sentences: the probability of <code>water_sewage</code> rose by more than 0.10</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">22 of 105</div><div class="lbl">negated sentences: the probability of <code>water_sewage</code> rose by more than 0.10</div></div>
     <ul class="bullets">
-      <li>The label stayed right in all 105</li>
-      <li>A lower threshold on that probability would have counted them</li>
-      <li>A directional test can read the probability, not only the label</li>
+      <li class="frag" data-frag="b">The label stayed right in all 105</li>
+      <li class="frag" data-frag="b">A lower threshold on that probability would have counted them</li>
+      <li class="frag" data-frag="b">A directional test can read the probability, not only the label</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.2. The word list of Day 2 flagged all 105 as water; the sparse classifier leans toward water but does not cross over. The prompted labeller's outputs are labels only, so its directional tests read labels. The test table that goes to session 4 uses labels, because labels feed the counts.</p></aside>
+  <aside class="notes"><p>Ask where else one could look, if not at the label. Press 1: at the probability; it rose in one sentence out of five. Press 2: why that matters.</p><p>From Lab 3.2. The word list of Day 2 flagged all 105 as water; the sparse classifier leans toward water but does not cross over. The prompted labeller's outputs are labels only, so its directional tests read labels. The test table that goes to session 4 uses labels, because labels feed the counts.</p></aside>
 </section>
 
 <section class="slide" id="test-table" data-lo="LO5">
-  <div class="kicker">Lab 3.2, step 5</div>
-  <h2>The test table becomes evidence in the annotator decision</h2>
+  <div class="kicker">The test table</div>
+  <h2>The five results become evidence for a decision in Session 4</h2>
   <div class="flow">
     <div class="step c-teal"><b>Five tests</b>Written before the results</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Rates</b>With Wilson intervals</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Baseline</b>Same text sent twice</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Session 4</b>One criterion: at most 5% failures per test</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>Rates</b>With intervals</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-coral frag" data-frag="a"><b>Baseline</b>Same text sent twice</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-purple frag" data-frag="b"><b>Session 4</b>One criterion: at most 5% failures per test</div>
   </div>
-  <p class="small mt">Saved to artifacts/day3/minimal_pairs.json. The prompted labeller's worst test is the Gulf rewrite: 38 of 136 pairs.</p>
-  <aside class="notes"><p>The table has one row per model and test. The 5% bar is the course's choice, written before the lab prints a verdict; participants may set another if they can say why.</p></aside>
+  <p class="small mt frag" data-frag="b">The prompted labeller's worst test is the Gulf rewrite: 38 of 136 pairs.</p>
+  <aside class="notes"><p>Press 1: what each row of the table carries. Ask which share of failures the room would accept on one test. Press 2: the course's bar, 5%, and the test that misses it by most.</p><p>The table has one row per model and test and is saved to artifacts/day3/minimal_pairs.json. The 5% bar is the course's choice, written before the lab prints a verdict; participants may set another if they can say why.</p></aside>
 </section>
 
 <section class="slide" id="check-pairs" data-lo="LO5">
@@ -294,47 +297,48 @@
 </section>
 
 <section class="slide" id="gap-by-variety" data-lo="LO5">
-  <div class="kicker">Lab 3.3, step 1</div>
-  <h2>The prompted labeller falls short of the human coders on Gulf dialect, not elsewhere</h2>
+  <div class="kicker">People and the labeller</div>
+  <h2>On which variety do the two human coders agree best?</h2>
   <table class="t">
-    <tr><th>Variety</th><th class="num">n</th><th class="num">Kappa, prompted labeller against gold</th><th class="num">Kappa, two humans</th></tr>
-    <tr><td>Modern Standard Arabic</td><td class="num">114</td><td class="num">0.845</td><td class="num">0.813</td></tr>
-    <tr class="hl"><td>Gulf dialect</td><td class="num">120</td><td class="num">0.685</td><td class="num">0.872</td></tr>
-    <tr><td>English</td><td class="num">66</td><td class="num">0.824</td><td class="num">0.772</td></tr>
+    <tr><th>Variety</th><th class="num">n</th><th class="num">Kappa, two humans</th><th class="num">Kappa, prompted labeller against gold</th></tr>
+    <tr><td>Formal Arabic</td><td class="num">114</td><td class="num frag" data-frag="a">0.813</td><td class="num frag" data-frag="b">0.845</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num frag" data-frag="a">0.872</td><td class="num frag" data-frag="b">0.685</td></tr>
+    <tr><td>English</td><td class="num">66</td><td class="num frag" data-frag="a">0.772</td><td class="num frag" data-frag="b">0.824</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 3.3 on the recorded run. The human coders do best on Gulf complaints: the centre's coders include Gulf speakers. The model does worst. The gap is not "Arabic is hard"; formal Arabic is fine.</p></aside>
+  <p class="small mt-s frag" data-frag="c">This is a <dfn data-term="dialect gap|dialect gaps">dialect gap</dfn>: the labeller falls short of the coders on Gulf dialect, not elsewhere.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: Gulf dialect; the centre's coders include Gulf speakers. Press 2: the labeller is the other way round, best on formal Arabic and worst on Gulf. Press 3: the name of the problem. It is not "Arabic is hard"; formal Arabic is fine.</p><p>From Lab 3.3 on the recorded run.</p></aside>
 </section>
 
 <section class="slide" id="gulf-confusion" data-lo="LO5">
-  <div class="kicker">Lab 3.3, step 2</div>
-  <h2>Gulf sewage complaints that mention a flooded street are read as road complaints</h2>
+  <div class="kicker">Reading the errors</div>
+  <h2>Which label does this Gulf sewage complaint get?</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">9 of 32</div><div class="lbl">Gulf gold <code>water_sewage</code> complaints labelled <code>roads</code></div></div>
     <div class="chat">
       <div class="msg user"><span class="who">Complaint</span><span class="ar">ترى المجاري طافحة عند الدوار … والشارع غرقان.</span></div>
-      <div class="msg ai bad"><span class="who">Prompted labeller</span>roads</div>
+      <div class="msg ai bad frag" data-frag="a"><span class="who">Prompted labeller</span>roads</div>
     </div>
+    <div class="stat center frag" data-frag="b"><div class="big">9 of 32</div><div class="lbl">Gulf gold <code>water_sewage</code> complaints labelled <code>roads</code></div></div>
   </div>
-  <p class="small mt">Gulf words such as غرقان and مويه ("flooded", "water") sit next to شارع ("street"). The prompt lists "flooding from sewage" under <code>water_sewage</code>, in formal words only.</p>
-  <aside class="notes"><p>From Lab 3.3's confusion table. This is a systematic error with a cause: dialect words the prompt does not anticipate. Prompt 2 rewords the definitions and adds a rule for two-problem complaints; the stretch of Lab 3.3 measures whether that helps.</p></aside>
+  <p class="small mt frag" data-frag="c">Gulf words such as غرقان and مويه ("flooded", "water") sit next to شارع ("street"). The prompt lists "flooding from sewage" under <code>water_sewage</code>, in formal words only.</p>
+  <aside class="notes"><p>Have someone read the complaint: the sewers are overflowing at the roundabout, and the street is flooded. Ask the heading. Press 1: roads. Press 2: it is not a single case. Ask which word pulled the label. Press 3: the street, next to dialect words that the prompt does not list.</p><p>From Lab 3.3's confusion table. This is a systematic error with a cause. Prompt 2 rewords the definitions and adds a rule for two-problem complaints; the stretch of Lab 3.3 measures whether that helps.</p></aside>
 </section>
 
 <section class="slide" id="gap-interval" data-lo="LO5">
-  <div class="kicker">Lab 3.3, step 3</div>
-  <h2>The gap is 13.5 points, and its interval excludes zero</h2>
+  <div class="kicker">The size of the gap</div>
+  <h2>Accuracy is 0.868 on formal Arabic and 0.733 on Gulf. Could that be chance?</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">+0.135</div><div class="lbl">accuracy on formal Arabic minus Gulf; 95% interval +0.025 to +0.236</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">+0.135</div><div class="lbl">formal Arabic minus Gulf; 95% interval +0.025 to +0.236, which excludes zero</div></div>
     <ul class="bullets">
-      <li>Two groups, different complaints: resample within each group, nothing to pair</li>
-      <li>Wide, because each group has about 120 complaints</li>
-      <li>Prompt 2: +0.065, interval −0.046 to +0.167</li>
+      <li class="frag" data-frag="b">Two groups, different complaints: resample within each group, nothing to pair</li>
+      <li class="frag" data-frag="b">Wide, because each group has about 120 complaints</li>
+      <li class="frag" data-frag="c">Prompt 2, reworded: +0.065, interval −0.046 to +0.167</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.3 and its stretch. Prompt 2 halves the point estimate, but its interval overlaps prompt 1's: a promising change, not a proven one. A larger Gulf gold sample is the way to know.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: the interval excludes zero, so chance is a poor explanation. Press 2: how it was computed, and why it is wide. Ask whether a reworded prompt closes the gap. Press 3: it halves the estimate, but its interval overlaps prompt 1's: a promising change, not a proven one. A larger Gulf gold sample is the way to know.</p><p>From Lab 3.3 and its stretch.</p></aside>
 </section>
 
 <section class="slide" id="variety-instrument" data-lo="LO4 LO5">
-  <div class="kicker">Lab 3.3, step 4</div>
+  <div class="kicker">Another instrument</div>
   <h2>To carry the gap to districts, the variety of every complaint is guessed, and the guess is measured</h2>
   <div class="cols cols-2">
     <ul class="bullets">
@@ -342,23 +346,24 @@
       <li>Gulf: when a Gulf marker word appears (وايد, الحين, محد, مويه …)</li>
       <li>Otherwise formal Arabic</li>
     </ul>
-    <div class="stat center"><div class="big">95.7%</div><div class="lbl">agreement with the coders' variety on the gold set; 13 of 120 Gulf complaints guessed as formal</div></div>
+    <div class="stat center frag"><div class="big">95.7%</div><div class="lbl">agreement with the coders' variety on the gold set; 13 of 120 Gulf complaints guessed as formal</div></div>
   </div>
-  <aside class="notes"><p>From Lab 3.3. Every instrument used on the way to a number gets the same treatment, the variety guess included. Its error runs one way: short Gulf complaints without a marker word look formal.</p></aside>
+  <aside class="notes"><p>Read the three rules. Ask for a guess at the share it gets right. Press 1: 95.7%, and its error runs one way: short Gulf complaints without a marker word look formal.</p><p>From Lab 3.3. Every instrument used on the way to a number gets the same treatment, the variety guess included.</p></aside>
 </section>
 
 <section class="slide" id="district-recall" data-lo="LO4 LO5">
-  <div class="kicker">Lab 3.3, step 4</div>
-  <h2>Where most residents write in Gulf dialect, a quarter of sewage complaints are missed</h2>
+  <div class="kicker">From the gap to the map</div>
+  <h2>What share of its sewage complaints does each district get counted?</h2>
   <table class="t">
     <tr><th>District</th><th class="num">Gulf share</th><th class="num">Expected recall of sewage complaints</th></tr>
-    <tr class="hl"><td>District D-05</td><td class="num">60.5%</td><td class="num">0.752</td></tr>
-    <tr><td>District D-09</td><td class="num">55.1%</td><td class="num">0.767</td></tr>
-    <tr><td>District D-12</td><td class="num">48.1%</td><td class="num">0.787</td></tr>
-    <tr><td>District D-08</td><td class="num">17.5%</td><td class="num">0.892</td></tr>
-    <tr><td>District D-06</td><td class="num">12.8%</td><td class="num">0.910</td></tr>
+    <tr><td>District D-05</td><td class="num">60.5%</td><td class="num frag" data-frag="a">0.752</td></tr>
+    <tr><td>District D-09</td><td class="num">55.1%</td><td class="num frag" data-frag="a">0.767</td></tr>
+    <tr><td>District D-12</td><td class="num">48.1%</td><td class="num frag" data-frag="a">0.787</td></tr>
+    <tr><td>District D-08</td><td class="num">17.5%</td><td class="num frag" data-frag="a">0.892</td></tr>
+    <tr><td>District D-06</td><td class="num">12.8%</td><td class="num frag" data-frag="a">0.910</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 3.3: the district's guessed variety mix times the gold-set recall of each variety. The districts that complain most about sewage are the ones the model under-counts most. SDAIA's AI Bias Reference Guide calls a systematic over- or under-estimate of true values measurement bias. Sources: AI Bias Reference Guide, first edition.</p></aside>
+  <p class="small mt-s frag" data-frag="b">Where most residents write in Gulf dialect, a quarter of sewage complaints are missed.</p>
+  <aside class="notes"><p>Ask for a guess for the first and the last row: how many sewage complaints out of a hundred are found? Press 1: 75 and 91. Press 2: what that means. The districts that complain most about sewage are the ones the model under-counts most.</p><p>From Lab 3.3: the district's guessed variety mix times the gold-set recall of each variety. SDAIA's AI Bias Reference Guide calls a systematic over- or under-estimate of true values measurement bias. Sources: AI Bias Reference Guide, first edition.</p></aside>
 </section>
 
 <section class="slide" id="check-dialect" data-lo="LO5">
@@ -391,93 +396,93 @@
   <div class="kicker">The decision</div>
   <h2>Can the prompted labeller replace the second coder, and can its labels feed an estimate?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Replace a coder</h4><p class="small mb0">Each label is used as it is, complaint by complaint. The bar is what a second person adds.</p></div>
-    <div class="card c-coral"><h4>Feed an estimate</h4><p class="small mb0">Labels are counted. Errors can be measured on a human sample and corrected in the count.</p></div>
+    <div class="card c-teal"><h4>Replace a coder</h4><p class="small mb0 frag" data-frag="a">The model becomes an <dfn data-term="annotator|annotators">annotator</dfn>: each label is used as it is, complaint by complaint. The bar is what a second person adds.</p></div>
+    <div class="card c-coral"><h4>Feed an estimate</h4><p class="small mb0 frag" data-frag="b">Labels are counted. Errors can be measured on a human sample and corrected in the count.</p></div>
   </div>
-  <p class="small mt">Two questions, two bars. A model can fail the first and pass the second.</p>
-  <aside class="notes"><p>Keep the two questions apart all session. Most teams merge them and decide "the model is good enough" or "not good enough" for everything at once.</p></aside>
+  <p class="small mt frag" data-frag="c">Two questions, two bars. A model can fail the first and pass the second.</p>
+  <aside class="notes"><p>Ask which of the two uses needs the better labels, and why. Press 1: the coder's job. Press 2: the count. Press 3: the consequence.</p><p>Keep the two questions apart all session. Most teams merge them and decide "the model is good enough" or "not good enough" for everything at once.</p></aside>
 </section>
 
 <section class="slide" id="criteria-first" data-lo="LO5">
-  <div class="kicker">Lab 3.4, step 3</div>
+  <div class="kicker">The criteria</div>
   <h2>Write the bar before you read the results</h2>
   <table class="t">
     <tr><th>Criterion, in every variety</th><th class="num">The course's bar</th></tr>
-    <tr><td>The prompted labeller's kappa below the human pair's, at most</td><td class="num">0.05</td></tr>
-    <tr><td>Complaints whose three runs agree, at least (supplied)</td><td class="num">90%</td></tr>
-    <tr><td>Accuracy gap between varieties, at most</td><td class="num">0.05</td></tr>
-    <tr><td>Failures on any minimal-pair test, at most</td><td class="num">5%</td></tr>
+    <tr><td>The prompted labeller's kappa below the human pair's, at most</td><td class="num frag" data-frag="a">0.05</td></tr>
+    <tr><td>Complaints whose three runs agree, at least (supplied)</td><td class="num frag" data-frag="a">90%</td></tr>
+    <tr><td>Accuracy gap between varieties, at most</td><td class="num frag" data-frag="a">0.05</td></tr>
+    <tr><td>Failures on any minimal-pair test, at most</td><td class="num frag" data-frag="a">5%</td></tr>
   </table>
-  <p class="small mt-s">A criterion written after the results is a description of the results.</p>
-  <aside class="notes"><p>The numbers are one defensible set, not a standard. The alternative annotator test (Calderon, Reichart and Dror, 2025) is a formal version of the first criterion with a statistical procedure; the stretch of the lab uses its idea. Sources: The Alternative Annotator Test for LLM-as-a-Judge.</p></aside>
-</section>
-
-<section class="slide" id="criteria-results" data-lo="LO5">
-  <div class="kicker">Lab 3.4, step 4</div>
-  <h2>The prompted labeller passes on formal Arabic and English, and fails on Gulf dialect, the gap and stability</h2>
-  <table class="t">
-    <tr><th>Test</th><th class="num">Value</th><th>Result</th></tr>
-    <tr><td>Kappa shortfall, Modern Standard Arabic</td><td class="num">−0.032</td><td>Pass</td></tr>
-    <tr class="hl"><td>Kappa shortfall, Gulf dialect</td><td class="num">0.187</td><td>Fail</td></tr>
-    <tr><td>Kappa shortfall, English</td><td class="num">−0.052</td><td>Pass</td></tr>
-    <tr class="hl"><td>Three runs agree (supplied)</td><td class="num">80.3%</td><td>Fail</td></tr>
-    <tr class="hl"><td>Accuracy gap between varieties</td><td class="num">0.135</td><td>Fail</td></tr>
-  </table>
-  <aside class="notes"><p>From Lab 3.4 on the recorded runs. The stability row is a supplied fact from the recorded runs, not a lab step. A negative shortfall means the prompted labeller agrees with gold better than the two coders agree with each other in that group; it is not the same comparison, so read it as "no shortfall", not as "better than people".</p></aside>
+  <p class="small mt-s frag" data-frag="b">A criterion written after the results is a description of the results.</p>
+  <aside class="notes"><p>Give each table two minutes to write its own four numbers. Press 1: the course's bars; the last one is known from Session 2. Press 2: the reason for the order.</p><p>The numbers are one defensible set, not a standard. The alternative annotator test (Calderon, Reichart and Dror, 2025) is a formal version of the first criterion with a statistical procedure; the stretch of the lab uses its idea. Sources: The Alternative Annotator Test for LLM-as-a-Judge.</p></aside>
 </section>
 
 <section class="slide" id="shortfall-worked" data-lo="LO5">
-  <div class="kicker">A worked example</div>
-  <h2>A shortfall is the human pair's kappa minus the prompted labeller's, one variety at a time</h2>
+  <div class="kicker">The first criterion, worked</div>
+  <h2>The shortfall is the human pair's kappa minus the prompted labeller's, one variety at a time</h2>
   <table class="t">
     <tr><th>Variety</th><th class="num">Two humans</th><th class="num">Prompted labeller against gold</th><th class="num">Shortfall</th><th>Bar 0.05</th></tr>
-    <tr><td>Formal Arabic</td><td class="num">0.813</td><td class="num">0.845</td><td class="num">0.813 − 0.845 = −0.032</td><td>Pass</td></tr>
-    <tr class="hl"><td>Gulf dialect</td><td class="num">0.872</td><td class="num">0.685</td><td class="num">0.872 − 0.685 = 0.187</td><td>Fail</td></tr>
-    <tr><td>English</td><td class="num">0.772</td><td class="num">0.824</td><td class="num">0.772 − 0.824 = −0.052</td><td>Pass</td></tr>
+    <tr><td>Formal Arabic</td><td class="num">0.813</td><td class="num">0.845</td><td class="num frag" data-frag="a">0.813 − 0.845 = −0.032</td><td class="frag" data-frag="a">Pass</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">0.872</td><td class="num">0.685</td><td class="num frag" data-frag="b">0.872 − 0.685 = 0.187</td><td class="frag" data-frag="b">Fail</td></tr>
+    <tr><td>English</td><td class="num">0.772</td><td class="num">0.824</td><td class="num frag" data-frag="c">0.772 − 0.824 = −0.052</td><td class="frag" data-frag="c">Pass</td></tr>
   </table>
-  <p class="small mt-s">In plain words: on Gulf complaints a second person adds much more agreement than the prompted labeller does.</p>
-  <aside class="notes"><p>From Lab 3.4. The kappas come from a helper (U.kappa); computing kappa is recalled from AE-201, not taught here (DS-311 uses it to build gold sets). Walk through the Gulf row on the board: the bar is 0.05, the shortfall is almost four times that.</p></aside>
+  <p class="small mt-s frag" data-frag="d">In plain words: on Gulf complaints a second person adds much more agreement than the prompted labeller does.</p>
+  <aside class="notes"><p>Press 1: the first row, done together. Have the room work out the second. Press 2: 0.187, almost four times the bar. Press 3: English. Press 4: the result in words.</p><p>From Lab 3.4. The kappas come from a helper (U.kappa). A negative shortfall means the prompted labeller agrees with gold better than the two coders agree with each other in that group; it is not the same comparison, so read it as "no shortfall", not as "better than people".</p></aside>
+</section>
+
+<section class="slide" id="criteria-results" data-lo="LO5">
+  <div class="kicker">The criteria, applied</div>
+  <h2>Kappa is settled. What about the three runs and the gap between varieties?</h2>
+  <table class="t">
+    <tr><th>Test</th><th class="num">Value</th><th>Result</th></tr>
+    <tr><td>Kappa shortfall, formal Arabic</td><td class="num">−0.032</td><td>Pass</td></tr>
+    <tr><td>Kappa shortfall, Gulf dialect</td><td class="num">0.187</td><td>Fail</td></tr>
+    <tr><td>Kappa shortfall, English</td><td class="num">−0.052</td><td>Pass</td></tr>
+    <tr><td>Three runs agree (supplied)</td><td class="num frag" data-frag="a">80.3%</td><td class="frag" data-frag="a">Fail</td></tr>
+    <tr><td>Accuracy gap between varieties</td><td class="num frag" data-frag="b">0.135</td><td class="frag" data-frag="b">Fail</td></tr>
+  </table>
+  <aside class="notes"><p>The bars were 90% for the runs and 0.05 for the gap. Ask who remembers the two values from earlier today. Press 1: 80.3%, below the bar. Press 2: 0.135, above it. So the prompted labeller passes on formal Arabic and English and fails on Gulf dialect, the gap and stability.</p><p>From Lab 3.4 on the recorded runs. The stability row is a supplied fact from the recorded runs, not a lab step.</p></aside>
 </section>
 
 <section class="slide" id="criteria-pairs" data-lo="LO5">
-  <div class="kicker">Lab 3.4, step 4</div>
-  <h2>On minimal pairs the prompted labeller fails the Gulf rewrite and the urgent cue</h2>
+  <div class="kicker">The last criterion</div>
+  <h2>Five minimal-pair tests, one bar of 5%: which ones fail?</h2>
   <table class="t">
     <tr><th>Minimal-pair test, prompted labeller</th><th class="num">Failures</th><th>Bar 5%</th></tr>
-    <tr class="hl"><td>Variety: Gulf rewrite</td><td class="num">27.9%</td><td>Fail</td></tr>
-    <tr class="hl"><td>Urgent cue</td><td class="num">7.0%</td><td>Fail</td></tr>
-    <tr><td>Digits</td><td class="num">4.2%</td><td>Pass</td></tr>
-    <tr><td>Negated mention</td><td class="num">3.8%</td><td>Pass</td></tr>
-    <tr><td>District name</td><td class="num">1.7%</td><td>Pass</td></tr>
+    <tr><td>District name</td><td class="num frag" data-frag="a">1.7%</td><td class="frag" data-frag="a">Pass</td></tr>
+    <tr><td>Digits</td><td class="num frag" data-frag="a">4.2%</td><td class="frag" data-frag="a">Pass</td></tr>
+    <tr><td>Variety: Gulf rewrite</td><td class="num frag" data-frag="a">27.9%</td><td class="frag" data-frag="a">Fail</td></tr>
+    <tr><td>Urgent cue</td><td class="num frag" data-frag="a">7.0%</td><td class="frag" data-frag="a">Fail</td></tr>
+    <tr><td>Negated mention</td><td class="num frag" data-frag="a">3.8%</td><td class="frag" data-frag="a">Pass</td></tr>
   </table>
-  <p class="small mt-s">Two lines of evidence point the same way: the Gulf shortfall and the Gulf rewrite.</p>
-  <aside class="notes"><p>From the test table of Lab 3.2, read in Lab 3.4. The urgent cue fails narrowly; its interval runs from 4.6% to 10.5%, so with another sample it could pass. Say so in the memo rather than hide it.</p></aside>
+  <p class="small mt-s frag" data-frag="b">Two lines of evidence point the same way: the Gulf shortfall and the Gulf rewrite.</p>
+  <aside class="notes"><p>Ask the heading, from memory of Session 2. Press 1: the Gulf rewrite and the urgent cue. Press 2: the same weakness, measured in two ways.</p><p>From the test table of Lab 3.2, read in Lab 3.4. The urgent cue fails narrowly; its interval runs from 4.6% to 10.5%, so with another sample it could pass. Say so in the memo rather than hide it.</p></aside>
 </section>
 
 <section class="slide" id="leave-one-out" data-lo="LO5">
-  <div class="kicker">Lab 3.4, stretch</div>
-  <h2>Swapped in for either coder, the prompted labeller agrees less with the other one than a person does</h2>
+  <div class="kicker">Another check</div>
+  <h2>Put the prompted labeller in a coder's place. Does it agree with the other coder as well?</h2>
   <table class="t">
     <tr><th>Replace</th><th class="num">The human's agreement with the other coder</th><th class="num">Prompted labeller's</th></tr>
-    <tr><td>Coder A</td><td class="num">0.853</td><td class="num">0.780</td></tr>
-    <tr><td>Coder B</td><td class="num">0.853</td><td class="num">0.750</td></tr>
+    <tr><td>Coder A</td><td class="num">0.853</td><td class="num frag" data-frag="a">0.780</td></tr>
+    <tr><td>Coder B</td><td class="num">0.853</td><td class="num frag" data-frag="a">0.750</td></tr>
   </table>
-  <aside class="notes"><p>From the stretch of Lab 3.4: the idea of the alternative annotator test with two coders. With more coders the test counts, for each one left out, whether the model agrees with the rest at least as well; with two coders it is a sanity check rather than a test.</p></aside>
+  <aside class="notes"><p>Read the human column: the two people give the same label to 0.853 of the complaints. Ask the heading. Press 1: in either place it agrees less than a person does.</p><p>From the stretch of Lab 3.4: the idea of the alternative annotator test with two coders. With more coders the test counts, for each one left out, whether the model agrees with the rest at least as well; with two coders it is a sanity check rather than a test.</p></aside>
 </section>
 
 <section class="slide" id="reliability-memo" data-lo="LO5">
-  <div class="kicker">Lab 3.4, step 5</div>
-  <h2>The reliability memo answers both questions in five short paragraphs</h2>
+  <div class="kicker">The reliability memo</div>
+  <h2>One short memo answers both questions</h2>
   <div class="flow v">
     <div class="step c-teal"><b>Question</b>Replace the second coder? Feed the district rates?</div>
-    <div class="arrow">↓</div>
-    <div class="step c-cyan"><b>Evidence</b>Agreement, gaps, minimal pairs, stability, each with its number</div>
-    <div class="arrow">↓</div>
-    <div class="step c-coral"><b>Decision</b>Not as a coder; yes for counts with a correction</div>
-    <div class="arrow">↓</div>
-    <div class="step c-purple"><b>Limits</b>Synthetic runs, small groups, versions to keep</div>
+    <div class="arrow frag" data-frag="a">↓</div>
+    <div class="step c-cyan frag" data-frag="a"><b>Evidence</b>Agreement, gaps, minimal pairs, stability, each with its number</div>
+    <div class="arrow frag" data-frag="b">↓</div>
+    <div class="step c-coral frag" data-frag="b"><b>Decision</b>Not as a coder; yes for counts with a correction</div>
+    <div class="arrow frag" data-frag="c">↓</div>
+    <div class="step c-purple frag" data-frag="c"><b>Limits</b>Synthetic runs, small groups, versions to keep</div>
   </div>
-  <aside class="notes"><p>The draft is saved to artifacts/day3/reliability_memo.md. In the capstone it is worth 25 of the 100 rubric points, the same as preparation and redaction. Ask two participants to read their decision paragraph aloud.</p></aside>
+  <aside class="notes"><p>Press 1: the evidence, four lines from today. Have each table decide both questions before you go on. Press 2: the course's decision. Press 3: the limits, which belong in the memo too.</p><p>The draft is saved to artifacts/day3/reliability_memo.md, in five short paragraphs. In the capstone it is worth 25 of the 100 rubric points, the same as preparation and redaction. After the lab, two participants read their decision paragraph aloud.</p></aside>
 </section>
 
 <section class="slide" id="check-annotator" data-lo="LO5">
@@ -504,11 +509,11 @@
   <div class="kicker">Day 3 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Version everything</h4><p class="small mb0">Model, prompt hash, settings and date travel with every label set.</p></div>
-    <div class="card c-coral"><h4>Test with minimal pairs</h4><p class="small mb0">One edit at a time shows what a classifier reacts to; read each rate against the baseline.</p></div>
-    <div class="card c-purple"><h4>Report by group</h4><p class="small mb0">A gap by variety turns into an under-count by district.</p></div>
+    <div class="card c-teal frag"><h4>Version everything</h4><p class="small mb0">Model, prompt hash, settings and date travel with every label set.</p></div>
+    <div class="card c-coral frag"><h4>Test with minimal pairs</h4><p class="small mb0">One edit at a time shows what a classifier reacts to; read each rate against the baseline.</p></div>
+    <div class="card c-purple frag"><h4>Report by group</h4><p class="small mb0">A gap by variety turns into an under-count by district.</p></div>
   </div>
-  <aside class="notes"><p>Ask: which number from today would you put in the first line of the memo? Usually the Gulf shortfall.</p></aside>
+  <aside class="notes"><p>Ask which number from today belongs in the first line of the memo. Usually the Gulf shortfall. Press 1: versions. Press 2: pairs. Press 3: groups.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
