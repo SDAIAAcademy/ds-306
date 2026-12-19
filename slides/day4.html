@@ -248,12 +248,12 @@
   <div class="kicker">Groups without a codebook</div>
   <h2><dfn>K-means</dfn> splits the complaints into k groups, each around its own centre</h2>
   <div class="cols cols-2">
-    <div class="stat center frag" data-frag="b"><div class="big">(b − a) / max(a, b)</div><div class="lbl">the <dfn>silhouette</dfn> of one complaint: a is its distance to its own cluster, b to the nearest other cluster</div></div>
     <ul class="bullets">
       <li class="frag" data-frag="a">Each group is a <dfn data-term="cluster|clusters|clustering">cluster</dfn>; here, 1,000 complaint vectors with cosine distance</li>
       <li class="frag" data-frag="b">Near 1: well inside its cluster. Near 0: on the border</li>
       <li class="frag" data-frag="c">Today's question: does a cluster match a codebook category, or something else?</li>
     </ul>
+    <div class="stat center frag" data-frag="b"><div class="big">(b − a) / max(a, b)</div><div class="lbl">the <dfn>silhouette</dfn> of one complaint: a is its distance to its own cluster, b to the nearest other cluster</div></div>
   </div>
   <p class="xsmall muted mt-s">More depth: DS-203.</p>
   <aside class="notes"><p>Press 1: what goes in. Ask how we could tell a good split from a poor one without any labels. Press 2: compare the two distances. Work one out: a = 0.80 and b = 0.88 give (0.88 − 0.80) / 0.88 = 0.09, a complaint barely closer to its own cluster. Press 3: the question that takes the session's time.</p><p>Keep this to two minutes; the method is covered in DS-203. Sources: scikit-learn, clustering.</p></aside>
