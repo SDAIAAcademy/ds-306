@@ -37,20 +37,21 @@
     </div>
     <table class="t small">
       <tr><th>Field</th><th>Value</th></tr>
-      <tr><td>district</td><td><code>D-04</code></td></tr>
-      <tr><td>inspection_date</td><td><code>2026-09-19</code></td></tr>
-      <tr><td>defect_type</td><td><code>sewage_overflow</code></td></tr>
-      <tr><td>severity</td><td><code>high</code></td></tr>
-      <tr><td>hazard_to_public</td><td><code>true</code></td></tr>
-      <tr><td>repair_deadline_days</td><td><code>10</code></td></tr>
+      <tr><td>district</td><td class="frag" data-frag="a"><code>D-04</code></td></tr>
+      <tr><td>inspection_date</td><td class="frag" data-frag="a"><code>2026-09-19</code></td></tr>
+      <tr><td>defect_type</td><td class="frag" data-frag="b"><code>sewage_overflow</code></td></tr>
+      <tr><td>severity</td><td class="frag" data-frag="b"><code>high</code></td></tr>
+      <tr><td>hazard_to_public</td><td class="frag" data-frag="b"><code>true</code></td></tr>
+      <tr><td>repair_deadline_days</td><td class="frag" data-frag="a"><code>10</code></td></tr>
     </table>
   </div>
-  <aside class="notes"><p>From data/inspections.jsonl: 500 synthetic reports, 40% in English, dates in three styles, district names in several spellings, a third with no deadline. Ask the room which field they would trust least before seeing any numbers.</p></aside>
+  <p class="small mt frag" data-frag="b">Three values are copied from the text. The other three are read, then fitted to a fixed list.</p>
+  <aside class="notes"><p>Have someone read the report and fill the table aloud. Press 1: the three values that are copied. Press 2: the three that need a judgement. Then ask the room which field they would trust least, and keep the vote for Session 2.</p><p>From data/inspections.jsonl: 500 synthetic reports, 40% in English, dates in three styles, district names in several spellings, a third with no deadline.</p></aside>
 </section>
 
 <section class="slide" id="schema" data-lo="LO3">
-  <div class="kicker">Lab 4.1, step 1</div>
-  <h2>The schema says what a valid answer is before any model answers</h2>
+  <div class="kicker">The contract</div>
+  <h2>A <dfn data-term="schema|schemas">schema</dfn> says what a valid answer is before any model answers</h2>
   <pre class="code" data-file="D4_1_extraction.ipynb"><code class="language-python">class Inspection(BaseModel):
     model_config = ConfigDict(extra="forbid")
     district: Optional[Literal[CODES]] = None
@@ -59,46 +60,46 @@
     severity: Optional[Literal["low", "medium", "high", "critical"]] = None
     hazard_to_public: Optional[bool] = None
     repair_deadline_days: Optional[int] = Field(None, ge=1, le=90)</code></pre>
-  <aside class="notes"><p>Every field is optional because a report may not state it: the schema must allow an honest empty. Pydantic is one choice; JSON Schema, which OpenRouter's structured outputs accept for models that support them, is another. The class produces the JSON Schema, so either way it is written once. Sources: Pydantic documentation.</p></aside>
+  <p class="small mt frag">Every field may be empty (<code>None</code>, or null in JSON): a report may not state it, and the schema must allow that answer.</p>
+  <aside class="notes"><p>Read two lines with the room: the list of allowed severities, and the deadline from 1 to 90. Ask why every line says Optional. Press 1: an honest empty must be a valid answer.</p><p>Pydantic is one choice; JSON Schema, which OpenRouter's structured outputs accept for models that support them, is another. The class produces the JSON Schema, so either way it is written once. Sources: Pydantic documentation.</p></aside>
 </section>
 
 <section class="slide" id="validate-repair" data-lo="LO3">
-  <div class="kicker">Lab 4.1, step 3</div>
-  <h2>JSON mode makes a reply parse; the schema makes it admissible</h2>
+  <div class="kicker">Ask, validate, repair</div>
+  <h2>JSON mode makes a reply readable by code; the schema decides whether it is accepted</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Ask</b>Prompt and report, JSON mode</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Validate</b>"Dist. D-04", "07/06/2026", "Minor": three errors</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · Repair once</b>Send the errors back; validate again</div>
   </div>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> The repaired IR-0002 is valid and still wrong: no district, day and month swapped, a hazard the report denies.</div>
-  <aside class="notes"><p>Press once per step. The broken reply is supplied in the lab, so the repair path runs without a key. The point of the last line: validation checks form, not truth. Session 2 measures truth.</p></aside>
+  <div class="callout warn mt frag" data-frag="d"><b>What goes wrong.</b> The repaired IR-0002 is valid and still wrong: no district, day and month swapped, a hazard the report denies.</div>
+  <aside class="notes"><p>Press 1: a readable reply with three values the schema rejects. Press 2: the errors go back to the model, once. Ask whether a reply that passes can now go into the table. Press 3: not yet; validation checks form, not truth. Session 2 measures truth.</p><p>The broken reply is supplied in the lab, so the repair path runs without a key.</p></aside>
 </section>
 
 <section class="slide" id="null-not-invented" data-lo="LO3">
-  <div class="kicker">Lab 4.1, step 4</div>
-  <h2>A deadline the report never gave looks exactly like data</h2>
+  <div class="kicker">Empty fields</div>
+  <h2>177 of the 500 reports give no deadline. How many get one from the model?</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">47 of 177</div><div class="lbl">reports with no deadline got one in the recorded run (26.6%)</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">47 of 177</div><div class="lbl">reports with no deadline got one in the recorded run (26.6%)</div></div>
     <ul class="bullets">
       <li>The prompt says: never infer it from the severity</li>
-      <li>The invented values match the severity table</li>
-      <li><b>Grounding rule</b>: keep a deadline only when the number of days is written in the text</li>
-      <li>It catches all 47</li>
+      <li class="frag" data-frag="b">The invented values match the severity table</li>
+      <li class="frag" data-frag="c">A <dfn>grounding rule</dfn> accepts a value only if the text states it. It catches all 47</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 4.1 on the recorded run (synthetic). A missing value is visible and gets checked; an invented one enters the repair schedule. The grounding rule is plain code: a number followed by the word for days, in either digit system.</p></aside>
+  <aside class="notes"><p>Read the instruction in the prompt, then take guesses. Press 1: 47, more than one in four. Ask where the numbers come from, since the reports have none. Press 2: the severity. Ask how code could catch them. Press 3: look for the number in the text.</p><p>From Lab 4.1 on the recorded run (synthetic). A missing value is visible and gets checked; an invented one looks exactly like data and enters the repair schedule. The rule is plain code: a number followed by the word for days, in either digit system.</p></aside>
 </section>
 
 <section class="slide" id="grounding-rule" data-lo="LO3">
   <div class="kicker">One rule, two reports</div>
-  <h2>The grounding rule keeps a deadline only when the report writes the number of days</h2>
+  <h2>What does the grounding rule do with each of these deadlines?</h2>
   <table class="t small">
     <tr><th>Report says</th><th class="num">Model gave</th><th class="num">After the rule</th></tr>
-    <tr><td>"Repair must be done within 10 days." (IR-0005, in Arabic)</td><td class="num">10</td><td class="num">10: the days are in the text</td></tr>
-    <tr class="hl"><td>"The repair date will be set later."</td><td class="num">14</td><td class="num">null: no days in the text</td></tr>
+    <tr><td>"Repair must be done within 10 days." (IR-0005, in Arabic)</td><td class="num">10</td><td class="num frag" data-frag="a">10: the days are in the text</td></tr>
+    <tr><td>"The repair date will be set later."</td><td class="num">14</td><td class="num frag" data-frag="b">null: no days in the text</td></tr>
   </table>
-  <p class="small mt-s">In plain words: the model may read the number, but it may not supply one. In the recorded run, 14 was the commonest invented deadline.</p>
-  <aside class="notes"><p>The first row is IR-0005 from the opening slide. The second is an example in the style of the reports without a deadline; in Lab 4.2 "empty filled with 14" is the commonest deadline error (18 reports). The rule looks for a number followed by the word for days, in either digit system and in both languages.</p></aside>
+  <p class="small mt-s frag" data-frag="c">In plain words: the model may read the number, but it may not supply one. In the recorded run, 14 was the commonest invented deadline.</p>
+  <aside class="notes"><p>One row at a time. Press 1: kept. Press 2: emptied. Press 3: the rule in a sentence.</p><p>The first row is IR-0005 from the opening slide. The second is an example in the style of the reports without a deadline; in Lab 4.2 "empty filled with 14" is the commonest deadline error (18 reports). The rule looks for a number followed by the word for days, in either digit system and in both languages.</p></aside>
 </section>
 
 <section class="slide" id="check-extraction" data-lo="LO3">
@@ -128,91 +129,93 @@
 </section>
 
 <section class="slide" id="outcomes" data-lo="LO3">
-  <div class="kicker">Lab 4.2, step 2</div>
+  <div class="kicker">Scoring one field</div>
   <h2>A field that may be empty has five outcomes, not two</h2>
   <table class="t">
     <tr><th>Outcome</th><th>Reference</th><th>Extracted</th><th>Counts against</th></tr>
-    <tr><td>Right</td><td>a value</td><td>the same value</td><td></td></tr>
-    <tr><td>Wrong</td><td>a value</td><td>another value</td><td>precision and recall</td></tr>
-    <tr><td>Missed</td><td>a value</td><td>empty</td><td>recall</td></tr>
-    <tr class="hl"><td>Invented</td><td>empty</td><td>a value</td><td>precision</td></tr>
-    <tr><td>Correctly empty</td><td>empty</td><td>empty</td><td></td></tr>
+    <tr><td>Right</td><td>a value</td><td>the same value</td><td class="frag" data-frag="a">neither</td></tr>
+    <tr><td>Wrong</td><td>a value</td><td>another value</td><td class="frag" data-frag="a">precision and recall</td></tr>
+    <tr><td>Missed</td><td>a value</td><td>empty</td><td class="frag" data-frag="a">recall</td></tr>
+    <tr><td>Invented</td><td>empty</td><td>a value</td><td class="frag" data-frag="a">precision</td></tr>
+    <tr><td>Correctly empty</td><td>empty</td><td>empty</td><td class="frag" data-frag="a">neither</td></tr>
   </table>
-  <aside class="notes"><p>Precision is right over everything the model gave; recall is right over everything the reports state. Correctly empty fields count for neither, which is why the lab also reports the share of empty fields that stayed empty.</p></aside>
+  <p class="small mt-s frag" data-frag="b">Precision: right, out of every value the model gave. Recall: right, out of every value the reports state.</p>
+  <aside class="notes"><p>Ask, row by row, whether the outcome lowers precision, recall, both or neither. Press 1: the answers. Press 2: the two definitions from Day 2, in terms of fields.</p><p>Correctly empty fields count for neither, which is why the lab also reports the share of empty fields that stayed empty.</p></aside>
 </section>
 
 <section class="slide" id="field-scores" data-lo="LO3">
-  <div class="kicker">Lab 4.2, step 3 (recorded run)</div>
-  <h2>94% of all values are right; the deadline's precision is 0.87</h2>
+  <div class="kicker">Six fields, scored (recorded run)</div>
+  <h2>94% of all values are right. Which field would you trust least?</h2>
   <table class="t">
     <tr><th>Field</th><th class="num">Precision</th><th class="num">Recall</th></tr>
-    <tr><td>district</td><td class="num">1.000</td><td class="num">0.942</td></tr>
-    <tr><td>inspection_date</td><td class="num">0.966</td><td class="num">0.966</td></tr>
-    <tr><td>defect_type</td><td class="num">0.968</td><td class="num">0.968</td></tr>
-    <tr><td>severity</td><td class="num">0.968</td><td class="num">0.968</td></tr>
-    <tr><td>hazard_to_public</td><td class="num">0.908</td><td class="num">0.908</td></tr>
-    <tr class="hl"><td>repair_deadline_days</td><td class="num">0.870</td><td class="num">0.972</td></tr>
+    <tr><td>district</td><td class="num frag" data-frag="a">1.000</td><td class="num frag" data-frag="b">0.942</td></tr>
+    <tr><td>inspection_date</td><td class="num frag" data-frag="a">0.966</td><td class="num frag" data-frag="b">0.966</td></tr>
+    <tr><td>defect_type</td><td class="num frag" data-frag="a">0.968</td><td class="num frag" data-frag="b">0.968</td></tr>
+    <tr><td>severity</td><td class="num frag" data-frag="a">0.968</td><td class="num frag" data-frag="b">0.968</td></tr>
+    <tr><td>hazard_to_public</td><td class="num frag" data-frag="a">0.908</td><td class="num frag" data-frag="b">0.908</td></tr>
+    <tr><td>repair_deadline_days</td><td class="num frag" data-frag="a">0.870</td><td class="num frag" data-frag="b">0.972</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 4.2 over 500 reports (synthetic run). The deadline's precision has a 95% interval of 0.834 to 0.903 (stretch). Only 73% of empty deadlines stayed empty. The pooled 94% is the number a vendor quotes.</p></aside>
+  <aside class="notes"><p>Go back to the vote of Session 1. Press 1: the deadline has the lowest precision. Ask whether its recall will be low too. Press 2: no, it is the highest of the six. Ask why, and keep the answers for the next slide.</p><p>From Lab 4.2 over 500 reports (synthetic run). The deadline's precision has a 95% interval of 0.834 to 0.903 (stretch). Only 73% of empty deadlines stayed empty. The pooled 94% is the number a vendor quotes.</p></aside>
 </section>
 
 <section class="slide" id="deadline-worked" data-lo="LO3">
   <div class="kicker">A worked example</div>
-  <h2>For the deadline, the empty reports decide whether the field can be trusted</h2>
+  <h2>47 invented deadlines in 177 empty fields: what do they do to the scores?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Empty kept empty: 130 / 177 = 0.734</h4><p class="small mb0">177 reports give no deadline. In 130 the model left the field empty. In 47 it wrote a number.</p></div>
-    <div class="card c-coral"><h4>Precision 0.870</h4><p class="small mb0">The 47 invented deadlines count as wrong answers, next to deadlines read wrongly. Recall stays high, 0.972, because invention adds answers.</p></div>
+    <div class="card c-teal frag" data-frag="a"><h4>Empty kept empty: 130 / 177 = 0.734</h4><p class="small mb0">177 reports give no deadline. In 130 the model left the field empty. In 47 it wrote a number.</p></div>
+    <div class="card c-coral frag" data-frag="b"><h4>Precision 0.870</h4><p class="small mb0">The 47 invented deadlines count as wrong answers, next to deadlines read wrongly. Recall stays high, 0.972, because invention adds answers.</p></div>
   </div>
-  <p class="small mt">In plain words: about one report in four without a deadline gets one anyway, and the schedule cannot tell which.</p>
-  <aside class="notes"><p>From Labs 4.1 and 4.2 on the recorded run (synthetic): 47 of 177 is 26.6%, and 130 of 177 is 0.734. Recall does not see invented values at all, because it only looks at reports that state a deadline. That is why the checkpoint of this session asks for precision with the empty share.</p></aside>
+  <p class="small mt frag" data-frag="c">In plain words: about one report in four without a deadline gets one anyway, and the schedule cannot tell which.</p>
+  <aside class="notes"><p>Have the room work out the share of empty fields that stayed empty. Press 1: 0.734. Ask which of precision and recall the 47 touch. Press 2: precision only. Press 3: what it means for the schedule.</p><p>From Labs 4.1 and 4.2 on the recorded run (synthetic): 47 of 177 is 26.6%, and 130 of 177 is 0.734. Recall does not see invented values at all, because it only looks at reports that state a deadline. That is why the checkpoint of this session asks for precision with the empty share.</p></aside>
 </section>
 
 <section class="slide" id="error-patterns" data-lo="LO3">
-  <div class="kicker">Lab 4.2, step 4</div>
-  <h2>Each field fails in its own way, and most failures follow the text's form</h2>
+  <div class="kicker">Reading the errors</div>
+  <h2>What is the commonest error in each field, and where does it happen?</h2>
   <table class="t">
     <tr><th>Field</th><th>Commonest error</th><th class="num">n</th><th>Where</th></tr>
-    <tr><td>district</td><td>left empty for a spelling variant</td><td class="num">29</td><td>Arabic 8%</td></tr>
-    <tr><td>inspection_date</td><td>day and month swapped</td><td class="num">17</td><td>dd/mm/yyyy 15%</td></tr>
-    <tr><td>defect_type</td><td>damaged pavement read as pothole</td><td class="num">9</td><td>English 4%</td></tr>
-    <tr><td>severity</td><td>medium read as low</td><td class="num">16</td><td>Arabic 5%</td></tr>
-    <tr><td>hazard_to_public</td><td>"no risk" read as a risk</td><td class="num">46</td><td>Arabic 9%</td></tr>
-    <tr><td>repair_deadline_days</td><td>empty filled with 14</td><td class="num">18</td><td>Arabic 12%</td></tr>
+    <tr><td>district</td><td class="frag" data-frag="a">left empty for a spelling variant</td><td class="num frag" data-frag="a">29</td><td class="frag" data-frag="b">Arabic 8%</td></tr>
+    <tr><td>inspection_date</td><td class="frag" data-frag="a">day and month swapped</td><td class="num frag" data-frag="a">17</td><td class="frag" data-frag="b">dd/mm/yyyy 15%</td></tr>
+    <tr><td>defect_type</td><td class="frag" data-frag="a">damaged pavement read as pothole</td><td class="num frag" data-frag="a">9</td><td class="frag" data-frag="b">English 4%</td></tr>
+    <tr><td>severity</td><td class="frag" data-frag="a">medium read as low</td><td class="num frag" data-frag="a">16</td><td class="frag" data-frag="b">Arabic 5%</td></tr>
+    <tr><td>hazard_to_public</td><td class="frag" data-frag="a">"no risk" read as a risk</td><td class="num frag" data-frag="a">46</td><td class="frag" data-frag="b">Arabic 9%</td></tr>
+    <tr><td>repair_deadline_days</td><td class="frag" data-frag="a">empty filled with 14</td><td class="num frag" data-frag="a">18</td><td class="frag" data-frag="b">Arabic 12%</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 4.2. A swap is only possible when the day is 12 or less, which is why the error concentrates in one date style rather than one language.</p></aside>
+  <aside class="notes"><p>Give pairs one minute: one likely error for the district, the date and the hazard. Press 1: what the lab finds. Ask in which reports each one concentrates: Arabic, English, or one way of writing dates? Press 2: where. Most failures follow the form of the text.</p><p>From Lab 4.2.</p></aside>
 </section>
 
 <section class="slide" id="date-swap" data-lo="LO3">
   <div class="kicker">One error, explained</div>
-  <h2>A date can be swapped only when its day is 12 or less</h2>
+  <h2>"07/06/2026" and "19/09/2026": which one can be misread?</h2>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Report</span>07/06/2026</div>
-      <div class="msg ai"><span class="who">Day first</span>7 June 2026</div>
-      <div class="msg ai bad"><span class="who">Month first</span>6 July 2026</div>
+      <div class="msg ai frag" data-frag="a"><span class="who">Day first</span>7 June 2026</div>
+      <div class="msg ai bad frag" data-frag="a"><span class="who">Month first</span>6 July 2026</div>
     </div>
     <ul class="bullets">
-      <li>"19/09/2026" has one reading: there is no month 19</li>
-      <li>All 17 swaps are in the dd/mm/yyyy style, 15% of those dates</li>
-      <li>Dates in words, such as "19 September 2026", are never swapped</li>
+      <li class="frag" data-frag="a">"19/09/2026" has one reading: there is no month 19</li>
+      <li class="frag" data-frag="b">So a date can be swapped only when its day is 12 or less</li>
+      <li class="frag" data-frag="b">All 17 swaps are in the dd/mm/yyyy style, 15% of those dates</li>
+      <li class="frag" data-frag="b">Dates in words, such as "19 September 2026", are never swapped</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 4.2. The fix is not a better prompt: parse slashed dates in code, day first, and use the model's date only for dates in words. This is the first rule on the next slide.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: the first date has two readings, the second only one. Ask for the rule. Press 2: the rule, and what the lab finds.</p><p>From Lab 4.2. The fix is not a better prompt: parse slashed dates in code, day first, and use the model's date only for dates in words. This is the first rule on the next slide.</p></aside>
 </section>
 
 <section class="slide" id="rules-in-code" data-lo="LO3">
-  <div class="kicker">Lab 4.2, step 5</div>
+  <div class="kicker">What to fix, and where</div>
   <h2>Most fixes are rules in code, not a better prompt</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Dates with slashes: parse in code, day first</li>
-      <li>District: a list of spelling variants kept with the schema</li>
-      <li>Hazard: check the negated phrase, override to false</li>
       <li>Deadline: keep it only when written in the text</li>
+      <li>Dates with slashes: <span class="frag" data-frag="a">parse in code, day first</span></li>
+      <li>District: <span class="frag" data-frag="a">a list of spelling variants kept with the schema</span></li>
+      <li>Hazard: <span class="frag" data-frag="a">check the negated phrase, override to false</span></li>
     </ul>
-    <div class="card c-teal"><h4>The validation report</h4><p class="small mb0">One line per field: precision, recall, the commonest error and the rule that catches it. It goes to the head of field inspections with the table.</p></div>
+    <div class="card c-teal frag" data-frag="b"><h4>The validation report</h4><p class="small mb0">One line per field: precision, recall, the commonest error and the rule that catches it. It goes to the head of field inspections with the table.</p></div>
   </div>
-  <aside class="notes"><p>The model is left with what code cannot read: the defect description and severity words in free form. Ask which rule participants would add first given one hour: usually the deadline grounding, because it protects the schedule.</p></aside>
+  <aside class="notes"><p>The deadline has its rule already. Ask for a rule in code for each of the other three. Press 1: the course's rules. Press 2: what the head of field inspections receives.</p><p>The model is left with what code cannot read: the defect description and severity words in free form. Ask which rule participants would add first given one hour: usually the deadline grounding, because it protects the schedule.</p></aside>
 </section>
 
 <section class="slide" id="check-field" data-lo="LO3">
@@ -242,62 +245,65 @@
 </section>
 
 <section class="slide" id="recall-kmeans" data-lo="LO2">
-  <div class="kicker">Recall from DS-203</div>
-  <h2>You met k-means and choosing k in DS-203; here the vectors are complaints and the question is whether a cluster is a category</h2>
+  <div class="kicker">Groups without a codebook</div>
+  <h2><dfn>K-means</dfn> splits the complaints into k groups, each around its own centre</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">(b − a) / max(a, b)</div><div class="lbl">the silhouette of one complaint: a to its own cluster, b to the nearest other cluster</div></div>
+    <div class="stat center frag" data-frag="b"><div class="big">(b − a) / max(a, b)</div><div class="lbl">the <dfn>silhouette</dfn> of one complaint: a is its distance to its own cluster, b to the nearest other cluster</div></div>
     <ul class="bullets">
-      <li>Same method as DS-203: k-means, a sweep of k, the mean silhouette</li>
-      <li>New input: 1,000 complaint vectors, with cosine distance</li>
-      <li>New question: does a cluster match a codebook category, or something else?</li>
+      <li class="frag" data-frag="a">Each group is a <dfn data-term="cluster|clusters|clustering">cluster</dfn>; here, 1,000 complaint vectors with cosine distance</li>
+      <li class="frag" data-frag="b">Near 1: well inside its cluster. Near 0: on the border</li>
+      <li class="frag" data-frag="c">Today's question: does a cluster match a codebook category, or something else?</li>
     </ul>
   </div>
-  <aside class="notes"><p>One minute: participants fitted k-means and chose k with the silhouette in DS-203, so do not teach it again. If someone asks, a = 0.80 and b = 0.88 give (0.88 − 0.80) / 0.88 = 0.09, about the course's values: a complaint barely closer to its own cluster. The session's time goes to the comparison with the categories. Sources: scikit-learn, clustering.</p></aside>
+  <p class="xsmall muted mt-s">More depth: DS-203.</p>
+  <aside class="notes"><p>Press 1: what goes in. Ask how we could tell a good split from a poor one without any labels. Press 2: compare the two distances. Work one out: a = 0.80 and b = 0.88 give (0.88 − 0.80) / 0.88 = 0.09, a complaint barely closer to its own cluster. Press 3: the question that takes the session's time.</p><p>Keep this to two minutes; the method is covered in DS-203. Sources: scikit-learn, clustering.</p></aside>
 </section>
 
 <section class="slide" id="choosing-k" data-lo="LO2">
-  <div class="kicker">Lab 4.3, step 2 (supplied)</div>
-  <h2>The silhouette barely moves with k: complaints have no sharp borders</h2>
+  <div class="kicker">Choosing k (supplied)</div>
+  <h2>Which number of clusters does the silhouette choose?</h2>
   <div class="bars">
-    <div class="row"><span>k = 3</span><div class="bar c-teal" style="--w:50.5%"></div><span class="val">0.101</span></div>
-    <div class="row"><span>k = 5</span><div class="bar c-coral" style="--w:50.5%"></div><span class="val">0.101</span></div>
-    <div class="row"><span>k = 8</span><div class="bar c-teal" style="--w:47.5%"></div><span class="val">0.095</span></div>
-    <div class="row"><span>k = 10</span><div class="bar c-teal" style="--w:55%"></div><span class="val">0.110</span></div>
-    <div class="row"><span>k = 12</span><div class="bar c-teal" style="--w:47%"></div><span class="val">0.094</span></div>
+    <div class="row"><span>k = 3</span><div class="bar c-teal frag" data-frag="a" style="--w:50.5%"></div><span class="val frag" data-frag="a">0.101</span></div>
+    <div class="row"><span>k = 5</span><div class="bar c-coral frag" data-frag="a" style="--w:50.5%"></div><span class="val frag" data-frag="a">0.101</span></div>
+    <div class="row"><span>k = 8</span><div class="bar c-teal frag" data-frag="a" style="--w:47.5%"></div><span class="val frag" data-frag="a">0.095</span></div>
+    <div class="row"><span>k = 10</span><div class="bar c-teal frag" data-frag="a" style="--w:55%"></div><span class="val frag" data-frag="a">0.110</span></div>
+    <div class="row"><span>k = 12</span><div class="bar c-teal frag" data-frag="a" style="--w:47%"></div><span class="val frag" data-frag="a">0.094</span></div>
   </div>
-  <p class="small mt">Mean silhouette, cosine, 1,000 complaints. The silhouette advises; the number of clusters a person can read decides.</p>
-  <aside class="notes"><p>From Lab 4.3, on the stand-in's lexical vectors because no embedding call ran. Bars are scaled to a maximum of 0.2. With a real embedding model the values change; the flat shape is typical of short complaints.</p></aside>
+  <p class="xsmall muted mt-s">Mean silhouette, cosine, 1,000 complaints</p>
+  <p class="small mt-s frag" data-frag="b">It barely moves: complaints have no sharp borders. The silhouette advises; the number of clusters a person can read decides. The course takes five.</p>
+  <aside class="notes"><p>Ask what shape the room expects: one clear peak, or a flat line? Press 1: flat, and near zero for every k. Press 2: how to choose then.</p><p>From Lab 4.3, on the stand-in's lexical vectors because no embedding call ran. Bars are scaled to a maximum of 0.2. With a real embedding model the values change; the flat shape is typical of short complaints.</p></aside>
 </section>
 
 <section class="slide" id="what-clusters-see" data-lo="LO2 LO6">
-  <div class="kicker">Lab 4.3, step 4</div>
-  <h2>The five clusters follow the language, not the topic</h2>
+  <div class="kicker">Five clusters, two explanations</div>
+  <h2>Do the five clusters follow the topic or the language?</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>Agreement of the clusters with</th><th class="num">Adjusted Rand</th></tr>
-      <tr><td>Routing labels (topic)</td><td class="num">0.005</td></tr>
-      <tr class="hl"><td>Guessed variety</td><td class="num">0.643</td></tr>
+      <tr><th>Agreement of the clusters with</th><th class="num"><dfn data-term="adjusted Rand index|adjusted Rand">Adjusted Rand index</dfn></th></tr>
+      <tr><td>Routing labels (topic)</td><td class="num frag" data-frag="a">0.005</td></tr>
+      <tr><td>Guessed variety</td><td class="num frag" data-frag="a">0.643</td></tr>
     </table>
     <ul class="bullets">
-      <li>One cluster is all English, one all formal Arabic</li>
-      <li>Three are mostly Gulf dialect</li>
-      <li>Wording-based vectors see wording</li>
+      <li>0 is chance agreement, 1 the same groups</li>
+      <li class="frag" data-frag="b">One cluster is all English, one all formal Arabic</li>
+      <li class="frag" data-frag="b">Three are mostly Gulf dialect</li>
+      <li class="frag" data-frag="b">Wording-based vectors see wording</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A team names the clusters "topics" and publishes their sizes. They were counting languages.</div>
-  <aside class="notes"><p>From Lab 4.3 on stand-in vectors (hashed character n-grams). A multilingual embedding model should weaken the language effect; whether it removes it is something to measure, not assume. Adjusted Rand: 0 is chance, 1 the same partition.</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>What goes wrong.</b> A team names the clusters "topics" and publishes their sizes. They were counting languages.</div>
+  <aside class="notes"><p>Explain the scale, then take a vote on the heading. Press 1: the language; with topic the agreement is chance. Press 2: what is in the clusters, and why. Press 3: the mistake.</p><p>From Lab 4.3 on stand-in vectors (hashed character n-grams). A multilingual embedding model should weaken the language effect; whether it removes it is something to measure, not assume.</p></aside>
 </section>
 
 <section class="slide" id="campaign-cluster" data-lo="LO2 LO6">
-  <div class="kicker">Lab 4.3, stretch</div>
-  <h2>Every campaign message in the sample lands in one cluster</h2>
+  <div class="kicker">The campaign again</div>
+  <h2>The sample holds 27 messages of the Day 1 campaign. Where do they land?</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">27 of 27</div><div class="lbl">campaign messages in the sample fall in one Gulf sewage cluster, a quarter of it</div></div>
-    <div class="chat">
+    <div class="stat center frag" data-frag="a"><div class="big">27 of 27</div><div class="lbl">campaign messages in the sample fall in one Gulf sewage cluster, a quarter of it</div></div>
+    <div class="chat frag" data-frag="b">
       <div class="msg user"><span class="who">Cluster 3, nearest the centre</span><span class="ar">يا جماعة ترى المجاري طافحة عند مدخل الحي والريحة وايد قوية. الشارع غرقان مويه …</span></div>
     </div>
   </div>
-  <aside class="notes"><p>From Lab 4.3. The campaign found by MinHash on Day 1 shows up again, from another direction. A cluster's size is not a measure of how many citizens share a concern: organised writing inflates it.</p></aside>
+  <aside class="notes"><p>Ask: spread over the five clusters, or together? Press 1: all in one. Ask which complaint then sits nearest that cluster's centre. Press 2: a campaign message.</p><p>From Lab 4.3. The campaign found by MinHash on Day 1 shows up again, from another direction. A cluster's size is not a measure of how many citizens share a concern: organised writing inflates it.</p></aside>
 </section>
 
 <section class="slide" id="check-clusters" data-lo="LO2">
@@ -327,21 +333,21 @@
 </section>
 
 <section class="slide" id="rectifier" data-lo="LO4">
-  <div class="kicker">Lab 4.4, step 2</div>
-  <h2>The gold set measures how far the model's share is off, one variety at a time</h2>
+  <div class="kicker">Measuring the error of a share</div>
+  <h2>A <dfn data-term="rectifier|rectifiers">rectifier</dfn> is the model's share minus the true share, measured on the gold set</h2>
   <table class="t">
     <tr><th>Guessed variety</th><th class="num">Gold n</th><th class="num">Model's share</th><th class="num">True share</th><th class="num">Rectifier</th></tr>
-    <tr><td>Modern Standard Arabic</td><td class="num">127</td><td class="num">0.197</td><td class="num">0.205</td><td class="num">−0.008</td></tr>
-    <tr class="hl"><td>Gulf dialect</td><td class="num">107</td><td class="num">0.187</td><td class="num">0.280</td><td class="num">−0.093</td></tr>
-    <tr><td>English</td><td class="num">66</td><td class="num">0.152</td><td class="num">0.121</td><td class="num">+0.030</td></tr>
+    <tr><td>Formal Arabic</td><td class="num">127</td><td class="num">0.197</td><td class="num">0.205</td><td class="num frag" data-frag="a">−0.008</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">107</td><td class="num">0.187</td><td class="num">0.280</td><td class="num frag" data-frag="b">−0.093</td></tr>
+    <tr><td>English</td><td class="num">66</td><td class="num">0.152</td><td class="num">0.121</td><td class="num frag" data-frag="b">+0.030</td></tr>
   </table>
-  <p class="small mt-s">Corrected count = model's count − complaints × rectifier, summed over varieties.</p>
-  <aside class="notes"><p>The rectifier is the core of prediction-powered inference (Angelopoulos, Bates, Fannjiang, Jordan and Zrnic, Science, 2023): the model labels everything, a human sample measures its bias. Stratifying by variety is the course's choice because the bias differs by variety. The variety is guessed on the gold set too, so strata match. Sources: Prediction-powered inference.</p></aside>
+  <p class="small mt-s frag" data-frag="c">Corrected count = model's count − complaints × rectifier, summed over varieties.</p>
+  <aside class="notes"><p>The share is the share of complaints that are about water and sewage. Press 1: the first row, done together. Have the room work out the other two. Press 2: a large under-count for Gulf, a small over-count for English; the last figure is rounded after the subtraction. Ask how to use these to repair a count. Press 3: the formula.</p><p>The rectifier is the core of prediction-powered inference (Angelopoulos, Bates, Fannjiang, Jordan and Zrnic, Science, 2023): the model labels everything, a human sample measures its bias. Stratifying by variety is the course's choice because the bias differs by variety. The variety is guessed on the gold set too, so strata match. Sources: Prediction-powered inference.</p></aside>
 </section>
 
 <section class="slide" id="correction-worked" data-lo="LO4">
   <div class="kicker">A worked example</div>
-  <h2>The Gulf rectifier adds about 93 water complaints for every 1,000 Gulf complaints</h2>
+  <h2>How many complaints does the Gulf rectifier add for every 1,000?</h2>
   <div class="flow">
     <div class="step c-teal"><b>Model's share</b>0.187 of Gulf gold complaints</div>
     <div class="arrow">−</div>
@@ -349,62 +355,63 @@
     <div class="arrow">=</div>
     <div class="step c-coral"><b>Rectifier</b>−0.093</div>
   </div>
-  <p class="small mt">Corrected count = model's count − complaints × rectifier. For 1,000 Gulf complaints: model's count + 1,000 × 0.093 = model's count + 93.</p>
-  <aside class="notes"><p>From Lab 4.4: −0.0935 before rounding. Each variety gets its own rectifier, and each district's corrected count is the sum over its varieties. A district with many Gulf complaints gains most; District D-06, mostly formal Arabic and English, gains almost nothing because the other two rectifiers nearly cancel.</p></aside>
+  <p class="small mt frag" data-frag="a">Corrected count = model's count − complaints × rectifier. For 1,000 Gulf complaints: model's count + 1,000 × 0.093 = model's count + 93.</p>
+  <p class="small mt-s frag" data-frag="b">A district with many Gulf complaints gains most.</p>
+  <aside class="notes"><p>Have the room put 1,000 complaints into the formula; watch the two minus signs. Press 1: 93 more. Ask which districts will gain most. Press 2: those that write in Gulf dialect.</p><p>From Lab 4.4: −0.0935 before rounding. Each variety gets its own rectifier, and each district's corrected count is the sum over its varieties. District D-06, mostly formal Arabic and English, gains almost nothing because the other two rectifiers nearly cancel.</p></aside>
 </section>
 
 <section class="slide" id="corrected-rates" data-lo="LO4">
-  <div class="kicker">Lab 4.4, steps 3 and 4</div>
-  <h2>The Gulf-speaking districts move up; District D-06 does not move</h2>
+  <div class="kicker">Before and after</div>
+  <h2>The <dfn data-term="naive rate|naive rates">naive rate</dfn> uses the model's count as it is. What does the correction change?</h2>
   <table class="t">
     <tr><th>Per 10,000 residents</th><th class="num">Gulf share</th><th class="num">Naive</th><th class="num">Corrected</th><th class="num">95% interval</th></tr>
-    <tr class="hl"><td>District D-05</td><td class="num">56%</td><td class="num">46.5</td><td class="num">56.4</td><td class="num">49.6 to 63.7</td></tr>
-    <tr><td>District D-09</td><td class="num">55%</td><td class="num">38.5</td><td class="num">47.9</td><td class="num">41.4 to 54.9</td></tr>
-    <tr><td>District D-12</td><td class="num">48%</td><td class="num">39.0</td><td class="num">47.2</td><td class="num">41.1 to 53.7</td></tr>
-    <tr><td>District D-08</td><td class="num">18%</td><td class="num">21.5</td><td class="num">22.7</td><td class="num">17.2 to 27.0</td></tr>
-    <tr><td>District D-06</td><td class="num">13%</td><td class="num">23.8</td><td class="num">23.8</td><td class="num">18.2 to 28.1</td></tr>
+    <tr><td>District D-05</td><td class="num">56%</td><td class="num">46.5</td><td class="num frag" data-frag="a">56.4</td><td class="num frag" data-frag="b">49.6 to 63.7</td></tr>
+    <tr><td>District D-09</td><td class="num">55%</td><td class="num">38.5</td><td class="num frag" data-frag="a">47.9</td><td class="num frag" data-frag="b">41.4 to 54.9</td></tr>
+    <tr><td>District D-12</td><td class="num">48%</td><td class="num">39.0</td><td class="num frag" data-frag="a">47.2</td><td class="num frag" data-frag="b">41.1 to 53.7</td></tr>
+    <tr><td>District D-08</td><td class="num">18%</td><td class="num">21.5</td><td class="num frag" data-frag="a">22.7</td><td class="num frag" data-frag="b">17.2 to 27.0</td></tr>
+    <tr><td>District D-06</td><td class="num">13%</td><td class="num">23.8</td><td class="num frag" data-frag="a">23.8</td><td class="num frag" data-frag="b">18.2 to 28.1</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 4.4 (synthetic labels). The complaints are a census, so the interval comes only from the 300 gold complaints, resampled within each variety. The naive rate has no interval, which makes it look more certain than it is.</p></aside>
+  <aside class="notes"><p>Ask for a guess for the last row: up, down or the same? Press 1: the Gulf-speaking districts move up by about nine; District D-06 does not move. Ask where an interval can come from, when every complaint is counted. Press 2: only from the gold set, 300 complaints resampled within each variety.</p><p>From Lab 4.4 (synthetic labels). The naive rate has no interval, which makes it look more certain than it is.</p></aside>
 </section>
 
 <section class="slide" id="against-truth" data-lo="LO4 LO6">
   <div class="kicker">Only in a course: the truth</div>
-  <h2>The correction restores the gap between districts, which is what the director compares</h2>
+  <h2>Is the corrected map closer to the truth?</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">22.7 → 32.6</div><div class="lbl">District D-05 minus District D-06, naive then corrected; the true gap is 31.9</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">22.7 → 32.6</div><div class="lbl">District D-05 minus District D-06, naive then corrected; the true gap is 31.9</div></div>
     <ul class="bullets">
-      <li>Average error per district: naive 2.6, corrected 2.6</li>
-      <li>All 12 intervals contain the true rate</li>
-      <li>The correction trades a hidden bias for a visible variance</li>
+      <li class="frag" data-frag="b">Average error per district: naive 2.6, corrected 2.6</li>
+      <li class="frag" data-frag="c">All 12 intervals contain the true rate</li>
+      <li class="frag" data-frag="c">The correction trades a hidden error for a visible uncertainty</li>
     </ul>
   </div>
-  <aside class="notes"><p>The data are synthetic, so the true category of every complaint is known (solutions/truth). In a real project the gold set is the only access to the truth. Be honest about the second bullet: with 300 gold complaints the rectifiers are noisy, so the average error barely falls. The comparison between districts is what improves.</p></aside>
+  <aside class="notes"><p>Press 1: the gap between the two districts, which is what the director compares, is nearly right after the correction. Ask whether the average error per district fell too. Press 2: it did not. Press 3: what was gained.</p><p>The data are synthetic, so the true category of every complaint is known (solutions/truth). In a real project the gold set is the only access to the truth. Be honest about the average: with 300 gold complaints the rectifiers are noisy, so it barely falls. The comparison between districts is what improves.</p></aside>
 </section>
 
 <section class="slide" id="campaign-rate" data-lo="LO4 LO6">
-  <div class="kicker">Lab 4.4, stretch</div>
-  <h2>Counted message by message, one campaign would double District D-05's rate</h2>
+  <div class="kicker">One choice from Day 1</div>
+  <h2>What would District D-05's rate be with every campaign message counted?</h2>
   <table class="t">
     <tr><th>District D-05, per 10,000</th><th class="num">Naive</th><th class="num">Corrected</th></tr>
     <tr><td>Campaign counted as one issue</td><td class="num">46.5</td><td class="num">56.4</td></tr>
-    <tr class="hl"><td>Campaign's 582 messages counted</td><td class="num">98.6</td><td class="num">113.2</td></tr>
+    <tr><td>Campaign's 582 messages counted</td><td class="num frag" data-frag="a">98.6</td><td class="num frag" data-frag="a">113.2</td></tr>
   </table>
-  <p class="small mt-s">Every choice from Day 1 reaches the published number: copies, the campaign rule, redaction, the variety guess.</p>
-  <aside class="notes"><p>From the stretch of Lab 4.4. This is the slide that ties the course together for the capstone defence: every measurement choice is a line in the rate's version record.</p></aside>
+  <p class="small mt-s frag" data-frag="b">Every choice from Day 1 reaches the published number: copies, the campaign rule, redaction, the variety guess.</p>
+  <aside class="notes"><p>Take guesses: a little more, half as much again, double? Press 1: double. Ask which other choices of the week sit inside this number. Press 2: the list.</p><p>From the stretch of Lab 4.4. This is the slide that ties the course together for the capstone defence: every measurement choice is a line in the rate's version record.</p></aside>
 </section>
 
 <section class="slide" id="four-counts" data-lo="LO4 LO2">
   <div class="kicker">The week in one table</div>
-  <h2>Four instruments count the same complaints, and only one comes with an interval</h2>
+  <h2>Four instruments counted the same complaints. Which one would you publish?</h2>
   <table class="t">
     <tr><th>Per 10,000 residents</th><th class="num">District D-05</th><th class="num">District D-06</th></tr>
     <tr><td>Starter word list (Day 2)</td><td class="num">23.1</td><td class="num">26.7</td></tr>
     <tr><td>Grown word list (Day 2)</td><td class="num">61.7</td><td class="num">32.5</td></tr>
     <tr><td>Prompted labeller's labels, naive</td><td class="num">46.5</td><td class="num">23.8</td></tr>
-    <tr class="hl"><td>Prompted labeller's labels, corrected</td><td class="num">56.4 (49.6 to 63.7)</td><td class="num">23.8 (18.2 to 28.1)</td></tr>
+    <tr><td>Prompted labeller's labels, corrected</td><td class="num">56.4 (49.6 to 63.7)</td><td class="num">23.8 (18.2 to 28.1)</td></tr>
   </table>
-  <p class="small mt-s">Only in a course do we know the truth: District D-05's true rate is 55.0.</p>
-  <aside class="notes"><p>All four rows count the same complaints: copies removed, the campaign set aside as one issue. The word-list rows are from Lab 2.1, the others from Lab 4.4. The starter list ranks the districts the wrong way round; the grown list over-counts because it counts second sentences about water. The corrected rate is the only one measured against a human sample.</p></aside>
+  <p class="small mt-s frag">Only in a course do we know the truth: District D-05's true rate is 55.0. And only the last row says how far off it may be.</p>
+  <aside class="notes"><p>Give pairs a minute to choose a row and a reason that does not need the truth. Press 1: the truth, and the reason that holds without it.</p><p>All four rows count the same complaints: copies removed, the campaign set aside as one issue. The word-list rows are from Lab 2.1, the others from Lab 4.4. The starter list ranks the districts the wrong way round; the grown list over-counts because it counts second sentences about water. The corrected rate is the only one measured against a human sample.</p></aside>
 </section>
 
 <section class="slide" id="check-corrected" data-lo="LO4">
@@ -424,14 +431,14 @@
 </section>
 
 <section class="slide" id="capstone-choice" data-lo="LO6">
-  <div class="kicker">Lab 4.4, step 5</div>
+  <div class="kicker">Your capstone corpus</div>
   <h2>Choose the corpus you will defend</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Public libraries network</h4><p class="small mb0">Facilities feedback per branch, corrected, for the renovation budget. Six branches, 2,575 documents.</p></div>
     <div class="card c-coral"><h4>Social support office</h4><p class="small mb0">Late-payment enquiries per region and month, with intervals: national or regional?</p></div>
   </div>
-  <p class="small mt">Each has personal data to redact, a 200-document gold set with two coders, recorded runs and a brief. A public corpus needs the trainer's approval.</p>
-  <aside class="notes"><p>Both corpora are synthetic and built like the corpus of the fictional government complaints centre (the case organisation), so every lab of the course applies. The choice is saved to artifacts/day4/capstone_choice.json with the hardest measurement choice the participant expects to defend.</p></aside>
+  <p class="small mt frag">Each has personal data to redact, a 200-document gold set with two coders, recorded runs and a brief. A public corpus needs the trainer's approval.</p>
+  <aside class="notes"><p>Read the two questions aloud. Press 1: what comes with each corpus. Participants choose in the lab, not now.</p><p>Both corpora are synthetic and built like the corpus of the fictional government complaints centre (the case organisation), so every lab of the course applies. The choice is saved to artifacts/day4/capstone_choice.json with the hardest measurement choice the participant expects to defend.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-4" data-auto="lab" data-lab="4.4">
@@ -442,11 +449,11 @@
   <div class="kicker">Day 4 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Valid is not right</h4><p class="small mb0">A schema checks form; field-level precision and recall check truth.</p></div>
-    <div class="card c-coral"><h4>A cluster is a lens</h4><p class="small mb0">It shows what the vectors see, here language and a campaign, not a category.</p></div>
-    <div class="card c-purple"><h4>Correct, then compare</h4><p class="small mb0">A human sample turns a biased count into an estimate with an interval.</p></div>
+    <div class="card c-teal frag"><h4>Valid is not right</h4><p class="small mb0">A schema checks form; field-level precision and recall check truth.</p></div>
+    <div class="card c-coral frag"><h4>A cluster is a lens</h4><p class="small mb0">It shows what the vectors see, here language and a campaign, not a category.</p></div>
+    <div class="card c-purple frag"><h4>Correct, then compare</h4><p class="small mb0">A human sample turns a biased count into an estimate with an interval.</p></div>
   </div>
-  <aside class="notes"><p>Ask: which correction from today would change a decision at the complaints centre? Usually the district comparison.</p></aside>
+  <aside class="notes"><p>Press 1: form and truth. Press 2: clusters. Press 3: the corrected rate. Then ask which correction from today would change a decision at the complaints centre. Usually the district comparison.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
