@@ -92,8 +92,9 @@ U.check(S[same_label & off].mean() > S[~same_label].mean(), "same-label complain
 # ## 2 · k-means for several k (4')
 #
 # K-means splits the complaints into k groups, each around its own centre. The silhouette says how much closer a
-# complaint is to its own group than to the next one (DS-203 has more depth). The cell below is supplied: it fits k-means for k = 3 to 12 (`n_init=10`, `random_state=306`) and reports the mean silhouette
-# (cosine) for each. Run it, then read which k is best and how much better it is than k = 5.
+# complaint is to its own group than to the next one (DS-203 has more depth). The cell below is supplied: it fits
+# k-means for k = 3 to 12 (`n_init=10`, `random_state=306`) and reports the mean silhouette (cosine) for each. Run it,
+# then read which k is best and how much better it is than k = 5.
 
 # %%
 KS = list(range(3, 13))

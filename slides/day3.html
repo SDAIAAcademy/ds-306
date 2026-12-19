@@ -38,7 +38,7 @@
     <span class="seg c-purple frag" data-frag="b">Reply with JSON only: {"labels": [{"id": …, "label": …}]}</span>
   </div>
   <div class="legend"><span class="c-teal">Role</span><span class="c-cyan">Unit and rule</span><span class="c-coral frag" data-frag="a">Label set</span><span class="c-purple frag" data-frag="b">Format</span></div>
-  <aside class="notes"><p>Read the first two sentences. Ask what is still missing before 20,000 replies can be counted. Press 1: the fixed list of labels. Press 2: the fixed form of the reply. The labels are the exact codes, so reading a reply is a lookup, not an interpretation.</p><p>From data/prompts/label_p1.md. One column of the codebook did not make it into the prompt, "does not include"; that omission is one of the reasons for tomorrow's corrections.</p></aside>
+  <aside class="notes"><p>Read the first two sentences. The section slide named one part that is still missing, a fixed form of reply. Ask what else is missing before 20,000 replies can be counted. Press 1: the fixed list of labels. Press 2: the form of the reply. The labels are the exact codes, so reading a reply is a lookup, not an interpretation.</p><p>From data/prompts/label_p1.md. One column of the codebook did not make it into the prompt, "does not include"; that omission is one of the reasons for tomorrow's corrections.</p></aside>
 </section>
 
 <section class="slide" id="batch-and-budget" data-lo="LO2">
@@ -78,7 +78,7 @@
     <tr><td>Date</td><td>The day of the run</td></tr>
   </table>
   <div class="callout warn mt frag" data-frag="b"><b>What goes wrong.</b> A model name stays while the weights behind an endpoint change. Without the date and the prompt hash, a published rate cannot be reproduced.</div>
-  <aside class="notes"><p>Collect answers on the board. Press 1: what the course records. Compare with the board; many rooms forget the date. Ask why the model's name is not enough. Press 2: the weights behind it can change.</p><p>Gemma 4 31B Instruct is an open-weight model from Google; check that its free endpoint is still listed on OpenRouter before a cohort. An Arabic-capable alternative is ALLaM 7B, published on the Hugging Face Hub, which a centre would serve locally (llama.cpp, Ollama) when text may not leave its servers. Sources: OpenRouter Gemma 4 31B model page; ALLaM 7B Instruct model card.</p></aside>
+  <aside class="notes"><p>The section slide named three things: model, prompt version and settings. Ask what else belongs in the record. Press 1: what the course records. Many rooms forget the date. Ask why the model's name is not enough. Press 2: the weights behind it can change.</p><p>Gemma 4 31B Instruct is an open-weight model from Google; check that its free endpoint is still listed on OpenRouter before a cohort. An Arabic-capable alternative is ALLaM 7B, published on the Hugging Face Hub, which a centre would serve locally (llama.cpp, Ollama) when text may not leave its servers. Sources: OpenRouter Gemma 4 31B model page; ALLaM 7B Instruct model card.</p></aside>
 </section>
 
 <section class="slide" id="prompted-results" data-lo="LO2">
@@ -144,7 +144,7 @@
   </div>
   <p class="small mt frag" data-frag="c">This is <dfn>run-to-run variation</dfn>. Today the second number is the baseline: an edit matters only if it changes more labels than sending the same text again.</p>
   <p class="xsmall muted mt-s">More depth: DS-206.</p>
-  <aside class="notes"><p>Ask the heading, and for a guess in percent. Press 1: at temperature 0.7, one complaint in five does not keep its label over three runs. Press 2: at temperature 0 the labels nearly always stay, but not always. Press 3: the name, and the use of the second number today.</p><p>Both numbers are supplied, from the course's recorded runs (synthetic); depth on measuring this variation is in DS-206. The 80.3% enters the annotator criteria in session 4; the 1.9% is the baseline of Lab 3.2.</p></aside>
+  <aside class="notes"><p>Ask for a guess in percent: how many complaints keep one label over three runs? Press 1: at temperature 0.7, one complaint in five does not keep its label over three runs. Press 2: at temperature 0 the labels nearly always stay, but not always. Press 3: the name, and the use of the second number today.</p><p>Both numbers are supplied, from the course's recorded runs (synthetic); depth on measuring this variation is in DS-206. The 80.3% enters the annotator criteria in session 4; the 1.9% is the baseline of Lab 3.2.</p></aside>
 </section>
 
 <section class="slide" id="beyond-accuracy" data-lo="LO5">
@@ -158,7 +158,7 @@
     </ul>
     <div class="card c-teal frag" data-frag="d"><h4>CheckList</h4><p class="small mb0">Ribeiro, Wu, Guestrin and Singh (2020) organised these tests into a checklist and found failures in models with high accuracy.</p></div>
   </div>
-  <aside class="notes"><p>Ask how the room would find out whether the word "urgent" sways the labeller. Press 1: change that one thing and nothing else. Press 2: the first kind of test; another district's name is an example. Press 3: the second kind; after "the water is back" the label must not move toward water. Press 4: where the tests come from.</p><p>CheckList also has minimum functionality tests (small sets of simple cases with known labels); the course uses the two kinds that compare a text with its edited copy. The tests are written before the results, like the criteria of session 4. Sources: Ribeiro, Wu, Guestrin and Singh (2020), ACL.</p></aside>
+  <aside class="notes"><p>Ask for one small edit to a complaint that should not change its category. Press 1: the complaint and its edited copy are a minimal pair. Press 2: the first kind of test, which is what the room has just proposed; another district's name is an example. Press 3: the second kind; after "the water is back" the label must not move toward water. Press 4: where the tests come from.</p><p>CheckList also has minimum functionality tests (small sets of simple cases with known labels); the course uses the two kinds that compare a text with its edited copy. The tests are written before the results, like the criteria of session 4. Sources: Ribeiro, Wu, Guestrin and Singh (2020), ACL.</p></aside>
 </section>
 
 <section class="slide" id="five-tests" data-lo="LO5">
@@ -251,7 +251,7 @@
       <li class="frag" data-frag="b">A directional test can read the probability, not only the label</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask where else one could look, if not at the label. Press 1: at the probability; it rose in one sentence out of five. Press 2: why that matters.</p><p>From Lab 3.2. The word list of Day 2 flagged all 105 as water; the sparse classifier leans toward water but does not cross over. The prompted labeller's outputs are labels only, so its directional tests read labels. The test table that goes to session 4 uses labels, because labels feed the counts.</p></aside>
+  <aside class="notes"><p>The section slide said where to look: at the probability behind the label. Ask in how many of the 105 sentences the probability of water rose by more than 0.10. Press 1: 22, about one in five. Press 2: why that matters.</p><p>From Lab 3.2. The word list of Day 2 flagged all 105 as water; the sparse classifier leans toward water but does not cross over. The prompted labeller's outputs are labels only, so its directional tests read labels. The test table that goes to session 4 uses labels, because labels feed the counts.</p></aside>
 </section>
 
 <section class="slide" id="test-table" data-lo="LO5">
@@ -305,7 +305,7 @@
     <tr><td>Gulf dialect</td><td class="num">120</td><td class="num frag" data-frag="a">0.872</td><td class="num frag" data-frag="b">0.685</td></tr>
     <tr><td>English</td><td class="num">66</td><td class="num frag" data-frag="a">0.772</td><td class="num frag" data-frag="b">0.824</td></tr>
   </table>
-  <p class="small mt-s frag" data-frag="c">This is a <dfn data-term="dialect gap|dialect gaps">dialect gap</dfn>: the labeller falls short of the coders on Gulf dialect, not elsewhere.</p>
+  <p class="small mt-s frag" data-frag="c">The labeller scores lower on Gulf dialect than on the other varieties: a <dfn data-term="dialect gap|dialect gaps">dialect gap</dfn>. Only there does it fall short of the coders.</p>
   <aside class="notes"><p>Ask the heading. Press 1: Gulf dialect; the centre's coders include Gulf speakers. Press 2: the labeller is the other way round, best on formal Arabic and worst on Gulf. Press 3: the name of the problem. It is not "Arabic is hard"; formal Arabic is fine.</p><p>From Lab 3.3 on the recorded run.</p></aside>
 </section>
 

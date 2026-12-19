@@ -89,7 +89,7 @@
     <tr><td>English</td><td class="num">8</td><td class="num frag" data-frag="a">11</td><td class="num frag" data-frag="a">0.727</td><td class="num frag" data-frag="a">1.000</td></tr>
     <tr><td>All</td><td class="num">64</td><td class="num frag" data-frag="c">42</td><td class="num frag" data-frag="c">0.762</td><td class="num frag" data-frag="c">0.500</td></tr>
   </table>
-  <aside class="notes"><p>Press 1: formal Arabic and English: every water complaint is found, with some false alarms. Ask how many of the 32 Gulf complaints get a flag: a few, half, none? Press 2: none; precision is "none" because nothing was flagged, so there is nothing to be right about. Press 3: all together, 32 of 64, which hides two perfect rows and one empty one.</p><p>This is why every score in the course is read by variety. From Lab 2.1 on the gold set.</p></aside>
+  <aside class="notes"><p>Press 1: formal Arabic and English: every water complaint is found, with some false alarms. Press 2: no Gulf complaint is flagged, as the slide before suggests: the list holds no Gulf word. Precision is "none" because nothing was flagged, so there is nothing to be right about. Ask for the recall over all three varieties. Press 3: 32 of 64, or 0.500, which hides two perfect rows and one empty one.</p><p>This is why every score in the course is read by variety. From Lab 2.1 on the gold set.</p></aside>
 </section>
 
 <section class="slide" id="precision-recall-plain" data-lo="LO2">
@@ -111,7 +111,7 @@
     <div class="card c-cyan frag"><h4>Other meanings</h4><p class="small mb0">10 false alarms: 6 complaints about another problem with a second sentence about water, and 4 about the toilets of a park.</p></div>
     <div class="card c-purple frag"><h4>Negation</h4><p class="small mb0">Sentences that say the water is working again, then name another problem: 70 of 105 are flagged.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: the misses, which the table already showed. Then ask how a complaint can contain a listed word and not be about water. Press 2: a second topic, and the toilets: "دورات المياه", literally "rooms of water". Press 3: a third way, tested on 105 sentences written for it.</p><p>From Lab 2.1. The negated sentences come from data/minimal_pairs.csv, for example "عادت المياه إلى منزلنا والحمد لله، لكن …": each says the water is working again, then complains about something else, so none is a water complaint. The 35 that escape are the Gulf ones, which use <span class="ar">الماي</span>: they escape for the wrong reason. The two-problem rule of the codebook (the main problem is the label) is what turns a second sentence about water into a false alarm.</p></aside>
+  <aside class="notes"><p>Press 1: the misses, which the table already showed. Then ask how a complaint can contain a listed word and not be about water. One way is on the section slide, a second topic; ask for another. Press 2: the second topic, and the toilets: "دورات المياه", literally "rooms of water". Then say that 105 test sentences state that the water is working again and go on to another problem. Ask how many of them the list flags. Press 3: 70.</p><p>From Lab 2.1. The negated sentences come from data/minimal_pairs.csv, for example "عادت المياه إلى منزلنا والحمد لله، لكن …": each says the water is working again, then complains about something else, so none is a water complaint. The 35 that escape are the Gulf ones, which use <span class="ar">الماي</span>: they escape for the wrong reason. The two-problem rule of the codebook (the main problem is the label) is what turns a second sentence about water into a false alarm.</p></aside>
 </section>
 
 <section class="slide" id="grow-from-pool" data-lo="LO2">
@@ -257,7 +257,7 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
 
 <section class="slide" id="interval-width" data-lo="LO2">
   <div class="kicker">Reading an interval</div>
-  <h2>The interval for English is twice as wide because it rests on 66 complaints</h2>
+  <h2>The interval for English is more than twice as wide because it rests on 66 complaints</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li class="frag" data-frag="a"><b><dfn>Bootstrap</dfn></b>: resample the gold complaints with replacement, recompute the score, repeat 2,000 times. The middle 95% of the results is the interval</li>
@@ -265,7 +265,7 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
     </ul>
     <div class="callout warn frag" data-frag="c"><b>What goes wrong.</b> "English is 0.924 and Arabic 0.921, so they are equal." The intervals say the gold set cannot tell.</div>
   </div>
-  <aside class="notes"><p>Press 1: where an interval comes from. Ask how many English gold complaints would make the English interval as narrow as the overall one. Press 2: the rule; half the width needs about four times 66, so close to 300. That is a gold-set design question for the capstone. Press 3: the sentence to keep out of a report.</p></aside>
+  <aside class="notes"><p>Press 1: where an interval comes from. Ask how many English gold complaints would halve the width of the English interval. Press 2: the rule; half the width needs about four times 66, or 264. That is a gold-set design question for the capstone. Press 3: the sentence to keep out of a report.</p></aside>
 </section>
 
 <section class="slide" id="word-vs-char" data-lo="LO2">

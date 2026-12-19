@@ -10,6 +10,8 @@ Revised to the pacing standard. Data, lab code, answer keys, outcome tags and me
 - Day 1 opens with the course map and one slide on what the course assumes. Slides and labs no longer ask
   participants to remember another course; other courses are named only for more depth.
 - Tables say "Formal Arabic" where they said "Modern Standard Arabic"; Day 1 gives both names.
+- Day 3 defines the dialect gap as scoring lower on one variety than on another. Day 4 explains cosine distance and no
+  longer calls the complaint nearest the campaign cluster's centre a campaign message.
 - Labs 2.4 and 4.3: wording of one checkpoint question and of the k-means introduction. No code changed.
 - The closing slide points to DS-309 instead of DS-311, which is a prerequisite of this course.
 
