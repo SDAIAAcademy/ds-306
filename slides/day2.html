@@ -29,24 +29,24 @@
 </section>
 
 <section class="slide" id="recall-gold" data-lo="LO2">
-  <div class="kicker">Recall from DS-311</div>
-  <h2>You built gold sets in DS-311; here one is supplied with its agreement measured</h2>
+  <div class="kicker">The reference for every score</div>
+  <h2>The <dfn data-term="gold set|gold sets|gold label|gold labels">gold set</dfn>: 300 complaints with a label that people agreed on</h2>
   <div class="cols cols-2">
     <div class="flow">
-      <div class="step c-teal"><b>Codebook</b>Eight categories</div>
-      <div class="arrow">→</div>
-      <div class="step c-cyan"><b>Two coders</b>Kappa 0.829</div>
-      <div class="arrow">→</div>
-      <div class="step c-purple"><b>Adjudicated</b>300 gold labels</div>
+      <div class="step c-teal frag" data-frag="a"><b>Codebook</b>Eight categories</div>
+      <div class="arrow frag" data-frag="a">→</div>
+      <div class="step c-cyan frag" data-frag="a"><b>Two coders</b><dfn>Kappa</dfn> 0.829: agreement corrected for chance, 1 is perfect</div>
+      <div class="arrow frag" data-frag="a">→</div>
+      <div class="step c-purple frag" data-frag="a"><b><dfn data-term="adjudicated|adjudication">Adjudicated</dfn></b>Differences settled: 300 gold labels</div>
     </div>
-    <div class="bars">
+    <div class="bars frag" data-frag="b">
       <div class="row"><span>Gulf dialect</span><div class="bar c-coral" style="--w:100%"></div><span class="val">120</span></div>
       <div class="row"><span>Formal Arabic</span><div class="bar c-teal" style="--w:95%"></div><span class="val">114</span></div>
       <div class="row"><span>English</span><div class="bar c-cyan" style="--w:55%"></div><span class="val">66</span></div>
     </div>
   </div>
-  <p class="small mt">Every score today is computed against the adjudicated label. The gold set is a random sample, so small groups get wide intervals.</p>
-  <aside class="notes"><p>One recall slide, no lab step. Guidelines, coder training, agreement and adjudication are DS-311's; this course uses the result. Kappa 0.829 is the two coders' agreement before adjudication, from data/gold.csv; it is the bar the prompted labeller meets on Day 3. Gulf 120, formal Arabic 114, English 66: 66 English complaints is the limit of what the gold set can say about English. Codebook boundaries are in data/codebook.md, version 3.</p></aside>
+  <p class="small mt frag" data-frag="c">Every score today is computed against the adjudicated label, by language variety. The gold set is a random sample, so small groups get wide intervals.</p>
+  <aside class="notes"><p>Press 1: how the labels were made, with the two words the week needs, kappa and adjudicated. Ask which of the three language varieties has the fewest gold complaints. Press 2: English, with 66: that is the limit of what the gold set can say about English. Press 3: how the set is used.</p><p>The set is supplied; the lines on the slide are all the room needs. Depth on guidelines, coder training, agreement and adjudication is in DS-311. Kappa 0.829 is the two coders' agreement before adjudication, from data/gold.csv; it is the bar the prompted labeller meets on Day 3. Codebook boundaries are in data/codebook.md, version 3.</p></aside>
 </section>
 
 <section class="slide" id="oldest-instrument" data-lo="LO2">
@@ -54,97 +54,99 @@
   <h2>A word list is the oldest text classifier: a complaint with a listed word is counted</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Readable</b>: anyone can print the list and audit it</li>
-      <li><b>Cheap</b>: no training data, no model call, no text leaves the computer</li>
-      <li><b>Untested</b> until someone scores it: a list that works on one kind of text can fail on another</li>
+      <li class="frag" data-frag="a"><b>Readable</b>: anyone can print the list and audit it</li>
+      <li class="frag" data-frag="a"><b>Cheap</b>: no training data, no model call, no text leaves the computer</li>
+      <li class="frag" data-frag="b"><b>Untested</b> until someone scores it: a list that works on one kind of text can fail on another</li>
     </ul>
-    <div class="card c-teal"><h4>You have met one</h4><p class="small mb0">The pre-work scored a supplied keyword list: accuracy 0.857 on the gold set. Today you write a list for one category and measure it by language.</p></div>
+    <div class="card c-teal frag" data-frag="b"><h4>The pre-work list</h4><p class="small mb0">It labelled 0.857 of the gold set right (its accuracy). Today you write a list for one category and measure it by variety.</p></div>
   </div>
-  <aside class="notes"><p>Grimmer and Stewart (2013) review dictionary methods for political texts: a dictionary built for one domain can perform poorly in another, so it must be validated on the texts where it is used. The course turns that advice into numbers: precision and recall per language on the gold set. Sources: Grimmer and Stewart (2013), Political Analysis.</p></aside>
+  <div class="callout recap mt frag" data-frag="c"><b>Recap.</b> <dfn>Precision</dfn>: of the complaints flagged, the share that belong. <dfn>Recall</dfn>: of the complaints that belong, the share flagged.</div>
+  <aside class="notes"><p>Ask why a manager would like this method. Press 1: it is readable and cheap. Press 2: what is usually missing, a test. Press 3: the two numbers of that test, from the pre-work notebook; the slide after next reads them on real counts.</p><p>Grimmer and Stewart (2013) review dictionary methods for political texts: a dictionary built for one domain can perform poorly in another, so it must be validated on the texts where it is used. The course turns that advice into numbers. Depth on precision and recall is in AE-201. Sources: Grimmer and Stewart (2013), Political Analysis.</p></aside>
 </section>
 
 <section class="slide" id="three-vocabularies" data-lo="LO2">
-  <div class="kicker">Lab 2.1, step 2</div>
+  <div class="kicker">Water and sewage, in words</div>
   <h2>One category needs three vocabularies: formal Arabic, Gulf and English</h2>
   <table class="t">
     <tr><th>Meaning</th><th>Formal Arabic</th><th>Gulf spelling</th><th>English</th></tr>
-    <tr><td>water</td><td><span class="ar">مياه</span></td><td><span class="ar">ماي، مويه</span></td><td>water</td></tr>
-    <tr><td>sewage</td><td><span class="ar">صرف صحي</span></td><td><span class="ar">مجاري</span></td><td>sewage</td></tr>
-    <tr><td>overflowing</td><td><span class="ar">طفح</span></td><td><span class="ar">طافحة</span></td><td>overflowing</td></tr>
-    <tr><td>pipe</td><td><span class="ar">أنبوب</span></td><td><span class="ar">ماسورة</span></td><td>pipe</td></tr>
-    <tr><td>leak</td><td><span class="ar">تسرب</span></td><td><span class="ar">تسريب</span></td><td>leak</td></tr>
+    <tr><td>water</td><td><span class="ar">مياه</span></td><td class="frag" data-frag="a"><span class="ar">ماي، مويه</span></td><td>water</td></tr>
+    <tr><td>sewage</td><td><span class="ar">صرف صحي</span></td><td class="frag" data-frag="a"><span class="ar">مجاري</span></td><td>sewage</td></tr>
+    <tr><td>overflowing</td><td><span class="ar">طفح</span></td><td class="frag" data-frag="a"><span class="ar">طافحة</span></td><td>overflowing</td></tr>
+    <tr><td>pipe</td><td><span class="ar">أنبوب</span></td><td class="frag" data-frag="a"><span class="ar">ماسورة</span></td><td>pipe</td></tr>
+    <tr><td>leak</td><td><span class="ar">تسرب</span></td><td class="frag" data-frag="a"><span class="ar">تسريب</span></td><td>leak</td></tr>
   </table>
-  <p class="small mt-s">The starter list has only the formal Arabic and English words. Matching ignores the article and the one-letter prefixes in front of a word.</p>
-  <aside class="notes"><p>Ask the room for Gulf words before showing the third column. The matching runs after the Day 1 normalisation and spelling map, so ة and ه, or أ and ا, do not matter. The Gulf words are not in the spelling map: they are different words, not different spellings.</p></aside>
+  <p class="small mt-s frag" data-frag="b">The starter list has only the formal Arabic and English words. Matching ignores the article and the one-letter prefixes in front of a word.</p>
+  <aside class="notes"><p>Ask the room for the Gulf word in each row. Press 1: the Gulf column. Press 2: what the lab's starter list holds.</p><p>The matching runs after the Day 1 normalisation and spelling map, so ة and ه, or أ and ا, do not matter. The Gulf words are not in the spelling map: they are different words, not different spellings.</p></aside>
 </section>
 
 <section class="slide" id="starter-scores" data-lo="LO2">
-  <div class="kicker">Lab 2.1, step 2</div>
-  <h2>The starter list finds every formal and English water complaint, and no Gulf one</h2>
+  <div class="kicker">The starter list</div>
+  <h2>How many of the 64 water complaints does the starter list find?</h2>
   <table class="t">
     <tr><th>Variety</th><th class="num">Water complaints</th><th class="num">Flagged</th><th class="num">Precision</th><th class="num">Recall</th></tr>
-    <tr><td>Formal Arabic</td><td class="num">24</td><td class="num">31</td><td class="num">0.774</td><td class="num">1.000</td></tr>
-    <tr class="hl"><td>Gulf dialect</td><td class="num">32</td><td class="num">0</td><td class="num">none</td><td class="num">0.000</td></tr>
-    <tr><td>English</td><td class="num">8</td><td class="num">11</td><td class="num">0.727</td><td class="num">1.000</td></tr>
-    <tr><td>All</td><td class="num">64</td><td class="num">42</td><td class="num">0.762</td><td class="num">0.500</td></tr>
+    <tr><td>Formal Arabic</td><td class="num">24</td><td class="num frag" data-frag="a">31</td><td class="num frag" data-frag="a">0.774</td><td class="num frag" data-frag="a">1.000</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">32</td><td class="num frag" data-frag="b">0</td><td class="num frag" data-frag="b">none</td><td class="num frag" data-frag="b">0.000</td></tr>
+    <tr><td>English</td><td class="num">8</td><td class="num frag" data-frag="a">11</td><td class="num frag" data-frag="a">0.727</td><td class="num frag" data-frag="a">1.000</td></tr>
+    <tr><td>All</td><td class="num">64</td><td class="num frag" data-frag="c">42</td><td class="num frag" data-frag="c">0.762</td><td class="num frag" data-frag="c">0.500</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 2.1 on the gold set. Precision is "none" for Gulf because nothing was flagged: there is nothing to be right about. The pooled recall of 0.500 hides two perfect rows and one empty one. This is why every score in the course is read by variety.</p></aside>
+  <aside class="notes"><p>Press 1: formal Arabic and English: every water complaint is found, with some false alarms. Ask how many of the 32 Gulf complaints get a flag: a few, half, none? Press 2: none; precision is "none" because nothing was flagged, so there is nothing to be right about. Press 3: all together, 32 of 64, which hides two perfect rows and one empty one.</p><p>This is why every score in the course is read by variety. From Lab 2.1 on the gold set.</p></aside>
 </section>
 
 <section class="slide" id="precision-recall-plain" data-lo="LO2">
   <div class="kicker">Reading the two numbers</div>
   <h2>Precision asks about the flagged complaints; recall asks about the water complaints</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Precision = 32 / 42 = 0.762</h4><p class="small mb0">The list flagged 42 complaints. The gold label says 32 of them are about water. One flag in four is a false alarm.</p></div>
-    <div class="card c-coral"><h4>Recall = 32 / 64 = 0.500</h4><p class="small mb0">The gold set has 64 water complaints. The list flagged 32 of them. Half of the water complaints are missed.</p></div>
+    <div class="card c-teal frag"><h4>Precision = 32 / 42 = 0.762</h4><p class="small mb0">The list flagged 42 complaints. The gold label says 32 of them are about water. One flag in four is a false alarm.</p></div>
+    <div class="card c-coral frag"><h4>Recall = 32 / 64 = 0.500</h4><p class="small mb0">The gold set has 64 water complaints. The list flagged 32 of them. Half are missed.</p></div>
   </div>
-  <p class="small mt">The two errors pull a count in opposite directions: false alarms add complaints, misses remove them.</p>
-  <aside class="notes"><p>A worked example for the room: read each fraction aloud, numerator first. Then ask which error matters more for a count of water complaints per district. Both do, and they do not cancel district by district, which step 5 shows.</p></aside>
+  <p class="small mt frag">The two errors pull a count in opposite directions: false alarms add complaints, misses remove them.</p>
+  <aside class="notes"><p>A worked example. Press 1: precision; read the fraction aloud, numerator first. Press 2: recall. Ask what each error does to a count of water complaints per district. Press 3: they pull in opposite directions. They do not cancel district by district, which the last lab step of the session shows.</p></aside>
 </section>
 
 <section class="slide" id="what-defeats" data-lo="LO2">
-  <div class="kicker">Lab 2.1, step 3</div>
-  <h2>Three things defeat a word list: missing words, other meanings and negation</h2>
+  <div class="kicker">Reading the errors</div>
+  <h2>Where does the starter list go wrong?</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>Missing words</h4><p class="small mb0">All 32 misses are Gulf complaints. Gulf words such as <span class="ar">مجاري</span> and <span class="ar">طافحة</span> are not on the list.</p></div>
-    <div class="card c-cyan"><h4>Other meanings</h4><p class="small mb0">10 false alarms: 6 complaints about another problem with a second sentence about water, and 4 about the toilets of a park.</p></div>
-    <div class="card c-purple"><h4>Negation</h4><p class="small mb0">Sentences that say the water is working again, then name another problem: 70 of 105 are flagged.</p></div>
+    <div class="card c-coral frag"><h4>Missing words</h4><p class="small mb0">All 32 misses are Gulf complaints. Gulf words such as <span class="ar">مجاري</span> and <span class="ar">طافحة</span> are not on the list.</p></div>
+    <div class="card c-cyan frag"><h4>Other meanings</h4><p class="small mb0">10 false alarms: 6 complaints about another problem with a second sentence about water, and 4 about the toilets of a park.</p></div>
+    <div class="card c-purple frag"><h4>Negation</h4><p class="small mb0">Sentences that say the water is working again, then name another problem: 70 of 105 are flagged.</p></div>
   </div>
-  <aside class="notes"><p>From Lab 2.1. The toilets are "دورات المياه", literally "rooms of water". The negated sentences come from data/minimal_pairs.csv, for example "عادت المياه إلى منزلنا والحمد لله، لكن …": each says the water is working again, then complains about something else, so none is a water complaint. The 35 that escape are the Gulf ones, which use <span class="ar">الماي</span>: they escape for the wrong reason. The two-problem rule of the codebook (the main problem is the label) is what turns a second sentence about water into a false alarm.</p></aside>
+  <aside class="notes"><p>Press 1: the misses, which the table already showed. Then ask how a complaint can contain a listed word and not be about water. Press 2: a second topic, and the toilets: "دورات المياه", literally "rooms of water". Press 3: a third way, tested on 105 sentences written for it.</p><p>From Lab 2.1. The negated sentences come from data/minimal_pairs.csv, for example "عادت المياه إلى منزلنا والحمد لله، لكن …": each says the water is working again, then complains about something else, so none is a water complaint. The 35 that escape are the Gulf ones, which use <span class="ar">الماي</span>: they escape for the wrong reason. The two-problem rule of the codebook (the main problem is the label) is what turns a second sentence about water into a false alarm.</p></aside>
 </section>
 
 <section class="slide" id="grow-from-pool" data-lo="LO2">
-  <div class="kicker">Lab 2.1, step 4</div>
-  <h2>New words come from the training pool, and a person decides which to keep</h2>
+  <div class="kicker">Growing the list</div>
+  <h2>The data suggests new words, and a person decides which to keep</h2>
+  <p class="small">The <dfn>training pool</dfn>: 3,000 other complaints, each routed to a category by the intake team.</p>
   <table class="t small">
     <tr><th>Candidate</th><th class="num">In water complaints</th><th class="num">Elsewhere</th><th>Decision</th></tr>
-    <tr><td><span class="ar">طافحه</span> (overflowing)</td><td class="num">147</td><td class="num">20</td><td>keep</td></tr>
-    <tr><td><span class="ar">مجاري</span> (sewers)</td><td class="num">130</td><td class="num">19</td><td>keep</td></tr>
-    <tr class="hl"><td><span class="ar">اسبوعين</span> (two weeks)</td><td class="num">79</td><td class="num">6</td><td>leave out: one campaign</td></tr>
-    <tr><td><span class="ar">لا</span> (no)</td><td class="num">80</td><td class="num">14</td><td>leave out: grammar</td></tr>
-    <tr><td><span class="ar">مويه</span> (water)</td><td class="num">124</td><td class="num">28</td><td>keep</td></tr>
+    <tr><td><span class="ar">طافحه</span> (overflowing)</td><td class="num">147</td><td class="num">20</td><td class="frag" data-frag="a">keep</td></tr>
+    <tr><td><span class="ar">مجاري</span> (sewers)</td><td class="num">130</td><td class="num">19</td><td class="frag" data-frag="a">keep</td></tr>
+    <tr><td><span class="ar">اسبوعين</span> (two weeks)</td><td class="num">79</td><td class="num">6</td><td class="frag" data-frag="a">leave out: one campaign</td></tr>
+    <tr><td><span class="ar">لا</span> (no)</td><td class="num">80</td><td class="num">14</td><td class="frag" data-frag="a">leave out: grammar</td></tr>
+    <tr><td><span class="ar">مويه</span> (water)</td><td class="num">124</td><td class="num">28</td><td class="frag" data-frag="a">keep</td></tr>
   </table>
-  <p class="small mt-s">Never take words from the gold set: it is the test. Ten words were kept from the top 25.</p>
-  <aside class="notes"><p>From the candidates() table of Lab 2.1: words ranked by their share in complaints the intake team routed to water over their share elsewhere, among words in at least 20 water complaints. The ranking is a suggestion. The top word belongs to the District D-05 campaign, which repeats the same sentence hundreds of times.</p></aside>
+  <p class="small mt-s frag" data-frag="b">Never take words from the gold set: it is the test. Ten words were kept from the top 25.</p>
+  <aside class="notes"><p>Have the room vote keep or leave out, row by row. Press 1: the decisions. "Two weeks" has the best ratio in the table and still goes: it belongs to the District D-05 campaign, which repeats the same sentence hundreds of times. Press 2: the rule on where words may come from.</p><p>From the candidates() table of Lab 2.1: words ranked by their share in complaints routed to water over their share elsewhere, among words in at least 20 water complaints. The ranking is a suggestion.</p></aside>
 </section>
 
 <section class="slide" id="grown-scores" data-lo="LO2">
-  <div class="kicker">Lab 2.1, step 4</div>
-  <h2>Ten Gulf words take recall to 1.000 and precision to 0.831</h2>
+  <div class="kicker">The grown list</div>
+  <h2>Ten Gulf words added. Which rows of the table change?</h2>
   <table class="t">
     <tr><th>Grown list</th><th class="num">Precision</th><th class="num">Recall</th></tr>
-    <tr class="hl"><td>Gulf dialect</td><td class="num">0.914</td><td class="num">1.000</td></tr>
-    <tr><td>Formal Arabic</td><td class="num">0.774</td><td class="num">1.000</td></tr>
-    <tr><td>English</td><td class="num">0.727</td><td class="num">1.000</td></tr>
-    <tr><td>All</td><td class="num">0.831</td><td class="num">1.000</td></tr>
+    <tr><td>Gulf dialect</td><td class="num frag" data-frag="a">0.914</td><td class="num frag" data-frag="a">1.000</td></tr>
+    <tr><td>Formal Arabic</td><td class="num frag" data-frag="a">0.774</td><td class="num frag" data-frag="a">1.000</td></tr>
+    <tr><td>English</td><td class="num frag" data-frag="a">0.727</td><td class="num frag" data-frag="a">1.000</td></tr>
+    <tr><td>All</td><td class="num frag" data-frag="a">0.831</td><td class="num frag" data-frag="a">1.000</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> The grown list now flags all 105 negated sentences, the Gulf ones too. It finds more and still cannot read "but".</div>
-  <aside class="notes"><p>From Lab 2.1. The formal Arabic and English rows do not change: their false alarms are second sentences and park toilets, which no added word removes. The stretch adds a rule that drops a match before "but"; it fixes 103 of the 105 negated sentences and none of the second sentences.</p></aside>
+  <div class="callout warn mt frag" data-frag="b"><b>What goes wrong.</b> The grown list now flags all 105 negated sentences, the Gulf ones too. It finds more and still cannot read "but".</div>
+  <aside class="notes"><p>Ask the heading, then a guess for the Gulf recall, which was zero. Press 1: Gulf and the total change; formal Arabic and English do not, because their false alarms are second sentences and park toilets, which no added word removes. Ask whether the longer list does better on "The water is back, but …". Press 2: worse, all 105 are flagged, against 70 before.</p><p>From Lab 2.1. The stretch adds a rule that drops a match before "but"; it fixes 103 of the 105 negated sentences and none of the second sentences.</p></aside>
 </section>
 
 <section class="slide" id="list-rate" data-lo="LO2 LO4">
-  <div class="kicker">Lab 2.1, step 5</div>
-  <h2>A list that misses Gulf complaints ranks the districts by how people write</h2>
+  <div class="kicker">From flags to a rate</div>
+  <h2>The starter list puts District D-06 above District D-05. Does the grown list agree?</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Share flagged, gold set</th><th class="num">Value</th></tr>
@@ -154,14 +156,14 @@
     </table>
     <table class="t small">
       <tr><th>Per 10,000 residents</th><th class="num">Starter</th><th class="num">Grown</th></tr>
-      <tr class="hl"><td>District D-05</td><td class="num">23.1</td><td class="num">61.7</td></tr>
-      <tr><td>District D-09</td><td class="num">19.9</td><td class="num">51.5</td></tr>
-      <tr><td>District D-06</td><td class="num">26.7</td><td class="num">32.5</td></tr>
-      <tr><td>District D-08</td><td class="num">25.7</td><td class="num">30.0</td></tr>
+      <tr><td>District D-05</td><td class="num">23.1</td><td class="num frag" data-frag="a">61.7</td></tr>
+      <tr><td>District D-09</td><td class="num">19.9</td><td class="num frag" data-frag="a">51.5</td></tr>
+      <tr><td>District D-06</td><td class="num">26.7</td><td class="num frag" data-frag="a">32.5</td></tr>
+      <tr><td>District D-08</td><td class="num">25.7</td><td class="num frag" data-frag="a">30.0</td></tr>
     </table>
   </div>
-  <p class="small mt-s">The starter list puts District D-05 below District D-06. The grown list reverses the order, and over-counts.</p>
-  <aside class="notes"><p>From Lab 2.1, on all counted complaints (copies removed, the campaign set aside). The gold share has a 95% interval of 0.171 to 0.263, so the grown list's 0.257 looks fine overall while it counts every second sentence about water. On Day 4 the corrected rates for the same districts come from model labels and the gold set; keep these columns for comparison.</p></aside>
+  <p class="small mt-s frag" data-frag="b">A list that misses Gulf complaints ranks the districts by how people write. The grown list reverses the order, and over-counts.</p>
+  <aside class="notes"><p>Read the starter column, then take a vote on the heading. Press 1: the order reverses; Districts D-05 and D-09 more than double. Press 2: why, and the warning: the grown list flags 0.257 of the gold set where the gold label says 0.213.</p><p>From Lab 2.1, on all counted complaints (copies removed, the campaign set aside). The gold share has a 95% interval of 0.171 to 0.263, so the grown list's 0.257 looks fine overall while it counts every second sentence about water. On Day 4 the corrected rates for the same districts come from model labels and the gold set; keep these columns for comparison.</p></aside>
 </section>
 
 <section class="slide" id="check-wordlist" data-lo="LO2">
@@ -192,37 +194,37 @@
 
 <section class="slide" id="baseline-first" data-lo="LO2">
   <div class="kicker">The first rung</div>
-  <h2>A sparse baseline sets the bar every other classifier must clear</h2>
+  <h2>A <dfn data-term="baseline|baselines">baseline</dfn>, the simplest trained model that works, sets the bar for all the others</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Cheap</h4><p class="small mb0">Trains and predicts in seconds on a laptop processor.</p></div>
-    <div class="card c-cyan"><h4>Local</h4><p class="small mb0">No text leaves the computer: no classification question to settle.</p></div>
-    <div class="card c-coral"><h4>Readable</h4><p class="small mb0">Each weight belongs to a piece of text you can print.</p></div>
+    <div class="card c-teal frag"><h4>Cheap</h4><p class="small mb0">Trains and predicts in seconds on a laptop processor.</p></div>
+    <div class="card c-cyan frag"><h4>Local</h4><p class="small mb0">No text leaves the computer: no data classification question to settle.</p></div>
+    <div class="card c-coral frag"><h4>Readable</h4><p class="small mb0">Each weight belongs to a piece of text you can print.</p></div>
   </div>
-  <aside class="notes"><p>The baseline ladder from AE-201 applies unchanged: a model that cannot beat the simple rung is not a model the centre needs. The word list of session 1 is the rung below this one. Here the rung is not trivial: for topic labels on short complaints, character n-grams are strong.</p></aside>
+  <aside class="notes"><p>Ask what a small model on a laptop offers that a hosted language model does not. Press 1: speed and cost. Press 2: the text stays in the building. Press 3: it can be read.</p><p>A model that cannot beat the simple rung is not a model the centre needs. The word list of session 1 is the rung below this one. Here the rung is not trivial: for topic labels on short complaints, models on pieces of words are strong.</p></aside>
 </section>
 
 <section class="slide" id="char-ngrams" data-lo="LO2">
-  <div class="kicker">Features</div>
-  <h2>Character n-grams let different forms of one Arabic word share evidence</h2>
+  <div class="kicker">What the model reads</div>
+  <h2><dfn data-term="character n-gram|character n-grams|n-gram|n-grams">Character n-grams</dfn>, short runs of letters, let different forms of one word share evidence</h2>
   <div class="tokens"><span>الحديقه</span><span>حديق</span><span>ديقه</span><span>حديقتنا</span><span>حديق</span><span>ديقت</span></div>
   <ul class="bullets mt">
-    <li>The article ال and suffixes such as نا change the word but keep most of its pieces</li>
-    <li><code>char_wb</code>: n-grams inside word boundaries, 2 to 5 characters</li>
-    <li>Normalisation and the dialect map from Day 1 run first, so spelling variants collapse</li>
+    <li class="frag" data-frag="a">The article ال and suffixes such as نا change the word but keep most of its pieces</li>
+    <li class="frag" data-frag="b"><code>char_wb</code>: n-grams inside word boundaries, 2 to 5 characters</li>
+    <li class="frag" data-frag="b">Normalisation and the dialect map from Day 1 run first, so spelling variants collapse</li>
   </ul>
-  <aside class="notes"><p>The chips show the shared four-character pieces of "the garden" and "our garden". A word-level model sees two unrelated words. The stretch of Lab 2.2 tests this: in the course's run word n-grams lost most on Modern Standard Arabic.</p></aside>
+  <aside class="notes"><p>The chips show "the garden" and "our garden", each with two of its four-character pieces. Ask the room to find the piece that both words hold. Press 1: why they share it; a model that reads whole words sees two unrelated words. Press 2: the settings of the lab. The stretch of Lab 2.2 tests whole words instead.</p></aside>
 </section>
 
 <section class="slide" id="tfidf" data-lo="LO2">
   <div class="kicker">Weights</div>
-  <h2>TF-IDF weights a piece by how often it appears here and how rare it is elsewhere</h2>
+  <h2><dfn>TF-IDF</dfn> weights a piece by how often it appears here and how rare it is elsewhere</h2>
   <pre class="code" data-file="lab 2.2"><code class="language-python">vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5),
                       min_df=2, sublinear_tf=True)
 X_pool = vec.fit_transform(prep(pool.text))   # fit on the pool only
 X_gold = vec.transform(prep(gold.text))
 model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</code></pre>
-  <p class="small mt-s">8,384 features; trained and scored in 6.4 seconds on a laptop.</p>
-  <aside class="notes"><p>Point at "fit on the pool only": fitting the vectoriser on the gold set lets the test vocabulary into training. The 6.4 seconds is from the course's run on an ordinary laptop processor. Sources: scikit-learn, TfidfVectorizer.</p></aside>
+  <p class="small mt-s frag">8,384 features, most of them zero for any one text: a <dfn>sparse</dfn> model. Trained and scored in 6.4 seconds on a laptop.</p>
+  <aside class="notes"><p>Point at "fit on the pool only" and ask what would go wrong if the vectoriser also read the gold set. Answer: the test vocabulary and its weights enter training, so the score no longer measures unseen text. Press 1: the size of the model, and the word "sparse".</p><p>The last line of code is logistic regression, a linear classifier: one weight for each piece and category. The 6.4 seconds is from the course's run on an ordinary laptop processor. Sources: scikit-learn, TfidfVectorizer.</p></aside>
 </section>
 
 <section class="slide" id="noisy-pool" data-lo="LO2">
@@ -231,26 +233,26 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
   <div class="cols cols-2">
     <ul class="bullets">
       <li>3,000 redacted complaints, each routed once by intake</li>
-      <li>Some routing is wrong, and not at random: permits and staff conduct trade places, so do waste and parks</li>
-      <li>A model trained on them learns the habits too</li>
+      <li class="frag" data-frag="a">Some routing is wrong, and not at random: permits and staff conduct trade places, so do waste and parks</li>
+      <li class="frag" data-frag="a">A model trained on them learns the habits too</li>
     </ul>
-    <div class="card c-coral"><h4>The rule</h4><p class="small mb0">Train on the noisy labels, score on the gold set. Never score on the labels you trained on.</p></div>
+    <div class="card c-coral frag" data-frag="b"><h4>The rule</h4><p class="small mb0">Train on the noisy labels, score on the gold set. Never score on the labels you trained on.</p></div>
   </div>
-  <aside class="notes"><p>The generator routes about 12% of pool complaints to the wrong category, mostly to a neighbouring one; that is the trainer's answer key, not something participants can see. Scattered errors average out; systematic ones are learnt. The gold set is how you find out which.</p></aside>
+  <aside class="notes"><p>Ask which two categories a busy intake clerk would mix up. Press 1: the pairs that trade places, and what a model makes of that. Press 2: the rule that follows.</p><p>The generator routes about 12% of pool complaints to the wrong category, mostly to a neighbouring one; that is the trainer's answer key, not something participants can see. Scattered errors average out; systematic ones are learnt. The gold set is how you find out which.</p></aside>
 </section>
 
 <section class="slide" id="sparse-results" data-lo="LO2">
-  <div class="kicker">Lab 2.2, the scores</div>
-  <h2>The character n-gram classifier is right on 93% of the gold set</h2>
+  <div class="kicker">The baseline's scores</div>
+  <h2>How often is the character n-gram classifier right?</h2>
   <table class="t">
     <tr><th>Gold complaints</th><th class="num">n</th><th class="num">Accuracy</th><th class="num">95% interval</th></tr>
-    <tr class="hl"><td>All</td><td class="num">300</td><td class="num">0.930</td><td class="num">0.900 to 0.957</td></tr>
-    <tr><td>Modern Standard Arabic</td><td class="num">114</td><td class="num">0.921</td><td class="num">0.868 to 0.965</td></tr>
-    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num">0.942</td><td class="num">0.900 to 0.983</td></tr>
-    <tr><td>English</td><td class="num">66</td><td class="num">0.924</td><td class="num">0.848 to 0.985</td></tr>
+    <tr class="hl"><td>All</td><td class="num">300</td><td class="num frag" data-frag="a">0.930</td><td class="num frag" data-frag="a">0.900 to 0.957</td></tr>
+    <tr><td>Formal Arabic</td><td class="num">114</td><td class="num frag" data-frag="b">0.921</td><td class="num frag" data-frag="b">0.868 to 0.965</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num frag" data-frag="b">0.942</td><td class="num frag" data-frag="b">0.900 to 0.983</td></tr>
+    <tr><td>English</td><td class="num">66</td><td class="num frag" data-frag="b">0.924</td><td class="num frag" data-frag="b">0.848 to 0.985</td></tr>
   </table>
-  <p class="small mt-s">Macro F1 over the eight categories: 0.917.</p>
-  <aside class="notes"><p>From Lab 2.2, 2,000 bootstrap resamples of the gold complaints. Note that the baseline shows no dialect gap: it learnt Gulf text from Gulf training examples. Keep that in mind for Day 3, where a model that never saw the training data of the fictional government complaints centre (the case organisation) does show one.</p></aside>
+  <p class="small mt-s frag" data-frag="c"><dfn>Macro F1</dfn>, which balances precision and recall and gives each of the eight categories the same weight: 0.917.</p>
+  <aside class="notes"><p>Ask for a guess; the pre-work word list reached 0.857. Press 1: 0.930. Ask whether Gulf complaints score lower. Press 2: they do not; the model learnt Gulf text from Gulf training examples. Press 3: a second score, for when the categories differ in size.</p><p>From Lab 2.2, 2,000 bootstrap resamples of the gold complaints. Keep the missing dialect gap in mind for Day 3, where a model that never saw the training data of the fictional government complaints centre (the case organisation) does show one.</p></aside>
 </section>
 
 <section class="slide" id="interval-width" data-lo="LO2">
@@ -258,26 +260,25 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
   <h2>The interval for English is twice as wide because it rests on 66 complaints</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Bootstrap: resample the gold complaints with replacement, recompute, repeat 2,000 times</li>
-      <li>The middle 95% of the results is the interval</li>
-      <li>Width shrinks with the square root of n: four times the complaints halves it</li>
+      <li class="frag" data-frag="a"><b><dfn>Bootstrap</dfn></b>: resample the gold complaints with replacement, recompute the score, repeat 2,000 times. The middle 95% of the results is the interval</li>
+      <li class="frag" data-frag="b">Width shrinks with the square root of n: four times the complaints halves it</li>
     </ul>
-    <div class="callout warn"><b>What goes wrong.</b> "English is 0.924 and Arabic 0.921, so they are equal." The intervals say the gold set cannot tell.</div>
+    <div class="callout warn frag" data-frag="c"><b>What goes wrong.</b> "English is 0.924 and Arabic 0.921, so they are equal." The intervals say the gold set cannot tell.</div>
   </div>
-  <aside class="notes"><p>Ask: how many English gold complaints would make the English interval as narrow as the overall one? About 300. That is a gold-set design question for the capstone.</p></aside>
+  <aside class="notes"><p>Press 1: where an interval comes from. Ask how many English gold complaints would make the English interval as narrow as the overall one. Press 2: the rule; half the width needs about four times 66, so close to 300. That is a gold-set design question for the capstone. Press 3: the sentence to keep out of a report.</p></aside>
 </section>
 
 <section class="slide" id="word-vs-char" data-lo="LO2">
-  <div class="kicker">Lab 2.2, stretch</div>
-  <h2>Word n-grams lose most on formal Arabic, where words carry prefixes and suffixes</h2>
+  <div class="kicker">Another choice of pieces</div>
+  <h2>Read whole words instead of characters: which variety loses most?</h2>
   <table class="t">
     <tr><th>Accuracy</th><th class="num">Characters</th><th class="num">Words</th></tr>
-    <tr><td>Modern Standard Arabic</td><td class="num">0.921</td><td class="num">0.886</td></tr>
-    <tr><td>Gulf dialect</td><td class="num">0.942</td><td class="num">0.925</td></tr>
-    <tr><td>English</td><td class="num">0.924</td><td class="num">0.955</td></tr>
+    <tr><td>Formal Arabic</td><td class="num">0.921</td><td class="num frag" data-frag="a">0.886</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">0.942</td><td class="num frag" data-frag="a">0.925</td></tr>
+    <tr><td>English</td><td class="num">0.924</td><td class="num frag" data-frag="a">0.955</td></tr>
   </table>
-  <p class="small mt-s">Differences of this size sit inside the intervals: a direction to check, not a finding.</p>
-  <aside class="notes"><p>From the stretch of Lab 2.2 (point estimates only). The pattern matches the reason given two slides back, but the gold set is too small to prove it. This is a good example of how to report a small effect honestly.</p></aside>
+  <p class="small mt-s frag" data-frag="b">Formal Arabic words carry prefixes and suffixes. But differences of this size sit inside the intervals: a direction to check, not a finding.</p>
+  <aside class="notes"><p>Take a vote and ask for a reason. Press 1: formal Arabic loses most, and English even gains. Press 2: the likely reason, and how far to trust it.</p><p>From the stretch of Lab 2.2 (point estimates only). The pattern matches what the n-gram slide said, but the gold set is too small to prove it. This is a good example of how to report a small effect honestly.</p></aside>
 </section>
 
 <section class="slide" id="check-sparse" data-lo="LO2">
@@ -307,86 +308,86 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
 </section>
 
 <section class="slide" id="what-a-vector-is" data-lo="LO2">
-  <div class="kicker">Embeddings</div>
-  <h2>An embedding places texts so that similar meanings sit close together</h2>
+  <div class="kicker">Meaning as numbers</div>
+  <h2>An <dfn data-term="embedding|embeddings">embedding</dfn> is a list of numbers that places texts with similar meanings close together</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A model reads the text and returns a fixed-length vector</li>
-      <li>Close vectors: complaints about the same thing, even in different words or languages</li>
-      <li>A simple classifier on top learns the categories from a few examples each</li>
+      <li class="frag" data-frag="a">A model reads the text and returns its numbers, a vector of fixed length</li>
+      <li class="frag" data-frag="b">Close vectors: complaints about the same thing, even in different words or languages</li>
+      <li class="frag" data-frag="b">A simple classifier on top learns the categories from a few examples each</li>
     </ul>
-    <div class="card c-coral"><h4>What it loses</h4><p class="small mb0">Which words carried the decision. A wrong label is harder to explain than with n-gram weights.</p></div>
+    <div class="card c-coral frag" data-frag="c"><h4>What it loses</h4><p class="small mb0">Which words carried the decision. A wrong label is harder to explain than with n-gram weights.</p></div>
   </div>
-  <aside class="notes"><p>Multilingual embedding models put an Arabic and an English complaint about a broken street light near each other; character n-grams cannot. Whether that helps depends on whether the training data already covers each language, which at the complaints centre it does. Sources: Sentence Transformers documentation.</p></aside>
+  <aside class="notes"><p>Press 1: text in, numbers out. Press 2: what closeness buys. Ask what we give up, compared with one weight for each piece of text. Press 3: the explanation.</p><p>Multilingual embedding models put an Arabic and an English complaint about a broken street light near each other; character n-grams cannot. Whether that helps depends on whether the training data already covers each language, which at the complaints centre it does. Sources: Sentence Transformers documentation.</p></aside>
 </section>
 
 <section class="slide" id="hosted-embeddings" data-lo="LO2">
   <div class="kicker">The tool slot</div>
   <h2>A free hosted embedding model, within a budget of requests</h2>
   <table class="t small">
-    <tr><th>Setting</th><th>Value, checked this month</th></tr>
+    <tr><th>Setting</th><th>Value, read on 15 November 2026</th></tr>
     <tr><td>Default model</td><td><code>nvidia/nemotron-3.5-embed-1b:free</code> on OpenRouter</td></tr>
     <tr><td>Free requests</td><td>20 a minute; 50 a day, or 1,000 a day after a one-time purchase of 10 credits</td></tr>
     <tr><td>Texts per request</td><td>Up to 64 in the labs, cached on disk</td></tr>
     <tr><td>Paid endpoint of this model</td><td>None listed</td></tr>
   </table>
   <p class="small mt-s">Other examples for the same slot: sentence-transformers models served elsewhere, or a commercial embedding API.</p>
-  <aside class="notes"><p>Facts from OpenRouter's limits page and its public list of embedding models, read on 2026-11-15. Free models change often: the README says how to pick another one. A local sentence-transformers model is the usual choice in practice; the course does not download models to laptops. Sources: OpenRouter API rate limits; OpenRouter Embeddings API; OpenRouter list of embedding models.</p></aside>
+  <aside class="notes"><p>A reference table: point at the second and third rows, because the next slide turns them into a budget. Facts from OpenRouter's limits page and its public list of embedding models. Free models change often: check them the week before a cohort; the README says how to pick another one. A local sentence-transformers model is the usual choice in practice; the course does not download models to laptops. Sources: OpenRouter API rate limits; OpenRouter Embeddings API; OpenRouter list of embedding models.</p></aside>
 </section>
 
 <section class="slide" id="call-budget" data-lo="LO2">
-  <div class="kicker">Lab 2.3, step 1</div>
-  <h2>A budget of 25 requests buys 1,280 training complaints and the gold set</h2>
+  <div class="kicker">The budget</div>
+  <h2>25 requests of 64 texts: how many training complaints can you embed?</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Gold first</b>300 complaints: 5 requests of 64</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>The rest</b>20 requests: 1,280 pool complaints</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Stratified</b>Sampled by routing label, so every category is there</div>
+    <div class="step c-teal frag" data-frag="a"><b>Gold first</b>300 complaints: 5 requests of 64</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>The rest</b>20 requests: 1,280 pool complaints</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b><dfn data-term="stratified|stratify|stratifying">Stratified</dfn></b>Sampled within each routing label, so every category is there</div>
   </div>
-  <p class="small mt">Every vector is cached: a rerun of the notebook costs no request.</p>
-  <aside class="notes"><p>The first version of the lab spent 26 requests: 1,300 plus 300 looks like 25 requests of 64, but the two sets are sent separately and each rounds up. Count requests per set. This is the fixed budget the outcome names.</p></aside>
+  <p class="small mt frag" data-frag="c">Every vector is cached: a rerun of the notebook costs no request.</p>
+  <aside class="notes"><p>Give the room one minute to plan; someone will forget the gold set. Press 1: the gold set comes first, and 300 texts need 5 requests, not 4.7. Press 2: the 20 left buy 1,280 training complaints. Ask how to choose them from the 3,000. Press 3: from every category.</p><p>The first version of the lab spent 26 requests: 1,300 plus 300 looks like 25 requests of 64, but the two sets are sent separately and each rounds up. Count requests per set. This is the fixed budget the outcome names.</p></aside>
 </section>
 
 <section class="slide" id="standin-honesty" data-lo="LO2">
   <div class="kicker">When no key works</div>
-  <h2>Without a working key, the lab says so on every number it prints</h2>
+  <h2>Without a working key, a <dfn>stand-in</dfn> plays the model, and the lab says so on every number</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The stand-in hashes character pieces into 384 numbers</li>
-      <li>It is lexical, like the sparse model: it measures the lab's code, not an embedding model</li>
-      <li>The course's own run used it: no key that worked was available</li>
+      <li class="frag" data-frag="a">It turns character pieces into 384 numbers: it sees wording, like the sparse model, not meaning</li>
+      <li class="frag" data-frag="a">So it tests the lab's code, not an embedding model</li>
+      <li class="frag" data-frag="b">The course's own run used it: no key that worked was available</li>
     </ul>
-    <div class="callout warn"><b>What goes wrong.</b> A stand-in score is quoted as "the embedding model". Every table from such a run carries the words "stand-in".</div>
+    <div class="callout warn frag" data-frag="c"><b>What goes wrong.</b> A stand-in score is quoted as "the embedding model". Every table from such a run carries the words "stand-in".</div>
   </div>
-  <aside class="notes"><p>Be direct with the room: the numbers on the next two slides come from the stand-in. Participants with a key get real vectors; ask two of them to read out their gold accuracy and compare. The method of the session does not change.</p></aside>
+  <aside class="notes"><p>Be direct with the room. Press 1: what the stand-in is, and what it can test. Press 2: the numbers on the next two slides come from it. Press 3: the mistake to avoid.</p><p>Participants with a key get real vectors; have two of them read out their gold accuracy and compare. The method of the session does not change.</p></aside>
 </section>
 
 <section class="slide" id="embed-results" data-lo="LO2">
-  <div class="kicker">Lab 2.3, the scores (stand-in vectors)</div>
-  <h2>The stand-in classifier is right on 89% of the gold set</h2>
+  <div class="kicker">The scores (stand-in vectors)</div>
+  <h2>Does the stand-in classifier come close to the baseline's 0.930?</h2>
   <table class="t">
     <tr><th>Gold complaints</th><th class="num">n</th><th class="num">Accuracy</th><th class="num">95% interval</th></tr>
-    <tr class="hl"><td>All</td><td class="num">300</td><td class="num">0.893</td><td class="num">0.860 to 0.927</td></tr>
-    <tr><td>Modern Standard Arabic</td><td class="num">114</td><td class="num">0.877</td><td class="num">0.816 to 0.930</td></tr>
-    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num">0.917</td><td class="num">0.867 to 0.967</td></tr>
-    <tr><td>English</td><td class="num">66</td><td class="num">0.879</td><td class="num">0.788 to 0.955</td></tr>
+    <tr class="hl"><td>All</td><td class="num">300</td><td class="num frag" data-frag="a">0.893</td><td class="num frag" data-frag="a">0.860 to 0.927</td></tr>
+    <tr><td>Formal Arabic</td><td class="num">114</td><td class="num frag" data-frag="a">0.877</td><td class="num frag" data-frag="a">0.816 to 0.930</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num frag" data-frag="a">0.917</td><td class="num frag" data-frag="a">0.867 to 0.967</td></tr>
+    <tr><td>English</td><td class="num">66</td><td class="num frag" data-frag="a">0.879</td><td class="num frag" data-frag="a">0.788 to 0.955</td></tr>
   </table>
-  <p class="small mt-s">Trained on 1,280 pool complaints, a little under half the sparse model's 3,000.</p>
-  <aside class="notes"><p>From Lab 2.3 with stand-in vectors. With a hosted model the numbers will differ; the table's structure (overall and by variety, with intervals) is what the outcome asks for. Note the training set is smaller than in Lab 2.2: part of any difference is the budget, not the method.</p></aside>
+  <p class="small mt-s frag" data-frag="b">Trained on 1,280 pool complaints, a little under half the sparse model's 3,000.</p>
+  <aside class="notes"><p>Take a guess for the first row. Press 1: 0.893, with Gulf dialect again the highest of the three. Ask what else differs between the two classifiers, besides the vectors. Press 2: the size of the training set; part of any difference is the budget, not the method.</p><p>From Lab 2.3 with stand-in vectors. With a hosted model the numbers will differ; the table's structure (overall and by variety, with intervals) is what the outcome asks for.</p></aside>
 </section>
 
 <section class="slide" id="embed-cost" data-lo="LO2">
-  <div class="kicker">Lab 2.3, step 4</div>
-  <h2>Free is not free: requests, waiting and text that leaves the building</h2>
+  <div class="kicker">The price of free</div>
+  <h2>The endpoint is free. What do 1,000 complaints cost?</h2>
   <table class="t">
     <tr><th>Per 1,000 complaints</th><th class="num">Value</th></tr>
-    <tr><td>Requests</td><td class="num">15.8</td></tr>
-    <tr><td>Money on the free endpoint</td><td class="num">0</td></tr>
-    <tr><td>Days to embed all 20,000 at 50 requests a day</td><td class="num">6.2</td></tr>
+    <tr><td>Requests</td><td class="num frag" data-frag="a">15.8</td></tr>
+    <tr><td>Money on the free endpoint</td><td class="num frag" data-frag="a">0</td></tr>
+    <tr><td>Days to embed all 20,000 at 50 requests a day</td><td class="num frag" data-frag="a">6.2</td></tr>
   </table>
-  <div class="callout warn mt"><b>And the data.</b> Each request sends redacted complaints to a third party. The classification of that text decides whether this lab is allowed at all with real data.</div>
-  <aside class="notes"><p>From Lab 2.3's cost table. The seconds are not on the slide because the stand-in's seconds are the laptop's, not the network's. With credits the daily limit rises to 1,000 requests and the 20,000 complaints take under an hour of pacing at 20 requests a minute.</p></aside>
+  <div class="callout warn mt frag" data-frag="b"><b>And the data.</b> Each request sends redacted complaints to a third party. The classification of that text decides whether this lab is allowed at all with real data.</div>
+  <aside class="notes"><p>Ask for the number of days in the last row. Press 1: six days of waiting, at no charge. Ask what the centre gives away besides time. Press 2: the text itself.</p><p>From Lab 2.3's cost table. The seconds are not on the slide because the stand-in's seconds are the laptop's, not the network's. With credits the daily limit rises to 1,000 requests and the 20,000 complaints take under an hour of pacing at 20 requests a minute.</p></aside>
 </section>
 
 <section class="slide" id="check-embeddings" data-lo="LO2">
@@ -416,72 +417,73 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
 </section>
 
 <section class="slide" id="recap-pairing" data-lo="LO2">
-  <div class="kicker">Recall from AE-201</div>
-  <h2>In AE-201 you compared a challenger with a champion on the same folds; here you pair them by document</h2>
+  <div class="kicker">Two scores, one gold set</div>
+  <h2>0.930 against 0.893, and the intervals overlap. Is the first classifier better?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>AE-201</h4><p class="small mb0">Champion and challenger scored on the same folds: paired differences, an interval on their mean.</p></div>
-    <div class="card c-coral"><h4>Here</h4><p class="small mb0">Both classifiers labelled the same 300 gold complaints: 300 paired differences of right minus right.</p></div>
+    <div class="card c-coral"><h4>Read apart</h4><p class="small mb0">Sparse: 0.900 to 0.957. Stand-in embedding: 0.860 to 0.927. <span class="frag" data-frag="a">Two separate intervals cannot say: they ignore that both classifiers labelled the same 300 complaints.</span></p></div>
+    <div class="card c-teal frag" data-frag="b"><h4>Read together</h4><p class="small mb0">One <dfn data-term="paired difference|paired differences">paired difference</dfn> for each complaint: right minus right, so −1, 0 or 1. 300 complaints, 300 differences.</p></div>
   </div>
-  <aside class="notes"><p>One recall slide: the paired challenger comparison is taught in AE-201. What is new here is the unit (documents) and the breakdown by language.</p></aside>
+  <p class="xsmall muted mt-s">More depth: AE-201.</p>
+  <aside class="notes"><p>Take a vote: yes, no, or cannot say. Press 1: cannot say from this card. Press 2: the fair way to read the two classifiers, complaint by complaint.</p><p>The slide is all the room needs; depth on comparing a challenger with the model in use is in AE-201. What this session adds is the unit, the document, and the breakdown by language.</p></aside>
 </section>
 
 <section class="slide" id="two-by-two" data-lo="LO2">
-  <div class="kicker">Lab 2.4, step 2</div>
-  <h2>Only 33 of the 300 complaints decide the comparison</h2>
+  <div class="kicker">Who was right</div>
+  <h2>Which of the 300 complaints decide the comparison?</h2>
   <div class="matrix" style="grid-template-columns: repeat(3, 1fr)">
     <div class="lbl"></div><div class="lbl">Embedding right</div><div class="lbl">Embedding wrong</div>
     <div class="lbl">Sparse right</div><div>257</div><div>22</div>
     <div class="lbl">Sparse wrong</div><div>11</div><div>10</div>
   </div>
-  <p class="small mt">Where both are right or both wrong, the difference is zero. The 22 and the 11 are the evidence.</p>
-  <aside class="notes"><p>From Lab 2.4, stand-in vectors for the embedding side. The same table drives McNemar's test, which some participants know; the bootstrap gives an interval for the difference in accuracy, which is what the decision needs.</p></aside>
+  <p class="small mt frag">Only 33. Where both are right or both wrong, the difference is zero; the 22 and the 11 are the evidence.</p>
+  <aside class="notes"><p>Let the room read the four cells, then ask the heading. Press 1: the 33 where exactly one classifier is right.</p><p>From Lab 2.4, stand-in vectors for the embedding side. The same table drives McNemar's test, which some participants know; the next slide gives an interval for the difference in accuracy, which is what the decision needs.</p></aside>
 </section>
 
 <section class="slide" id="paired-bootstrap" data-lo="LO2">
-  <div class="kicker">Lab 2.4, step 3</div>
-  <h2>A paired bootstrap resamples complaints, keeping each pair together</h2>
+  <div class="kicker">An interval for the difference</div>
+  <h2>A <dfn>paired bootstrap</dfn> resamples complaints, keeping each pair together</h2>
   <pre class="code" data-file="lab 2.4"><code class="language-python">diff = ok_sparse - ok_embed            # one value per complaint: -1, 0 or 1
 means = [diff[rng.integers(0, 300, 300)].mean() for _ in range(2000)]
 low, high = np.percentile(means, [2.5, 97.5])</code></pre>
-  <div class="stat center mt"><div class="big">+0.037</div><div class="lbl">sparse minus embedding, 95% interval 0.000 to +0.073</div></div>
-  <aside class="notes"><p>From Lab 2.4. The interval's lower end is exactly zero: the gold set leans towards the sparse model but cannot rule out no difference. Read it aloud that way, not as "not significant, so equal".</p></aside>
+  <div class="stat center mt frag"><div class="big">+0.037</div><div class="lbl">sparse minus embedding, 95% interval 0.000 to +0.073</div></div>
+  <aside class="notes"><p>Walk the three lines. Ask for the mean difference, from the 22 and the 11 of the slide before. Press 1: 11 over 300, +0.037, and its interval.</p><p>From Lab 2.4. The interval's lower end is exactly zero: the gold set leans towards the sparse model but cannot rule out no difference. Read it aloud that way, not as "not significant, so equal".</p></aside>
 </section>
 
 <section class="slide" id="paired-by-language" data-lo="LO2">
-  <div class="kicker">Lab 2.4, step 4</div>
-  <h2>By language, every interval crosses zero</h2>
+  <div class="kicker">The same, by variety</div>
+  <h2>Does the sparse model lead in every variety?</h2>
   <table class="t">
     <tr><th>Variety</th><th class="num">n</th><th class="num">Sparse minus embedding</th><th class="num">95% interval</th></tr>
-    <tr><td>Modern Standard Arabic</td><td class="num">114</td><td class="num">+0.044</td><td class="num">−0.018 to +0.105</td></tr>
-    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num">+0.025</td><td class="num">−0.025 to +0.083</td></tr>
-    <tr><td>English</td><td class="num">66</td><td class="num">+0.045</td><td class="num">−0.030 to +0.121</td></tr>
+    <tr><td>Formal Arabic</td><td class="num">114</td><td class="num frag" data-frag="a">+0.044</td><td class="num frag" data-frag="a">−0.018 to +0.105</td></tr>
+    <tr><td>Gulf dialect</td><td class="num">120</td><td class="num frag" data-frag="a">+0.025</td><td class="num frag" data-frag="a">−0.025 to +0.083</td></tr>
+    <tr><td>English</td><td class="num">66</td><td class="num frag" data-frag="a">+0.045</td><td class="num frag" data-frag="a">−0.030 to +0.121</td></tr>
   </table>
-  <p class="small mt-s">The same direction in all three; no variety where the gold set can separate them.</p>
-  <aside class="notes"><p>From Lab 2.4. Splitting by language costs precision: each group has fewer complaints. Consistent direction across groups is weak evidence on its own; it is worth saying, not worth deciding on.</p></aside>
+  <p class="small mt-s frag" data-frag="b">The same direction in all three, but every interval crosses zero: in no variety can the gold set separate them.</p>
+  <aside class="notes"><p>Ask the heading, and whether the intervals will be wider or narrower than the overall one. Press 1: the numbers. Press 2: how to read them.</p><p>From Lab 2.4. Splitting by language costs precision: each group has fewer complaints. Consistent direction across groups is weak evidence on its own; it is worth saying, not worth deciding on.</p></aside>
 </section>
 
 <section class="slide" id="paired-vs-unpaired" data-lo="LO2">
-  <div class="kicker">Lab 2.4, stretch</div>
-  <h2>Pairing narrows the interval because hard complaints are hard for both</h2>
+  <div class="kicker">With and without the pairs</div>
+  <h2>What happens to the interval if you forget that the complaints are the same?</h2>
   <div class="bars">
-    <div class="row"><span>Unpaired</span><div class="bar c-coral" style="--w:100%"></div><span class="val">0.090 wide</span></div>
-    <div class="row"><span>Paired</span><div class="bar c-teal" style="--w:81%"></div><span class="val">0.073 wide</span></div>
+    <div class="row"><span>Unpaired</span><div class="bar c-coral frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">0.090 wide</span></div>
+    <div class="row"><span>Paired</span><div class="bar c-teal frag" data-frag="a" style="--w:81%"></div><span class="val frag" data-frag="a">0.073 wide</span></div>
   </div>
-  <p class="small mt">Resampling the two columns independently counts the shared difficulty of each complaint twice.</p>
-  <aside class="notes"><p>From the stretch of Lab 2.4. The gain here is modest because both classifiers are right on most complaints; it grows when two models share many errors, as two prompts of one language model will on Day 3.</p></aside>
+  <p class="small mt frag" data-frag="b">Hard complaints are hard for both. Resampling the two columns independently counts this shared difficulty twice.</p>
+  <aside class="notes"><p>Ask: wider, narrower or the same? Press 1: wider, 0.090 against 0.073. Ask why, with the same 300 complaints in both. Press 2: the shared difficulty.</p><p>From the stretch of Lab 2.4. The gain here is modest because both classifiers are right on most complaints; it grows when two models share many errors, as two prompts of one language model will on Day 3.</p></aside>
 </section>
 
 <section class="slide" id="decision-cost" data-lo="LO2">
-  <div class="kicker">Lab 2.4, step 5</div>
+  <div class="kicker">The decision</div>
   <h2>When the scores cannot separate two classifiers, cost and risk decide</h2>
   <table class="t">
     <tr><th></th><th>Character n-grams</th><th>Hosted embeddings</th></tr>
     <tr><td>Gold accuracy</td><td>0.930</td><td>0.893 (stand-in)</td></tr>
-    <tr><td>Per 1,000 complaints</td><td>Seconds of laptop time</td><td>About 16 requests, a daily limit</td></tr>
-    <tr><td>Text leaves the centre</td><td>No</td><td>Yes, redacted</td></tr>
+    <tr><td>Per 1,000 complaints</td><td class="frag" data-frag="a">Seconds of laptop time</td><td class="frag" data-frag="a">About 16 requests, a daily limit</td></tr>
+    <tr><td>Text leaves the centre</td><td class="frag" data-frag="a">No</td><td class="frag" data-frag="a">Yes, redacted</td></tr>
   </table>
-  <div class="callout tip mt"><b>The decision written in the lab.</b> Keep the n-gram classifier; rerun the comparison with the hosted model before it is final.</div>
-  <aside class="notes"><p>The decision text is saved to artifacts/day2/decision.txt. Push the room to write the condition that would change it: for example, a new category with no training examples, where a classifier that needs no training data has the advantage. That is tomorrow.</p></aside>
+  <div class="callout tip mt frag" data-frag="b"><b>The decision written in the lab.</b> Keep the n-gram classifier; rerun the comparison with the hosted model before it is final.</div>
+  <aside class="notes"><p>Have the room fill in the two empty rows from today's sessions. Press 1: cost and risk side by side. Ask which one they would keep, and what would change their mind. Press 2: the course's decision, with its condition.</p><p>The decision text is saved to artifacts/day2/decision.txt. A good condition: a new category with no training examples, where a classifier that needs no training data has the advantage. That is tomorrow.</p></aside>
 </section>
 
 <section class="slide" id="check-paired" data-lo="LO2">
@@ -508,11 +510,11 @@ low, high = np.percentile(means, [2.5, 97.5])</code></pre>
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>A list is a classifier</h4><p class="small mb0">Score it like one: precision and recall by language, on gold, with words taken only from the pool.</p></div>
-    <div class="card c-coral"><h4>Score on gold</h4><p class="small mb0">Train on the labels you have; score on the labels people checked, with intervals by language.</p></div>
-    <div class="card c-purple"><h4>Pair the comparison</h4><p class="small mb0">Same documents, paired differences, an interval, then cost and risk.</p></div>
+    <div class="card c-teal frag"><h4>A list is a classifier</h4><p class="small mb0">Score it like one: precision and recall by language, on gold, with words taken only from the pool.</p></div>
+    <div class="card c-coral frag"><h4>Score on gold</h4><p class="small mb0">Train on the labels you have; score on the labels people checked, with intervals by language.</p></div>
+    <div class="card c-purple frag"><h4>Pair the comparison</h4><p class="small mb0">Same documents, paired differences, an interval, then cost and risk.</p></div>
   </div>
-  <aside class="notes"><p>Ask which classifier each table would deploy tomorrow, and what evidence would change their mind.</p></aside>
+  <aside class="notes"><p>Press 1: the list. Press 2: the gold set. Press 3: the pairs. Then ask which classifier each table would deploy tomorrow, and what evidence would change their mind.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
