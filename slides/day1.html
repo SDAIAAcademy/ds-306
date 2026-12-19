@@ -30,7 +30,7 @@
     <ul class="bullets">
       <li><b>20,000 complaints</b>, the <dfn>corpus</dfn> (the texts we measure): 12 districts, formal Arabic (Modern Standard Arabic), Gulf dialect and English</li>
       <li class="frag" data-frag="a"><b>The prompted labeller</b>: the centre's labelling prompt on an open-weight model</li>
-      <li class="frag" data-frag="a"><b>500 inspection reports</b> whose fields go into a table</li>
+      <li class="frag" data-frag="a"><b>500 inspection reports</b>, turned into a table</li>
       <li class="frag" data-frag="b">By Day 4: sewage complaints per 10,000 residents, by district</li>
     </ul>
     <div class="card c-teal"><h4>The people</h4><p class="small mb0">The centre director; the head of complaint intake, who owns the codebook; the data protection officer. You are the junior data scientist.</p></div>
@@ -188,7 +188,7 @@
 
 <section class="slide" id="same-word-many-codes" data-lo="LO1">
   <div class="kicker">What a computer sees</div>
-  <h2>"ﺕحﻱة" came from a PDF. Is it the same word as "تحية"?</h2>
+  <h2>"ﺕحﻱة" came from a PDF. Why does a search for "تحية" miss it?</h2>
   <pre class="code frag" data-file="lab 1.2" data-frag="a"><code class="language-python">"تحية"  →  U+062A U+062D U+064A U+0629
 "ﺕحﻱة"  →  U+FE95 U+062D U+FEF1 U+0629</code></pre>
   <ul class="bullets mt">
@@ -196,7 +196,7 @@
     <li class="frag" data-frag="b"><dfn data-term="presentation form|presentation forms">Presentation forms</dfn> are the letter shapes a PDF stores. NFKC, a standard Unicode rule, folds them back into letters</li>
   </ul>
   <pre class="code frag" data-file="lab 1.2" data-frag="b"><code class="language-python">unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True</code></pre>
-  <aside class="notes"><p>Ask twice: is it the same word for you, and is it the same for a program? Press 1: the codes of the first and third letters differ, so a program sees two words. Press 2: where the odd codes come from, and the rule that repairs them.</p><p>From Lab 1.2: the first complaint with presentation forms, an email. Type both strings in a notebook and compare them with == to show they differ, then apply NFKC. Unicode normalisation forms are defined in Unicode Standard Annex 15. Sources: Python unicodedata documentation.</p></aside>
+  <aside class="notes"><p>Ask the heading: both look like the same word. Press 1: the codes of the first and third letters differ, so a program sees two words. Press 2: where the odd codes come from, and the rule that repairs them.</p><p>From Lab 1.2: the first complaint with presentation forms, an email. Type both strings in a notebook and compare them with == to show they differ, then apply NFKC. Unicode normalisation forms are defined in Unicode Standard Annex 15. Sources: Python unicodedata documentation.</p></aside>
 </section>
 
 <section class="slide" id="variants-found" data-lo="LO1">

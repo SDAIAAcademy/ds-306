@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-306",
   "code": "DS-306",
-  "version": "2027.2.1",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Text and Unstructured Data for Data Science",
@@ -82,6 +82,59 @@
     "capstone": 6
   },
   "unit": "day",
+  "terms": [
+    "codebook",
+    "classifier",
+    "open-weight model|open-weight",
+    "interval|intervals",
+    "corpus",
+    "metadata",
+    "profile|profiles",
+    "token|tokens",
+    "vocabulary",
+    "normalisation|normalise|normalised|normalises|normalising",
+    "presentation form|presentation forms",
+    "near-duplicate|near-duplicates",
+    "shingle|shingles",
+    "Jaccard similarity|Jaccard",
+    "MinHash",
+    "blocking",
+    "redaction|redact|redacted|redacts",
+    "miss rate",
+    "gold set|gold sets|gold label|gold labels",
+    "kappa",
+    "adjudicated|adjudication",
+    "precision",
+    "recall",
+    "training pool",
+    "baseline|baselines",
+    "character n-gram|character n-grams|n-gram|n-grams",
+    "TF-IDF",
+    "sparse",
+    "macro F1",
+    "bootstrap",
+    "embedding|embeddings",
+    "stratified|stratify|stratifying",
+    "stand-in",
+    "paired difference|paired differences",
+    "paired bootstrap",
+    "temperature",
+    "run-to-run variation",
+    "minimal pair|minimal pairs",
+    "invariance test|invariance tests|invariance",
+    "directional test|directional tests|directional",
+    "flip rate|flip rates|flip|flips",
+    "dialect gap|dialect gaps",
+    "annotator|annotators",
+    "schema|schemas",
+    "grounding rule",
+    "k-means",
+    "silhouette",
+    "cluster|clusters|clustering",
+    "adjusted Rand index|adjusted Rand",
+    "rectifier|rectifiers",
+    "naive rate|naive rates"
+  ],
   "days": [
     {
       "id": "day1",
@@ -693,7 +746,7 @@
         {
           "title": "Structure in text",
           "outcomes": [
-            "Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k",
+            "Run k-means on complaint vectors and read the silhouette for several k",
             "Name clusters from their terms and examples",
             "Compare clusters with codebook categories and say what each shows"
           ],
@@ -713,7 +766,7 @@
                 "minutes": 5
               },
               {
-                "text": "k-means for several k, as in DS-203 (supplied)",
+                "text": "k-means for several k (supplied)",
                 "minutes": 4
               },
               {

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2027.3.0 (20 December 2026)
+
+Revised to the pacing standard. Data, lab code, answer keys, outcome tags and measured numbers are unchanged.
+
+- Every teaching slide shows its answer in steps, and the notes say what each press shows. Headings and kickers no
+  longer give the answer before the question.
+- Each technical term is defined once, where it is first used, and listed in `course.json` (`terms`).
+- Day 1 opens with the course map and one slide on what the course assumes. Slides and labs no longer ask
+  participants to remember another course; other courses are named only for more depth.
+- Tables say "Formal Arabic" where they said "Modern Standard Arabic"; Day 1 gives both names.
+- Labs 2.4 and 4.3: wording of one checkpoint question and of the k-means introduction. No code changed.
+- The closing slide points to DS-309 instead of DS-311, which is a prerequisite of this course.
+
 ## 2027.2.1 (15 December 2026)
 
 - Day 1, session 4: the notes of `miss-rate`, the first use of the Wilson interval, now say that DS-309 teaches it and why it suits a proportion (it stays inside 0 to 1 and keeps its coverage with small counts). The interval is used here as a tool; DS-309 is not a prerequisite.

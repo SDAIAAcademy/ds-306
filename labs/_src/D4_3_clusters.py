@@ -8,8 +8,8 @@
 # Day 4 · Session 3 (Structure in text) · 25 min.
 #
 # The centre director asks a different question: "What are people writing about that our eight categories do not show?"
-# Clustering answers it without a codebook. You run the k-means met in DS-203 on complaint vectors, name five
-# clusters from their terms and examples, and compare them with the categories. A cluster is a way to look at a
+# Clustering answers it without a codebook. You run k-means on complaint vectors, name five clusters
+# from their terms and examples, and compare them with the categories. A cluster is a way to look at a
 # corpus, not a label.
 #
 # **AI policy: models are measured here.** The vectors come from a model; the names are yours.
@@ -23,7 +23,7 @@
 #
 # **Tasks**
 # - [ ] 1 · Vectors for a sample of complaints (5')
-# - [ ] 2 · k-means for several k, as in DS-203 (4')
+# - [ ] 2 · k-means for several k (4')
 # - [ ] 3 · Five clusters: terms and examples (7')
 # - [ ] 4 · Name them and compare with the categories (9')
 # - [ ] ✱ Stretch · Find the campaign: which cluster is it, and what would it do to a topic count?
@@ -89,10 +89,10 @@ print(f"mean cosine, same label {S[same_label & off].mean():.3f} | different lab
 U.check(S[same_label & off].mean() > S[~same_label].mean(), "same-label complaints sit closer")
 
 # %% [markdown]
-# ## 2 · k-means for several k, as in DS-203 (4')
+# ## 2 · k-means for several k (4')
 #
-# You met k-means and choosing k with the silhouette in DS-203; here the vectors are complaints. The cell below is
-# supplied: it fits k-means for k = 3 to 12 (`n_init=10`, `random_state=306`) and reports the mean silhouette
+# K-means splits the complaints into k groups, each around its own centre. The silhouette says how much closer a
+# complaint is to its own group than to the next one (DS-203 has more depth). The cell below is supplied: it fits k-means for k = 3 to 12 (`n_init=10`, `random_state=306`) and reports the mean silhouette
 # (cosine) for each. Run it, then read which k is best and how much better it is than k = 5.
 
 # %%

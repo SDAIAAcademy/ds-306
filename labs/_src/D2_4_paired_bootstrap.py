@@ -186,7 +186,7 @@ except NotImplementedError:
 #
 # 1. Of the 300 complaints, which ones decide the comparison?
 # 2. Why is the paired interval narrower than the unpaired one?
-# 3. AE-201 paired folds. What is paired here?
+# 3. What is paired in this comparison?
 #
 # <details><summary>Answers</summary>
 #
