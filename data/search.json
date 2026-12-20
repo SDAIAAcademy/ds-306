@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:53:28Z",
-    "version": "2027.3.0",
-    "commit": "e194dcf"
+    "at": "2026-12-20T07:05:37Z",
+    "version": "2027.3.1",
+    "commit": "e774c7d"
   },
   "lang": "en",
   "dir": "ltr",
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "Dialect spellings are normalised as spellings, not translated into formal Arabic",
-      "text": "Gulf dialect Dialect spellings are normalised as spellings, not translated into formal Arabic Written Normalised to Meaning اللحين, الحينه الحين now ماحد محد nobody شنو, ويش وش what واااايد وايد a lot (letters repeated three times or more) Stretched letters appeared in 872 complaints; the map took the vocabulary from 7,270 to 7,206. Why not translate? وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.",
+      "text": "Gulf dialect Dialect spellings are normalised as spellings, not translated into formal Arabic Written Normalised to Meaning اللحين, الحينه الحين now ماحد محد nobody شنو, ويش وش what واااايد وايد a lot (letters repeated three times or more) Letters were stretched in 534 complaints. The lab's code took the vocabulary from 7,270 to 7,206, mostly by also cutting repeated digits (111 to 1). Why not translate? وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.",
       "href": "../slides/day1.html#dialect-spellings"
     },
     {
@@ -528,7 +528,7 @@
       "n": 11,
       "session": 1,
       "title": "The data suggests new words, and a person decides which to keep",
-      "text": "Growing the list The data suggests new words, and a person decides which to keep The training pool: 3,000 other complaints, each routed to a category by the intake team. Candidate In water complaints Elsewhere Decision طافحه (overflowing) 147 20 keep مجاري (sewers) 130 19 keep اسبوعين (two weeks) 79 6 leave out: one campaign لا (no) 80 14 leave out: grammar مويه (water) 124 28 keep Never take words from the gold set: it is the test. Ten words were kept from the top 25.",
+      "text": "Growing the list The data suggests new words, and a person decides which to keep The training pool: 3,000 other complaints, each routed to a category by the intake team. Candidate In water complaints Elsewhere Decision طافحه (overflowing) 147 20 keep مجاري (sewers) 130 19 keep اسبوعين (two weeks) 79 6 leave out: one campaign لا (no) 80 14 leave out: grammar مويه (water) 124 28 keep Never take words from the gold set: it is the test. Ten words were kept, eight of them from the top 25.",
       "href": "../slides/day2.html#grow-from-pool"
     },
     {
@@ -536,8 +536,8 @@
       "id": "grown-scores",
       "n": 12,
       "session": 1,
-      "title": "Ten Gulf words added. Which rows of the table change?",
-      "text": "The grown list Ten Gulf words added. Which rows of the table change? Grown list Precision Recall Gulf dialect 0.914 1.000 Formal Arabic 0.774 1.000 English 0.727 1.000 All 0.831 1.000 What goes wrong. The grown list now flags all 105 negated sentences, the Gulf ones too. It finds more and still cannot read \"but\".",
+      "title": "Ten words added, most of them Gulf. Which rows of the table change?",
+      "text": "The grown list Ten words added, most of them Gulf. Which rows of the table change? Grown list Precision Recall Gulf dialect 0.914 1.000 Formal Arabic 0.774 1.000 English 0.727 1.000 All 0.831 1.000 What goes wrong. The grown list now flags all 105 negated sentences, the Gulf ones too. It finds more and still cannot read \"but\".",
       "href": "../slides/day2.html#grown-scores"
     },
     {
@@ -932,8 +932,8 @@
       "id": "check-prompted",
       "n": 11,
       "session": 1,
-      "title": "Which classifier for a category that did not exist last month?",
-      "text": "Checkpoint Which classifier for a category that did not exist last month? The centre adds a ninth category, \"heat and cooling in public buildings\", with no labelled examples yet. The sparse model scores 0.930 on the old eight; the prompted labeller 0.810. What do you use for the first month? The sparse model, since it scores higher The prompted labeller with the new category added to its prompt, checked on a small new gold sample Neither, until 3,000 new labels are collected The sparse model for the new category, the prompted labeller for the old ones",
+      "title": "Which classifier for a category that is new this month?",
+      "text": "Checkpoint Which classifier for a category that is new this month? The centre adds a ninth category, \"heat and cooling in public buildings\", with no labelled examples yet. The sparse model scores 0.930 on the old eight; the prompted labeller 0.810. What do you use for the first month? The sparse model, since it scores higher The prompted labeller with the new category added to its prompt, checked on a small new gold sample Neither, until 3,000 new labels are collected The sparse model for the new category, the prompted labeller for the old ones",
       "href": "../slides/day3.html#check-prompted"
     },
     {

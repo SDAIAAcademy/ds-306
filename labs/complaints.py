@@ -193,7 +193,7 @@ def _compiled(rules: pd.DataFrame) -> list:
 
 
 def dialect(text: str, rules: pd.DataFrame | None = None) -> str:
-    """Collapses letters repeated three times or more, then applies the course's Gulf spelling map."""
+    """Collapses any character (letter or digit) repeated three times or more, then applies the course's Gulf spelling map."""
     global _DIALECT_RULES
     if rules is None:  # the course's map, read and compiled once
         if _DIALECT_RULES is None:

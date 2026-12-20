@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.3.0"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-306/index.html"
@@ -224,4 +224,4 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 
 SDAIA Academy · Data Science Track · Text and Unstructured Data for Data Science
 
-Course version 2027.3.0 · engine 1.1.1 · built 2026-12-20 · commit e194dcf
+Course version 2027.3.1 · engine 1.1.2 · built 2026-12-20 · commit e774c7d

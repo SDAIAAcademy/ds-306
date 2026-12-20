@@ -3,7 +3,7 @@
  "after": 7206,
  "top_rules": [
   [
-   "(letters repeated 3 times or more)",
+   "(a character repeated 3 times or more)",
    872
   ],
   [

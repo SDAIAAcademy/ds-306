@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -294,7 +294,7 @@ Three layers do almost all the work. Distinct words in the Arabic complaints: 14
 | شنو, ويش | وش | what |
 | واااايد | وايد | a lot (letters repeated three times or more) |
 
-Stretched letters appeared in 872 complaints; the map took the vocabulary from 7,270 to 7,206.
+Letters were stretched in 534 complaints. The lab's code took the vocabulary from 7,270 to 7,206, mostly by also cutting repeated digits (111 to 1).
 
 > **Why not translate?** وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.
 

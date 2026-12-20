@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -139,9 +139,9 @@ The training pool: 3,000 other complaints, each routed to a category by the inta
 | لا (no) | 80 | 14 | leave out: grammar |
 | مويه (water) | 124 | 28 | keep |
 
-Never take words from the gold set: it is the test. Ten words were kept from the top 25.
+Never take words from the gold set: it is the test. Ten words were kept, eight of them from the top 25.
 
-#### [day2#grown-scores] Ten Gulf words added. Which rows of the table change?
+#### [day2#grown-scores] Ten words added, most of them Gulf. Which rows of the table change?
 
 *The grown list*
 

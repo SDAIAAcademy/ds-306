@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -310,7 +310,7 @@ Three layers do almost all the work. Distinct words in the Arabic complaints: 14
 | شنو, ويش | وش | what |
 | واااايد | وايد | a lot (letters repeated three times or more) |
 
-Stretched letters appeared in 872 complaints; the map took the vocabulary from 7,270 to 7,206.
+Letters were stretched in 534 complaints. The lab's code took the vocabulary from 7,270 to 7,206, mostly by also cutting repeated digits (111 to 1).
 
 > **Why not translate?** وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.
 
@@ -725,9 +725,9 @@ The training pool: 3,000 other complaints, each routed to a category by the inta
 | لا (no) | 80 | 14 | leave out: grammar |
 | مويه (water) | 124 | 28 | keep |
 
-Never take words from the gold set: it is the test. Ten words were kept from the top 25.
+Never take words from the gold set: it is the test. Ten words were kept, eight of them from the top 25.
 
-#### [day2#grown-scores] Ten Gulf words added. Which rows of the table change?
+#### [day2#grown-scores] Ten words added, most of them Gulf. Which rows of the table change?
 
 *The grown list*
 
@@ -1248,7 +1248,7 @@ Macro F1 0.797. The sparse classifier of Day 2: 0.930, and no lower on Gulf dial
 | Days on a free account without credits | 2 |
 | USD on the paid endpoint of the same model | 0.027 |
 
-#### [day3#check-prompted] Which classifier for a category that did not exist last month?
+#### [day3#check-prompted] Which classifier for a category that is new this month?
 
 *Checkpoint*
 

@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -134,7 +134,7 @@ Macro F1 0.797. The sparse classifier of Day 2: 0.930, and no lower on Gulf dial
 | Days on a free account without credits | 2 |
 | USD on the paid endpoint of the same model | 0.027 |
 
-#### [day3#check-prompted] Which classifier for a category that did not exist last month?
+#### [day3#check-prompted] Which classifier for a category that is new this month?
 
 *Checkpoint*
 

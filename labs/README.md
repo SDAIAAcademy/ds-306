@@ -96,7 +96,7 @@ notebooks. Labs write their outputs to `artifacts/`; delete `artifacts/` and `ca
 
 ## The case study: a fictional government complaints centre
 
-Synthetic and deterministic (`prepare_data.py`, fixed seed 306), dated January to September 2026. The personal data
+Synthetic and deterministic (`prepare_data.py`, fixed seed 306), dated 1 January to 15 October 2026. The personal data
 in the complaints are invented: names, phone numbers, identity numbers and email addresses that belong to nobody.
 
 | Data | File | Contents |
