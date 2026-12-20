@@ -263,7 +263,7 @@ except NotImplementedError:
 #
 # <details><summary>Answers</summary>
 #
-# 1. The copies differ in phone numbers and street numbers; without the mask those digits make copies look
+# 1. The copies differ in phone numbers; without the mask those digits make copies look
 #    different (and they are personal data the comparison does not need).
 # 2. The threshold is a decision, not a fact: read a sample of pairs around 0.7 and set it where reading says
 #    "same message".

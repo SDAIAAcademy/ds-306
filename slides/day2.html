@@ -495,7 +495,7 @@ low, high = np.percentile(means, [2.5, 97.5])</code></pre>
       <div class="opt" data-why="Reads an interval that touches zero as proof of equality: absence of evidence is not evidence of no difference">The two classifiers perform the same</div>
       <div class="opt" data-ok>The sparse classifier is probably better by up to seven points, but a difference of zero cannot be ruled out</div>
       <div class="opt" data-why="Ignores the interval entirely and reports the point estimate as certain">The sparse classifier is 3.7 points better</div>
-      <div class="opt" data-why="Thinks a slightly negative bound makes the embedding model better: the interval is mostly positive">The embedding classifier may be the better one, since the interval is negative</div>
+      <div class="opt" data-why="Reads an interval that reaches zero as a point for the other model: no value in it favours the embedding model">The embedding classifier may be the better one, since the interval reaches zero</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The interval states the range of differences the gold set allows: mostly in favour of the sparse model, zero at its lower end.</div>
   </div>
