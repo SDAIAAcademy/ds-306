@@ -2,8 +2,11 @@
 
 ## 2027.3.0 (20 December 2026)
 
-Revised to the pacing standard. Data, lab code, answer keys, outcome tags and measured numbers are unchanged.
+Revised to the pacing standard. Data, lab code, checkpoint keys and outcome tags are unchanged.
 
+- Figures that were older than the data now match the labs: the threshold table, two variant shares, the alef layer, the
+  lengths (web form), the candidate pairs, the two-by-two table and the app's Arabic share. The deadline's precision is
+  explained by the 47 invented values alone.
 - Every teaching slide shows its answer in steps, and the notes say what each press shows. Headings and kickers no
   longer give the answer before the question.
 - Each technical term is defined once, where it is first used, and listed in `course.json` (`terms`).

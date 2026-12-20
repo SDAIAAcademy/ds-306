@@ -432,11 +432,11 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
   <h2>Which of the 300 complaints decide the comparison?</h2>
   <div class="matrix" style="grid-template-columns: repeat(3, 1fr)">
     <div class="lbl"></div><div class="lbl">Embedding right</div><div class="lbl">Embedding wrong</div>
-    <div class="lbl">Sparse right</div><div>257</div><div>22</div>
-    <div class="lbl">Sparse wrong</div><div>11</div><div>10</div>
+    <div class="lbl">Sparse right</div><div>258</div><div>21</div>
+    <div class="lbl">Sparse wrong</div><div>10</div><div>11</div>
   </div>
-  <p class="small mt frag">Only 33. Where both are right or both wrong, the difference is zero; the 22 and the 11 are the evidence.</p>
-  <aside class="notes"><p>Let the room read the four cells, then ask the heading. Press 1: the 33 where exactly one classifier is right.</p><p>From Lab 2.4, stand-in vectors for the embedding side. The same table drives McNemar's test, which some participants know; the next slide gives an interval for the difference in accuracy, which is what the decision needs.</p></aside>
+  <p class="small mt frag">Only 31. Where both are right or both wrong, the difference is zero; the 21 and the 10 are the evidence.</p>
+  <aside class="notes"><p>Let the room read the four cells, then ask the heading. Press 1: the 31 where exactly one classifier is right.</p><p>From Lab 2.4, stand-in vectors for the embedding side. The same table drives McNemar's test, which some participants know; the next slide gives an interval for the difference in accuracy, which is what the decision needs.</p></aside>
 </section>
 
 <section class="slide" id="paired-bootstrap" data-lo="LO2">
@@ -446,7 +446,7 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</
 means = [diff[rng.integers(0, 300, 300)].mean() for _ in range(2000)]
 low, high = np.percentile(means, [2.5, 97.5])</code></pre>
   <div class="stat center mt frag"><div class="big">+0.037</div><div class="lbl">sparse minus embedding, 95% interval 0.000 to +0.073</div></div>
-  <aside class="notes"><p>Walk the three lines. Ask for the mean difference, from the 22 and the 11 of the slide before. Press 1: 11 over 300, +0.037, and its interval.</p><p>From Lab 2.4. The interval's lower end is exactly zero: the gold set leans towards the sparse model but cannot rule out no difference. Read it aloud that way, not as "not significant, so equal".</p></aside>
+  <aside class="notes"><p>Walk the three lines. Ask for the mean difference, from the 21 and the 10 of the slide before. Press 1: 11 over 300, +0.037, and its interval.</p><p>From Lab 2.4. The interval's lower end is exactly zero: the gold set leans towards the sparse model but cannot rule out no difference. Read it aloud that way, not as "not significant, so equal".</p></aside>
 </section>
 
 <section class="slide" id="paired-by-language" data-lo="LO2">

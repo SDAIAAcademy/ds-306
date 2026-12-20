@@ -98,8 +98,8 @@
       <tr><td>Email</td><td class="num">1.8%</td></tr>
     </table>
   </div>
-  <div class="callout warn mt frag" data-frag="c"><b>What goes wrong.</b> A dashboard counts "English complaints" from the field, and a quarter of the app's are Arabic. The field is <dfn>metadata</dfn>: data about the text, with errors of its own.</div>
-  <aside class="notes"><p>Ask for a guess: in how many complaints out of a hundred? Press 1: almost nine. Ask which channel is worst. Press 2: the app, by far, because its default language is often left as it is. Press 3: what this does to a dashboard, and the word for such a field, metadata.</p><p>From Lab 1.1: 1,752 of 20,000 rows. The field records how the form was set, not what the citizen wrote. The lesson generalises: a field about the text is a measurement made by somebody else. Measure it against the text before you use it to split a corpus.</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>What goes wrong.</b> A dashboard counts "English complaints" from the field, and more than half of the app's are Arabic. The field is <dfn>metadata</dfn>: data about the text, with errors of its own.</div>
+  <aside class="notes"><p>Ask for a guess: in how many complaints out of a hundred? Press 1: almost nine. Ask which channel is worst. Press 2: the app, by far, because its default language is often left as it is. Press 3: what this does to a dashboard, and the word for such a field, metadata.</p><p>From Lab 1.1: 1,752 of 20,000 rows. Of the 2,548 app rows marked English, 1,326 (52%) are Arabic; the 25.1% is the share of all app rows where field and text disagree. The field records how the form was set, not what the citizen wrote. The lesson generalises: a field about the text is a measurement made by somebody else. Measure it against the text before you use it to split a corpus.</p></aside>
 </section>
 
 <section class="slide" id="profile-first" data-lo="LO1">
@@ -122,10 +122,10 @@
   <div class="kicker">Length</div>
   <h2>How long is a complaint?</h2>
   <table class="t">
-    <tr><th>Script</th><th class="num">Median characters</th><th class="num">Median words</th></tr>
-    <tr><td>Arabic</td><td class="num frag" data-frag="a">126</td><td class="num frag" data-frag="a">22</td></tr>
+    <tr><th>Script, web form</th><th class="num">Median characters</th><th class="num">Median words</th></tr>
+    <tr><td>Arabic</td><td class="num frag" data-frag="a">127</td><td class="num frag" data-frag="a">22</td></tr>
     <tr><td>English</td><td class="num frag" data-frag="a">164</td><td class="num frag" data-frag="a">29</td></tr>
-    <tr><td>Mixed</td><td class="num frag" data-frag="a">98</td><td class="num frag" data-frag="a">14</td></tr>
+    <tr><td>Mixed</td><td class="num frag" data-frag="a">99</td><td class="num frag" data-frag="a">14</td></tr>
   </table>
   <ul class="bullets mt frag" data-frag="b">
     <li>Length differs by language, hardly by channel</li>
@@ -204,10 +204,10 @@
   <h2>Every Arabic complaint carries at least one spelling choice</h2>
   <table class="t small">
     <tr><th>Variant</th><th class="num">Arabic complaints with it</th><th class="frag" data-frag="a">Where it comes from</th></tr>
-    <tr><td>Teh marbuta (ة)</td><td class="num">90.0%</td><td class="frag" data-frag="a">Spelling, written either ة or ه</td></tr>
+    <tr><td>Teh marbuta (ة)</td><td class="num">89.8%</td><td class="frag" data-frag="a">Spelling, written either ة or ه</td></tr>
     <tr><td>Hamza on alef (أ إ آ)</td><td class="num">69.3%</td><td class="frag" data-frag="a">Spelling, often typed without hamza</td></tr>
     <tr><td>Alef maqsura (ى)</td><td class="num">43.8%</td><td class="frag" data-frag="a">Spelling, often confused with ي</td></tr>
-    <tr><td>Arabic-Indic digits (٢٣)</td><td class="num">28.8%</td><td class="frag" data-frag="b">Keyboard</td></tr>
+    <tr><td>Arabic-Indic digits (٢٣)</td><td class="num">29.2%</td><td class="frag" data-frag="b">Keyboard</td></tr>
     <tr><td>Diacritics (مِياه)</td><td class="num">14.8%</td><td class="frag" data-frag="a">Emphasis or habit</td></tr>
     <tr><td>Tatweel (ـ)</td><td class="num">9.8%</td><td class="frag" data-frag="a">Stretching a word for emphasis</td></tr>
     <tr><td>Persian yeh or kaf</td><td class="num">6.5%</td><td class="frag" data-frag="b">Keyboard layout, mostly the app</td></tr>
@@ -239,7 +239,7 @@
     <div class="row"><span>unicode</span><div class="bar c-teal frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">−2,935</span></div>
     <div class="row"><span>persian</span><div class="bar c-teal frag" data-frag="a" style="--w:12%"></div><span class="val frag" data-frag="a">−346</span></div>
     <div class="row"><span>marks</span><div class="bar c-teal frag" data-frag="a" style="--w:85%"></div><span class="val frag" data-frag="a">−2,488</span></div>
-    <div class="row"><span>alef</span><div class="bar c-teal frag" data-frag="a" style="--w:1.1%"></div><span class="val frag" data-frag="a">−33</span></div>
+    <div class="row"><span>alef</span><div class="bar c-teal frag" data-frag="a" style="--w:1.1%"></div><span class="val frag" data-frag="a">−32</span></div>
     <div class="row"><span>yeh_teh</span><div class="bar c-teal frag" data-frag="a" style="--w:2.3%"></div><span class="val frag" data-frag="a">−68</span></div>
     <div class="row"><span>digits</span><div class="bar c-teal frag" data-frag="a" style="--w:35%"></div><span class="val frag" data-frag="a">−1,027</span></div>
   </div>
@@ -355,8 +355,8 @@
     <div class="arrow frag" data-frag="c">→</div>
     <div class="step c-purple frag" data-frag="c"><b>Confirm</b>The true Jaccard on candidates only</div>
   </div>
-  <p class="small mt frag" data-frag="c">The bands leave about 102,000 candidates.</p>
-  <aside class="notes"><p>Press 1: replace each long set of shingles by a short signature; two signatures agree at one position with a probability equal to the Jaccard similarity of the sets. That is the whole trick. Press 2: cut the signatures into bands, so that only complaints with one equal band ever meet. Press 3: compute the true Jaccard for those, and read the saving: 200 million to about 102,000.</p><p>Each number is the minimum of a hash over the shingles, hence the name. Bands tune the trade-off: more rows per band means fewer, closer candidates. Sources: Leskovec, Rajaraman and Ullman, Mining of Massive Datasets, chapter 3 (Finding Similar Items). The lab writes it in numpy to see it.</p></aside>
+  <p class="small mt frag" data-frag="c">The bands leave about 579,000 candidates.</p>
+  <aside class="notes"><p>Press 1: replace each long set of shingles by a short signature; two signatures agree at one position with a probability equal to the Jaccard similarity of the sets. That is the whole trick. Press 2: cut the signatures into bands, so that only complaints with one equal band ever meet. Press 3: compute the true Jaccard for those, and read the saving: 200 million to about 579,000.</p><p>Each number is the minimum of a hash over the shingles, hence the name. Bands tune the trade-off: more rows per band means fewer, closer candidates. Sources: Leskovec, Rajaraman and Ullman, Mining of Massive Datasets, chapter 3 (Finding Similar Items). The lab writes it in numpy to see it.</p></aside>
 </section>
 
 <section class="slide" id="blocking" data-lo="LO1">
@@ -371,11 +371,11 @@
     </ul>
     <table class="t small frag" data-frag="c">
       <tr><th>Step</th><th class="num">Pairs</th></tr>
-      <tr><td>Candidates from the bands</td><td class="num">102,421</td></tr>
+      <tr><td>Candidates from the bands, same district</td><td class="num">102,421</td></tr>
       <tr class="hl"><td>Confirmed</td><td class="num">10,976</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Take the question in the heading, and ask what else you would need to know. Press 1: the text cannot settle it. Press 2: the rule of the lab adds where and when. Press 3: what the full rule leaves.</p><p>From Lab 1.3. Without blocking and the window, the first version of this lab chained more than 5,000 unrelated complaints into one group: formulaic text is the norm in complaints. District and date are part of the definition of a duplicate, not a speed trick.</p></aside>
+  <aside class="notes"><p>Take the question in the heading, and ask what else you would need to know. Press 1: the text cannot settle it. Press 2: the rule of the lab adds where and when. Press 3: what the full rule leaves.</p><p>From Lab 1.3. The bands alone leave 579,046 candidates; pairing only inside a district leaves 102,421. Without blocking and the window, the first version of this lab chained more than 5,000 unrelated complaints into one group: formulaic text is the norm in complaints. District and date are part of the definition of a duplicate, not a speed trick.</p></aside>
 </section>
 
 <section class="slide" id="keep-rule" data-lo="LO1">
@@ -395,9 +395,9 @@
   <h2>What changes when the threshold goes from 0.6 to 0.8?</h2>
   <table class="t">
     <tr><th class="num">Jaccard threshold</th><th class="num">Messages removed</th><th class="num">Of them, true copies</th><th class="num">True copies found</th></tr>
-    <tr><td class="num">0.6</td><td class="num frag" data-frag="a">1,252</td><td class="num frag" data-frag="a">839</td><td class="num frag" data-frag="a">91%</td></tr>
-    <tr><td class="num">0.7</td><td class="num frag" data-frag="a">1,000</td><td class="num frag" data-frag="a">812</td><td class="num frag" data-frag="a">88%</td></tr>
-    <tr><td class="num">0.8</td><td class="num frag" data-frag="a">798</td><td class="num frag" data-frag="a">629</td><td class="num frag" data-frag="a">68%</td></tr>
+    <tr><td class="num">0.6</td><td class="num frag" data-frag="a">1,256</td><td class="num frag" data-frag="a">839</td><td class="num frag" data-frag="a">91%</td></tr>
+    <tr><td class="num">0.7</td><td class="num frag" data-frag="a">998</td><td class="num frag" data-frag="a">810</td><td class="num frag" data-frag="a">88%</td></tr>
+    <tr><td class="num">0.8</td><td class="num frag" data-frag="a">796</td><td class="num frag" data-frag="a">627</td><td class="num frag" data-frag="a">68%</td></tr>
   </table>
   <p class="small mt-s frag" data-frag="b">A higher threshold drops fewer real complaints and misses more copies. Synthetic data has an answer key (924 true copies); real data has a sample you read.</p>
   <aside class="notes"><p>Ask what we gain and what we lose as the threshold rises. Press 1: the table; give the room a moment to compare the last two columns. Press 2: the trade, and where the evidence comes from in real work.</p><p>From the generator's answer key, run with the lab's rule at a 21-day window; 924 messages are true copies or resubmissions. At 0.7, about four in five removed messages are true copies; the rest are independent complaints worded alike. In real work there is no key: read 50 removed pairs and count how many are true copies. That reading is the evidence for the threshold.</p></aside>

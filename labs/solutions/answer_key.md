@@ -32,8 +32,8 @@ complaint.
   1,752 complaints (8.8%); median length Arabic 126 characters, English 164.
 - Lab 1.2: distinct tokens 14,166 raw, 7,270 normalised, 7,206 after the dialect map.
 - Lab 1.3: exact copies 639 (more than the 555 planted: short template complaints sometimes coincide); 102,421 candidate pairs, 10,976 confirmed at Jaccard 0.7; 998 messages removed, 582
-  kept and flagged as the campaign. Threshold table (21-day window, 924 true copies): 0.6 removes 1,252 (839 true),
-  0.7 removes 1,000 (812), 0.8 removes 798 (629).
+  kept and flagged as the campaign. Threshold table (21-day window, 924 true copies): 0.6 removes 1,256 (839 true),
+  0.7 removes 998 (810), 0.8 removes 796 (627).
 - Lab 1.4: 339 marked values in the audit sample; the naive pattern misses 80.6% of phone numbers; after redaction
   7.7% of values are missed, all names (26 of 122, about 15% to 29%).
 
