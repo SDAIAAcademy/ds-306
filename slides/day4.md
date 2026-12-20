@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -70,9 +70,11 @@ Course map: Day 4 of 4, session 1 of 4
 | hazard_to_public | `true` |
 | repair_deadline_days | `10` |
 
-#### [day4#schema] The schema says what a valid answer is before any model answers
+Three values are copied from the text. The other three are read, then fitted to a fixed list.
 
-*Lab 4.1, step 1*
+#### [day4#schema] A schema says what a valid answer is before any model answers
+
+*The contract*
 
 ```python
 # file: D4_1_extraction.ipynb
@@ -86,9 +88,11 @@ class Inspection(BaseModel):
     repair_deadline_days: Optional[int] = Field(None, ge=1, le=90)
 ```
 
-#### [day4#validate-repair] JSON mode makes a reply parse; the schema makes it admissible
+Every field may be empty (`None`, or null in JSON): a report may not state it, and the schema must allow that answer.
 
-*Lab 4.1, step 3*
+#### [day4#validate-repair] JSON mode makes a reply readable by code; the schema decides whether it is accepted
+
+*Ask, validate, repair*
 
 1. **1 · Ask** Prompt and report, JSON mode
 2. **2 · Validate** "Dist. D-04", "07/06/2026", "Minor": three errors
@@ -96,18 +100,17 @@ class Inspection(BaseModel):
 
 > **What goes wrong.** The repaired IR-0002 is valid and still wrong: no district, day and month swapped, a hazard the report denies.
 
-#### [day4#null-not-invented] A deadline the report never gave looks exactly like data
+#### [day4#null-not-invented] 177 of the 500 reports give no deadline. How many get one from the model?
 
-*Lab 4.1, step 4*
+*Empty fields*
 
 **47 of 177** reports with no deadline got one in the recorded run (26.6%)
 
-- The prompt says: never infer it from the severity
 - The invented values match the severity table
-- **Grounding rule**: keep a deadline only when the number of days is written in the text
-- It catches all 47
+- Yet the prompt says: never infer it from the severity
+- A grounding rule accepts a value only if the text states it. It catches all 47
 
-#### [day4#grounding-rule] The grounding rule keeps a deadline only when the report writes the number of days
+#### [day4#grounding-rule] What does the grounding rule do with each of these deadlines?
 
 *One rule, two reports*
 
@@ -158,19 +161,21 @@ Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#outcomes] A field that may be empty has five outcomes, not two
 
-*Lab 4.2, step 2*
+*Scoring one field*
 
 | Outcome | Reference | Extracted | Counts against |
 | --- | --- | --- | --- |
-| Right | a value | the same value |  |
+| Right | a value | the same value | neither |
 | Wrong | a value | another value | precision and recall |
 | Missed | a value | empty | recall |
 | Invented | empty | a value | precision |
-| Correctly empty | empty | empty |  |
+| Correctly empty | empty | empty | neither |
 
-#### [day4#field-scores] 94% of all values are right; the deadline's precision is 0.87
+Precision: right, out of every value the model gave. Recall: right, out of every value the reports state.
 
-*Lab 4.2, step 3 (recorded run)*
+#### [day4#field-scores] 94% of all values are right. Which field would you trust least?
+
+*Six fields, scored (recorded run)*
 
 | Field | Precision | Recall |
 | --- | --- | --- |
@@ -181,18 +186,18 @@ Course map: Day 4 of 4, session 2 of 4
 | hazard_to_public | 0.908 | 0.908 |
 | repair_deadline_days | 0.870 | 0.972 |
 
-#### [day4#deadline-worked] For the deadline, the empty reports decide whether the field can be trusted
+#### [day4#deadline-worked] 47 invented deadlines in 177 empty fields: what do they do to the scores?
 
 *A worked example*
 
 - **Empty kept empty: 130 / 177 = 0.734.** 177 reports give no deadline. In 130 the model left the field empty. In 47 it wrote a number.
-- **Precision 0.870.** The 47 invented deadlines count as wrong answers, next to deadlines read wrongly. Recall stays high, 0.972, because invention adds answers.
+- **Precision 0.870.** The 47 invented deadlines are the only wrong values: 314 / 361. Recall stays high, 0.972, because invention adds answers.
 
 In plain words: about one report in four without a deadline gets one anyway, and the schedule cannot tell which.
 
-#### [day4#error-patterns] Each field fails in its own way, and most failures follow the text's form
+#### [day4#error-patterns] What is the commonest error in each field, and where does it happen?
 
-*Lab 4.2, step 4*
+*Reading the errors*
 
 | Field | Commonest error | n | Where |
 | --- | --- | --- | --- |
@@ -203,7 +208,7 @@ In plain words: about one report in four without a deadline gets one anyway, and
 | hazard_to_public | "no risk" read as a risk | 46 | Arabic 9% |
 | repair_deadline_days | empty filled with 14 | 18 | Arabic 12% |
 
-#### [day4#date-swap] A date can be swapped only when its day is 12 or less
+#### [day4#date-swap] "07/06/2026" and "19/09/2026": which one can be misread?
 
 *One error, explained*
 
@@ -214,17 +219,18 @@ In plain words: about one report in four without a deadline gets one anyway, and
 **Month first (weak example):** 6 July 2026
 
 - "19/09/2026" has one reading: there is no month 19
+- So a date can be swapped only when its day is 12 or less
 - All 17 swaps are in the dd/mm/yyyy style, 15% of those dates
 - Dates in words, such as "19 September 2026", are never swapped
 
 #### [day4#rules-in-code] Most fixes are rules in code, not a better prompt
 
-*Lab 4.2, step 5*
+*What to fix, and where*
 
+- Deadline: keep it only when written in the text
 - Dates with slashes: parse in code, day first
 - District: a list of spelling variants kept with the schema
 - Hazard: check the negated phrase, override to false
-- Deadline: keep it only when written in the text
 
 - **The validation report.** One line per field: precision, recall, the commonest error and the rule that catches it. It goes to the head of field inspections with the table.
 
@@ -260,25 +266,27 @@ Compute per-field precision and recall of the recorded extraction run over 500 r
 
 *Session 3*
 
-- Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k
+- Run k-means on complaint vectors and read the silhouette for several k
 - Name clusters from their terms and examples
 - Compare clusters with codebook categories and say what each shows
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#recall-kmeans] You met k-means and choosing k in DS-203; here the vectors are complaints and the question is whether a cluster is a category
+#### [day4#recall-kmeans] K-means splits the complaints into k groups, each around its own centre
 
-*Recall from DS-203*
+*Groups without a codebook*
 
-**(b − a) / max(a, b)** the silhouette of one complaint: a to its own cluster, b to the nearest other cluster
+- Each group is a cluster; here, 1,000 complaint vectors, compared by cosine distance (based on the angle between them)
+- Near 1: well inside its cluster. Near 0: on the border
+- Today's question: does a cluster match a codebook category, or something else?
 
-- Same method as DS-203: k-means, a sweep of k, the mean silhouette
-- New input: 1,000 complaint vectors, with cosine distance
-- New question: does a cluster match a codebook category, or something else?
+**(b − a) / max(a, b)** the silhouette of one complaint: a is its distance to its own cluster, b to the nearest other cluster
 
-#### [day4#choosing-k] The silhouette barely moves with k: complaints have no sharp borders
+More depth: DS-203.
 
-*Lab 4.3, step 2 (supplied)*
+#### [day4#choosing-k] Which number of clusters does the silhouette choose?
+
+*Choosing k (supplied)*
 
 | Item | Value |
 | --- | --- |
@@ -288,26 +296,29 @@ Course map: Day 4 of 4, session 3 of 4
 | k = 10 | 0.110 |
 | k = 12 | 0.094 |
 
-Mean silhouette, cosine, 1,000 complaints. The silhouette advises; the number of clusters a person can read decides.
+Mean silhouette, 1,000 complaints
 
-#### [day4#what-clusters-see] The five clusters follow the language, not the topic
+It barely moves: complaints have no sharp borders. The silhouette advises; the number of clusters a person can read decides. The course takes five.
 
-*Lab 4.3, step 4*
+#### [day4#what-clusters-see] Do the five clusters follow the topic or the language?
 
-| Agreement of the clusters with | Adjusted Rand |
+*Five clusters, two explanations*
+
+| Agreement of the clusters with | Adjusted Rand index |
 | --- | --- |
 | Routing labels (topic) | 0.005 |
 | Guessed variety | 0.643 |
 
+- 0 is chance agreement, 1 the same groups
 - One cluster is all English, one all formal Arabic
 - Three are mostly Gulf dialect
 - Wording-based vectors see wording
 
 > **What goes wrong.** A team names the clusters "topics" and publishes their sizes. They were counting languages.
 
-#### [day4#campaign-cluster] Every campaign message in the sample lands in one cluster
+#### [day4#campaign-cluster] The sample holds 27 messages of the Day 1 campaign. Where do they land?
 
-*Lab 4.3, stretch*
+*The campaign again*
 
 **27 of 27** campaign messages in the sample fall in one Gulf sewage cluster, a quarter of it
 
@@ -333,7 +344,7 @@ Cluster complaint embeddings, name five clusters from their terms and examples, 
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_3_clusters.ipynb)
 
 - [ ] Vectors for a sample of complaints (5 min)
-- [ ] k-means for several k, as in DS-203 (supplied) (4 min)
+- [ ] k-means for several k (supplied) (4 min)
 - [ ] Five clusters: terms and examples (7 min)
 - [ ] Name them and compare with the categories (9 min)
 - [ ] ✱ Stretch: Find the campaign: which cluster is it, and what would it do to a topic count?
@@ -350,19 +361,19 @@ Cluster complaint embeddings, name five clusters from their terms and examples, 
 
 Course map: Day 4 of 4, session 4 of 4
 
-#### [day4#rectifier] The gold set measures how far the model's share is off, one variety at a time
+#### [day4#rectifier] A rectifier is the model's share minus the true share, measured on the gold set
 
-*Lab 4.4, step 2*
+*Measuring the error of a share*
 
 | Guessed variety | Gold n | Model's share | True share | Rectifier |
 | --- | --- | --- | --- | --- |
-| Modern Standard Arabic | 127 | 0.197 | 0.205 | −0.008 |
+| Formal Arabic | 127 | 0.197 | 0.205 | −0.008 |
 | Gulf dialect | 107 | 0.187 | 0.280 | −0.093 |
 | English | 66 | 0.152 | 0.121 | +0.030 |
 
 Corrected count = model's count − complaints × rectifier, summed over varieties.
 
-#### [day4#correction-worked] The Gulf rectifier adds about 93 water complaints for every 1,000 Gulf complaints
+#### [day4#correction-worked] How many complaints does the Gulf rectifier add for every 1,000?
 
 *A worked example*
 
@@ -370,9 +381,11 @@ Corrected count = model's count − complaints × rectifier, summed over varieti
 
 Corrected count = model's count − complaints × rectifier. For 1,000 Gulf complaints: model's count + 1,000 × 0.093 = model's count + 93.
 
-#### [day4#corrected-rates] The Gulf-speaking districts move up; District D-06 does not move
+A district with many Gulf complaints gains most.
 
-*Lab 4.4, steps 3 and 4*
+#### [day4#corrected-rates] The naive rate uses the model's count as it is. What does the correction change?
+
+*Before and after*
 
 | Per 10,000 residents | Gulf share | Naive | Corrected | 95% interval |
 | --- | --- | --- | --- | --- |
@@ -382,7 +395,7 @@ Corrected count = model's count − complaints × rectifier. For 1,000 Gulf comp
 | District D-08 | 18% | 21.5 | 22.7 | 17.2 to 27.0 |
 | District D-06 | 13% | 23.8 | 23.8 | 18.2 to 28.1 |
 
-#### [day4#against-truth] The correction restores the gap between districts, which is what the director compares
+#### [day4#against-truth] Is the corrected map closer to the truth?
 
 *Only in a course: the truth*
 
@@ -390,11 +403,11 @@ Corrected count = model's count − complaints × rectifier. For 1,000 Gulf comp
 
 - Average error per district: naive 2.6, corrected 2.6
 - All 12 intervals contain the true rate
-- The correction trades a hidden bias for a visible variance
+- The correction trades a hidden error for a visible uncertainty
 
-#### [day4#campaign-rate] Counted message by message, one campaign would double District D-05's rate
+#### [day4#campaign-rate] What would District D-05's rate be with every campaign message counted?
 
-*Lab 4.4, stretch*
+*One choice from Day 1*
 
 | District D-05, per 10,000 | Naive | Corrected |
 | --- | --- | --- |
@@ -403,7 +416,7 @@ Corrected count = model's count − complaints × rectifier. For 1,000 Gulf comp
 
 Every choice from Day 1 reaches the published number: copies, the campaign rule, redaction, the variety guess.
 
-#### [day4#four-counts] Four instruments count the same complaints, and only one comes with an interval
+#### [day4#four-counts] Four instruments counted the same complaints. Which one would you publish?
 
 *The week in one table*
 
@@ -414,7 +427,7 @@ Every choice from Day 1 reaches the published number: copies, the campaign rule,
 | Prompted labeller's labels, naive | 46.5 | 23.8 |
 | Prompted labeller's labels, corrected | 56.4 (49.6 to 63.7) | 23.8 (18.2 to 28.1) |
 
-Only in a course do we know the truth: District D-05's true rate is 55.0.
+Only in a course do we know the truth: District D-05's true rate is 55.0. And only the last row says how far off it may be.
 
 #### [day4#check-corrected] Why stratify the correction by variety?
 
@@ -429,7 +442,7 @@ Only in a course do we know the truth: District D-05's true rate is 55.0.
 
 #### [day4#capstone-choice] Choose the corpus you will defend
 
-*Lab 4.4, step 5*
+*Your capstone corpus*
 
 - **Public libraries network.** Facilities feedback per branch, corrected, for the renovation budget. Six branches, 2,575 documents.
 - **Social support office.** Late-payment enquiries per region and month, with intervals: national or regional?

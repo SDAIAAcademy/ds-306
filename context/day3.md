@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -55,7 +55,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#prompt-as-instrument] The codebook becomes a prompt with fixed labels and a fixed output format
+#### [day3#prompt-as-instrument] The codebook becomes a prompt whose answers can be counted
 
 *A prompt is an instrument*
 
@@ -80,9 +80,11 @@ Role · Unit and rule · Label set · Format
 
 > **A measurement choice.** Batching can change labels: a complaint is read next to nine others. The stretch of Lab 3.1 compares one-per-call with batches.
 
-#### [day3#parse-never-guess] A reply that cannot be parsed is a missing label, never a guessed one
+#### [day3#parse-never-guess] The reply says "Roads and pavements"; the code is "roads". What do you store?
 
-*Lab 3.1, step 2*
+*Reading the reply*
+
+A missing label, never a guessed one. Missing labels are counted.
 
 ```python
 # file: complaints.py
@@ -94,35 +96,35 @@ def parse_labels(text, ids):
 
 In the course's run all ten labels came back usable and eight were right.
 
-#### [day3#version-record] Every label set travels with the model, the prompt and the settings that made it
+#### [day3#version-record] Someone must make the same labels again next year. What do you write down?
 
 *The version record*
 
 | Field | Value in the recorded run |
 | --- | --- |
 | Model | `google/gemma-4-31b-it:free` |
-| Prompt | P1 and the hash of its text |
-| Temperature, batch size | 0.7, ten complaints |
+| Prompt | P1 and the hash (a fingerprint) of its text |
+| Temperature (how much replies may vary), batch size | 0.7, ten complaints |
 | Date | The day of the run |
 
 > **What goes wrong.** A model name stays while the weights behind an endpoint change. Without the date and the prompt hash, a published rate cannot be reproduced.
 
-#### [day3#prompted-results] The prompted labeller is right on 81% of the gold set, and on 73% of Gulf complaints
+#### [day3#prompted-results] How good is a labeller that never saw a training example?
 
-*Lab 3.1, the scores (recorded run)*
+*The scores (recorded run)*
 
 | Gold complaints | n | Accuracy | 95% interval |
 | --- | --- | --- | --- |
 | All | 300 | 0.810 | 0.763 to 0.853 |
-| Modern Standard Arabic | 114 | 0.868 | 0.807 to 0.930 |
+| Formal Arabic | 114 | 0.868 | 0.807 to 0.930 |
 | Gulf dialect | 120 | 0.733 | 0.658 to 0.808 |
 | English | 66 | 0.848 | 0.758 to 0.939 |
 
-Macro F1 0.797. The sparse classifier of Day 2: 0.930, with no dialect gap.
+Macro F1 0.797. The sparse classifier of Day 2: 0.930, and no lower on Gulf dialect.
 
-#### [day3#prompted-cost] A thousand complaints cost 100 requests, or about three cents at volume
+#### [day3#prompted-cost] What does it cost to label a thousand complaints?
 
-*Lab 3.1, step 5*
+*The price of a label*
 
 | Per 1,000 complaints | Value |
 | --- | --- |
@@ -170,28 +172,30 @@ Classify the gold set with the prompted labeller, a labelling prompt on an open-
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#recall-stability] In DS-206 you asked a model twice; here its run-to-run variation is a supplied fact
+#### [day3#recall-stability] Send the same complaint again. Does the label stay?
 
-*Recall from DS-206*
+*The same text again*
 
 - **80.3%** of gold complaints get the same label in all three recorded runs of prompt 1 (temperature 0.7)
 - **1.9%** of texts sent twice at temperature 0 change label: 9 of 472, interval 1.0% to 3.6%
 
-Today the second number is the baseline: an edit matters only if it changes more labels than sending the same text again.
+This is run-to-run variation. Today the second number is the baseline: an edit matters only if it changes more labels than sending the same text again.
 
-#### [day3#beyond-accuracy] Accuracy says how often a classifier is right; a minimal pair shows what it reacts to
+More depth: DS-206.
+
+#### [day3#beyond-accuracy] Accuracy says how often a classifier is right, not what it reacts to
 
 *Behavioural testing*
 
-- A **minimal pair**: a complaint and a copy with one small edit
-- **Invariance test**: the edit should change nothing
-- **Directional test**: we know which way a wrong output would move, and check that it does not
+- A minimal pair: a complaint and a copy with one small edit
+- Invariance test: the edit should change nothing
+- Directional test: we know which way a wrong output would move, and check that it does not
 
 - **CheckList.** Ribeiro, Wu, Guestrin and Singh (2020) organised these tests into a checklist and found failures in models with high accuracy.
 
 #### [day3#five-tests] Five tests, each with one edit and one expectation
 
-*Lab 3.2, step 1*
+*The test suite*
 
 | Test | Edit | Expectation | Pairs |
 | --- | --- | --- | --- |
@@ -203,7 +207,7 @@ Today the second number is the baseline: an edit matters only if it changes more
 
 The first three are invariance tests; the last two are directional.
 
-#### [day3#pair-example] The same water cut, written two ways, gets two labels
+#### [day3#pair-example] The same water cut, written two ways. Which labels come back?
 
 *One pair, read closely*
 
@@ -217,7 +221,7 @@ The first three are invariance tests; the last two are directional.
 
 The Gulf sentence ends "and nobody answered us". The prompted labeller followed the complaint about the reply, not the water.
 
-#### [day3#flip-interval] A flip rate is a proportion, so it gets an interval and a comparison with the baseline
+#### [day3#flip-interval] A flip rate, the share of labels that change, needs an interval and a comparison
 
 *A worked example*
 
@@ -229,9 +233,9 @@ The Gulf sentence ends "and nobody answered us". The prompted labeller followed 
 
 In plain words: a district name changes no more labels than chance repetition does; a Gulf rewrite changes about one label in four.
 
-#### [day3#sparse-pairs] The sparse classifier passes the invariance tests, once by construction
+#### [day3#sparse-pairs] Does the sparse classifier keep its labels on the invariance tests?
 
-*Lab 3.2, step 2*
+*The sparse classifier, tested*
 
 | Sparse classifier | Flips | Rate | Why |
 | --- | --- | --- | --- |
@@ -241,30 +245,32 @@ In plain words: a district name changes no more labels than chance repetition do
 
 Zero on digits proves something about the pipeline, not about the classifier.
 
-#### [day3#prompted-pairs] The prompted labeller keeps its labels for names and digits, and loses them for Gulf spelling
+#### [day3#prompted-pairs] The digits test is new. Does it change more labels than repetition does?
 
-*Lab 3.2, step 3*
+*The prompted labeller, tested*
 
 | Prompted labeller, recorded | Rate | 95% interval | Above baseline |
 | --- | --- | --- | --- |
-| District name | 1.7% | 0.7% to 3.8% | −0.2 points |
 | Digits | 4.2% | 2.0% to 8.9% | +2.3 points |
+| District name | 1.7% | 0.7% to 3.8% | −0.2 points |
 | Variety | 27.9% | 21.1% to 36.0% | +26.0 points |
 
-#### [day3#directional-results] "Urgent" pulls the prompted labeller toward staff service; "the water is back" barely moves it
+Digits: the interval overlaps the baseline's, 1.0% to 3.6%. Worth watching, not yet a finding.
 
-*Lab 3.2, step 4*
+#### [day3#directional-results] "Urgent" and "the water is back": which one moves more labels?
+
+*The two directional tests*
 
 | Directional test | Sparse, label | Prompted labeller, label |
 | --- | --- | --- |
 | Urgent cue: label changed | 0 of 300 | 21 of 300 (7.0%) |
 | Negated mention: label moved to water | 0 of 105 | 4 of 105 (3.8%) |
 
-Of the prompted labeller's 21 changed labels, 15 went to `staff_service`: it read "urgent" as a complaint about the service.
+Of the 21 changed labels, 15 went to `staff_service`: the prompted labeller read "urgent" as a complaint about the service.
 
-#### [day3#probability-lean] The sparse label held, but its probability of water rose in one complaint in five
+#### [day3#probability-lean] No sparse label moved. Did "the water is back" leave any trace?
 
-*Lab 3.2, step 4*
+*Under the label*
 
 **22 of 105** negated sentences: the probability of `water_sewage` rose by more than 0.10
 
@@ -272,16 +278,16 @@ Of the prompted labeller's 21 changed labels, 15 went to `staff_service`: it rea
 - A lower threshold on that probability would have counted them
 - A directional test can read the probability, not only the label
 
-#### [day3#test-table] The test table becomes evidence in the annotator decision
+#### [day3#test-table] The five results become evidence for a decision in Session 4
 
-*Lab 3.2, step 5*
+*The test table*
 
 1. **Five tests** Written before the results
-2. **Rates** With Wilson intervals
+2. **Rates** With intervals
 3. **Baseline** Same text sent twice
 4. **Session 4** One criterion: at most 5% failures per test
 
-Saved to artifacts/day3/minimal_pairs.json. The prompted labeller's worst test is the Gulf rewrite: 38 of 136 pairs.
+The prompted labeller's worst test is the Gulf rewrite: 38 of 136 pairs.
 
 #### [day3#check-pairs] What does a flip rate at the baseline tell you?
 
@@ -321,41 +327,43 @@ Run five behavioural tests on the sparse classifier live and on the prompted lab
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#gap-by-variety] The prompted labeller falls short of the human coders on Gulf dialect, not elsewhere
+#### [day3#gap-by-variety] On which variety do the two human coders agree best?
 
-*Lab 3.3, step 1*
+*People and the labeller*
 
-| Variety | n | Kappa, prompted labeller against gold | Kappa, two humans |
+| Variety | n | Kappa, two humans | Kappa, prompted labeller against gold |
 | --- | --- | --- | --- |
-| Modern Standard Arabic | 114 | 0.845 | 0.813 |
-| Gulf dialect | 120 | 0.685 | 0.872 |
-| English | 66 | 0.824 | 0.772 |
+| Formal Arabic | 114 | 0.813 | 0.845 |
+| Gulf dialect | 120 | 0.872 | 0.685 |
+| English | 66 | 0.772 | 0.824 |
 
-#### [day3#gulf-confusion] Gulf sewage complaints that mention a flooded street are read as road complaints
+The labeller scores lower on Gulf dialect than on the other varieties: a dialect gap. Only there does it fall short of the coders.
 
-*Lab 3.3, step 2*
+#### [day3#gulf-confusion] Which label does this Gulf sewage complaint get?
 
-**9 of 32** Gulf gold `water_sewage` complaints labelled `roads`
+*Reading the errors*
 
 **Complaint:** ترى المجاري طافحة عند الدوار … والشارع غرقان.
 
 **Prompted labeller (weak example):** roads
 
+**9 of 32** Gulf gold `water_sewage` complaints labelled `roads`
+
 Gulf words such as غرقان and مويه ("flooded", "water") sit next to شارع ("street"). The prompt lists "flooding from sewage" under `water_sewage`, in formal words only.
 
-#### [day3#gap-interval] The gap is 13.5 points, and its interval excludes zero
+#### [day3#gap-interval] Accuracy is 0.868 on formal Arabic and 0.733 on Gulf. Could that be chance?
 
-*Lab 3.3, step 3*
+*The size of the gap*
 
-**+0.135** accuracy on formal Arabic minus Gulf; 95% interval +0.025 to +0.236
+**+0.135** formal Arabic minus Gulf; 95% interval +0.025 to +0.236, which excludes zero
 
 - Two groups, different complaints: resample within each group, nothing to pair
 - Wide, because each group has about 120 complaints
-- Prompt 2: +0.065, interval −0.046 to +0.167
+- Prompt 2, reworded: +0.065, interval −0.046 to +0.167
 
 #### [day3#variety-instrument] To carry the gap to districts, the variety of every complaint is guessed, and the guess is measured
 
-*Lab 3.3, step 4*
+*Another instrument*
 
 - English: by script
 - Gulf: when a Gulf marker word appears (وايد, الحين, محد, مويه …)
@@ -363,9 +371,9 @@ Gulf words such as غرقان and مويه ("flooded", "water") sit next to شا
 
 **95.7%** agreement with the coders' variety on the gold set; 13 of 120 Gulf complaints guessed as formal
 
-#### [day3#district-recall] Where most residents write in Gulf dialect, a quarter of sewage complaints are missed
+#### [day3#district-recall] What share of its sewage complaints does each district get counted?
 
-*Lab 3.3, step 4*
+*From the gap to the map*
 
 | District | Gulf share | Expected recall of sewage complaints |
 | --- | --- | --- |
@@ -374,6 +382,8 @@ Gulf words such as غرقان and مويه ("flooded", "water") sit next to شا
 | District D-12 | 48.1% | 0.787 |
 | District D-08 | 17.5% | 0.892 |
 | District D-06 | 12.8% | 0.910 |
+
+Where most residents write in Gulf dialect, a quarter of sewage complaints are missed.
 
 #### [day3#check-dialect] What does the dialect gap do to the published rate?
 
@@ -416,14 +426,14 @@ Course map: Day 3 of 4, session 4 of 4
 
 *The decision*
 
-- **Replace a coder.** Each label is used as it is, complaint by complaint. The bar is what a second person adds.
+- **Replace a coder.** The model becomes an annotator: each label is used as it is, complaint by complaint. The bar is what a second person adds.
 - **Feed an estimate.** Labels are counted. Errors can be measured on a human sample and corrected in the count.
 
 Two questions, two bars. A model can fail the first and pass the second.
 
 #### [day3#criteria-first] Write the bar before you read the results
 
-*Lab 3.4, step 3*
+*The criteria*
 
 | Criterion, in every variety | The course's bar |
 | --- | --- |
@@ -434,21 +444,9 @@ Two questions, two bars. A model can fail the first and pass the second.
 
 A criterion written after the results is a description of the results.
 
-#### [day3#criteria-results] The prompted labeller passes on formal Arabic and English, and fails on Gulf dialect, the gap and stability
+#### [day3#shortfall-worked] The shortfall is the human pair's kappa minus the prompted labeller's, one variety at a time
 
-*Lab 3.4, step 4*
-
-| Test | Value | Result |
-| --- | --- | --- |
-| Kappa shortfall, Modern Standard Arabic | −0.032 | Pass |
-| Kappa shortfall, Gulf dialect | 0.187 | Fail |
-| Kappa shortfall, English | −0.052 | Pass |
-| Three runs agree (supplied) | 80.3% | Fail |
-| Accuracy gap between varieties | 0.135 | Fail |
-
-#### [day3#shortfall-worked] A shortfall is the human pair's kappa minus the prompted labeller's, one variety at a time
-
-*A worked example*
+*The first criterion, worked*
 
 | Variety | Two humans | Prompted labeller against gold | Shortfall | Bar 0.05 |
 | --- | --- | --- | --- | --- |
@@ -458,32 +456,44 @@ A criterion written after the results is a description of the results.
 
 In plain words: on Gulf complaints a second person adds much more agreement than the prompted labeller does.
 
-#### [day3#criteria-pairs] On minimal pairs the prompted labeller fails the Gulf rewrite and the urgent cue
+#### [day3#criteria-results] Kappa is settled. What about the three runs and the gap between varieties?
 
-*Lab 3.4, step 4*
+*The criteria, applied*
+
+| Test | Value | Result |
+| --- | --- | --- |
+| Kappa shortfall, formal Arabic | −0.032 | Pass |
+| Kappa shortfall, Gulf dialect | 0.187 | Fail |
+| Kappa shortfall, English | −0.052 | Pass |
+| Three runs agree (supplied) | 80.3% | Fail |
+| Accuracy gap between varieties | 0.135 | Fail |
+
+#### [day3#criteria-pairs] Five minimal-pair tests, one bar of 5%: which ones fail?
+
+*The last criterion*
 
 | Minimal-pair test, prompted labeller | Failures | Bar 5% |
 | --- | --- | --- |
+| District name | 1.7% | Pass |
+| Digits | 4.2% | Pass |
 | Variety: Gulf rewrite | 27.9% | Fail |
 | Urgent cue | 7.0% | Fail |
-| Digits | 4.2% | Pass |
 | Negated mention | 3.8% | Pass |
-| District name | 1.7% | Pass |
 
 Two lines of evidence point the same way: the Gulf shortfall and the Gulf rewrite.
 
-#### [day3#leave-one-out] Swapped in for either coder, the prompted labeller agrees less with the other one than a person does
+#### [day3#leave-one-out] Put the prompted labeller in a coder's place. Does it agree with the other coder as well?
 
-*Lab 3.4, stretch*
+*Another check*
 
 | Replace | The human's agreement with the other coder | Prompted labeller's |
 | --- | --- | --- |
 | Coder A | 0.853 | 0.780 |
 | Coder B | 0.853 | 0.750 |
 
-#### [day3#reliability-memo] The reliability memo answers both questions in five short paragraphs
+#### [day3#reliability-memo] One short memo answers both questions
 
-*Lab 3.4, step 5*
+*The reliability memo*
 
 1. **Question** Replace the second coder? Feed the district rates?
 2. **Evidence** Agreement, gaps, minimal pairs, stability, each with its number
@@ -528,4 +538,4 @@ Decide whether the prompted labeller's labels can replace a second human coder, 
 
 *Next*
 
-Tomorrow: fields extracted from inspection reports, clusters, and the corrected district rates. Read the two capstone briefs in labs/data/capstone/.
+Tomorrow: fields extracted from inspection reports, themes found without a codebook, and the corrected district rates. Read the two capstone briefs in labs/data/capstone/.

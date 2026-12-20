@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:50Z",
-    "version": "2027.2.1",
-    "commit": "c5637d9"
+    "at": "2026-12-20T01:53:28Z",
+    "version": "2027.3.0",
+    "commit": "e194dcf"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-306",
     "code": "DS-306",
-    "version": "2027.2.1",
+    "version": "2027.3.0",
     "title": "Text and Unstructured Data for Data Science",
     "tagline": "Turn Arabic and English text into measurements you can defend: clean and redact a corpus, score word lists, sparse, embedding and prompted classifiers on one gold set, test a language model with minimal pairs and as an annotator, and correct the estimates its labels feed",
     "description": "Participants turn text into measurements they can defend. For a fictional government complaints centre (the case organisation) receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.",
@@ -773,7 +773,7 @@
             "title": "Structure in text",
             "summary": "Clusters of embeddings as a way to see a corpus, and why a cluster is not a category",
             "outcomes": [
-              "Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k",
+              "Run k-means on complaint vectors and read the silhouette for several k",
               "Name clusters from their terms and examples",
               "Compare clusters with codebook categories and say what each shows"
             ],
@@ -794,7 +794,7 @@
                   "minutes": 5
                 },
                 {
-                  "text": "k-means for several k, as in DS-203 (supplied)",
+                  "text": "k-means for several k (supplied)",
                   "minutes": 4
                 },
                 {

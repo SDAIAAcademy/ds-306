@@ -6,7 +6,7 @@
     "code": "DS-306",
     "title": "Text and Unstructured Data for Data Science",
     "lang": "en",
-    "version": "2027.2.1"
+    "version": "2027.3.0"
   },
   "questions": [
     {
@@ -256,7 +256,7 @@
         "The two classifiers perform the same",
         "The sparse classifier is probably better by up to seven points, but a difference of zero cannot be ruled out",
         "The sparse classifier is 3.7 points better",
-        "The embedding classifier may be the better one, since the interval is negative"
+        "The embedding classifier may be the better one, since the interval reaches zero"
       ],
       "correct": [
         1
@@ -266,7 +266,7 @@
         "Reads an interval that touches zero as proof of equality: absence of evidence is not evidence of no difference",
         "",
         "Ignores the interval entirely and reports the point estimate as certain",
-        "Thinks a slightly negative bound makes the embedding model better: the interval is mostly positive"
+        "Reads an interval that reaches zero as a point for the other model: no value in it favours the embedding model"
       ],
       "lo": [
         "LO2"
@@ -712,7 +712,7 @@
       "correct": [
         2
       ],
-      "explanation": "A metadata field is a measurement with its own errors; in the complaints centre's corpus the app default makes a quarter of its \"English\" rows Arabic.",
+      "explanation": "A metadata field is a measurement with its own errors; in the complaints centre's corpus the app default makes more than half of its \"English\" rows Arabic.",
       "misconceptions": [
         "Checks a property unrelated to how the field was recorded",
         "Accepts the field as truth and explains the pattern it shows",

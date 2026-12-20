@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -131,7 +131,7 @@ Rehearse once against the clock, check the repository link opens, keep your code
 
 - **The follow-up task:** audit one labelling process, at your own organisation or in a published source, with the course's checks, due in four weeks (labs/followup/)
 - **Your project stays yours:** keep it reproducible and add the next improvement you named today
-- **Next Academy course:** DS-311, labelling guidelines, pilots and adjudication: building the gold set this course supplied
+- **Next Academy course:** DS-309, privacy, fairness and documentation: what to do about a model that serves one group less well
 
 #### [capstone#thanks] Thank you
 

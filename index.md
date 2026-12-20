@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.2.1"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-306/index.html"
@@ -117,7 +117,7 @@ Slides: https://sdaiaacademy.github.io/ds-306/slides/day4.md
   - List the commonest errors per field and the rule that would catch each
   - [Lab 4.2: Field-level validation](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_2_field_validation.ipynb)
 - **Session 3: Structure in text**
-  - Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k
+  - Run k-means on complaint vectors and read the silhouette for several k
   - Name clusters from their terms and examples
   - Compare clusters with codebook categories and say what each shows
   - [Lab 4.3: Structure in text](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_3_clusters.ipynb)
@@ -224,4 +224,4 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 
 SDAIA Academy · Data Science Track · Text and Unstructured Data for Data Science
 
-Course version 2027.2.1 · engine 1.1.1 · built 2026-12-15 · commit c5637d9
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-20 · commit e194dcf

@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.2.1"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -48,18 +48,33 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Near-duplicates**: Shingles, Jaccard similarity and MinHash, and a keep rule that the count can defend
 - **Session 4 · Redacting personal data**: Personal data in free text: patterns, cue words and a miss rate measured on an audited sample
 
+#### [day1#course-map] The course at a glance
+
+*Text and Unstructured Data for Data Science*
+
+#### [day1#course-assumes] Four ideas this course uses from the first day
+
+*Refresher*
+
+- A codebook is the written rules that say which category a text belongs to.
+- A classifier gives each text one category. Training examples teach it; a separate test set scores it.
+- An open-weight model is a language model that anyone can download and run.
+- An interval is the range of values the data allow. A small sample gives a wide one.
+
+More depth: DS-311, AE-201, DS-201.
+
 #### [day1#the-case] A fictional government complaints centre wants numbers it can defend
 
 *The case for the week*
 
-- **20,000 complaints** from 12 districts, in formal Arabic, Gulf dialect and English
+- **20,000 complaints**, the corpus (the texts we measure): 12 districts, formal Arabic (Modern Standard Arabic), Gulf dialect and English
 - **The prompted labeller**: the centre's labelling prompt on an open-weight model
-- **500 inspection reports** whose fields go into a table
+- **500 inspection reports**, turned into a table
 - By Day 4: sewage complaints per 10,000 residents, by district
 
-- **The people.** The centre director. The head of complaint intake, who owns the codebook. The data protection officer. You are the junior data scientist.
+- **The people.** The centre director; the head of complaint intake, who owns the codebook; the data protection officer. You are the junior data scientist.
 
-> **All synthetic.** Every complaint, name and number, and every recorded model run, is generated with a fixed seed.
+> **All synthetic.** Every complaint, name, number and recorded model run is generated with a fixed seed.
 
 ### Session 1: Text as a data source
 
@@ -73,11 +88,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#who-writes] Complaints sample the people who write, not the people who are affected
+#### [day1#who-writes] Whose voice is in 20,000 complaints?
 
 *A corpus is a sample*
 
-- **Who writes.** Residents with the app, time and confidence to complain. A street with older residents may suffer more and write less.
+- **Who writes.** Residents with the app, time and confidence. A street with older residents may suffer more and write less.
 - **How they write.** The channel shapes the text: a call-centre transcript, a form field, a social post, an email pasted from a PDF.
 - **What it can answer.** "What do complaints say?" directly. "Where are services worst?" only with a check against something else, such as inspections.
 
@@ -93,11 +108,11 @@ Course map: Day 1 of 4, session 1 of 4
 | **Complaint** | One citizen's report of one problem, copies removed | How many residents complained? |
 | **Issue** | One problem in the world, however many reported it | How many problems need a crew? |
 
-A campaign of 600 messages about one overflowing sewer is 600 messages, about 600 complaints and one issue.
+Residents send 600 messages about one overflowing sewer. That is 600 messages, about 600 complaints and one issue.
 
 #### [day1#channels] Five channels deliver the corpus, and each leaves its mark on the text
 
-*Lab 1.1, the channels*
+*Channels*
 
 | Item | Value |
 | --- | --- |
@@ -109,9 +124,9 @@ A campaign of 600 messages about one overflowing sewer is 600 messages, about 60
 
 Call-centre transcripts carry more Gulf dialect; app text arrives with a Persian keyboard layout; emails carry letters pasted from PDF files.
 
-#### [day1#form-field] The form's language field is wrong for about one complaint in eleven
+#### [day1#form-field] The form records a language for every complaint. How often does the text disagree?
 
-*Lab 1.1, metadata*
+*The language field*
 
 **8.8%** of complaints: the form field contradicts the script of the text
 
@@ -123,9 +138,9 @@ Call-centre transcripts carry more Gulf dialect; app text arrives with a Persian
 | Call centre | 2.0% |
 | Email | 1.8% |
 
-> **What goes wrong.** A dashboard reports "English complaints" from the field. A quarter of the app's "English" rows are Arabic.
+> **What goes wrong.** A dashboard counts "English complaints" from the field, and more than half of the app's are Arabic. The field is metadata: data about the text, with errors of its own.
 
-#### [day1#profile-first] A profile is the first table of every text project
+#### [day1#profile-first] Start with a profile: one table that describes the corpus
 
 *Before any model*
 
@@ -136,25 +151,24 @@ Call-centre transcripts carry more Gulf dialect; app text arrives with a Persian
 
 The profile is saved as a file and opens the cleaning report: anyone who reruns the script can compare their numbers with it.
 
-#### [day1#lengths] English complaints are longer in characters and words than Arabic ones
+#### [day1#lengths] How long is a complaint?
 
-*Lab 1.1, length*
+*Length*
 
-| Script | Median characters | Median words |
+| Script, web form | Median characters | Median words |
 | --- | --- | --- |
-| Arabic | 126 | 22 |
+| Arabic | 127 | 22 |
 | English | 164 | 29 |
-| Mixed | 98 | 14 |
+| Mixed | 99 | 14 |
 
 - Length differs by language, hardly by channel
-- A word count is not a token count: models split Arabic into more pieces per word
-- Cost per document, on Day 3, depends on both
+- Models count tokens, pieces of words, and split Arabic into more of them per word. Day 3's cost depends on that
 
-#### [day1#exact-copies] One message in thirty is an exact copy of an earlier one
+#### [day1#exact-copies] How many messages arrive twice, word for word?
 
-*Lab 1.1, copies*
+*Exact copies*
 
-**3.2%** 639 exact copies after whitespace is collapsed
+**3.2%** one message in thirty: 639 exact copies after whitespace is collapsed
 
 - Most copies arrive through the app (4.7%) and the web form (4.0%): a second press of "send"
 - Copies inflate every count by district
@@ -198,39 +212,46 @@ Profile the corpus by language, length, channel and duplicate rate, and test the
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#recap-encodings-keys] You already repair encodings and build matching keys; today the goal is measurement
+#### [day1#recap-encodings-keys] People and tools write the same Arabic word in different ways
 
-*Recap from FN-101 and FN-104*
+*One word, two spellings*
 
-- **In FN-101 and FN-104.** Encoding repair (Windows-1256 read as UTF-8) in FN-101; a normalised Arabic name key for matching records, kept beside the stored name, in FN-104.
-- **Here.** Normalising whole texts for counting and classifying: which rules, in which order, and what each does to the vocabulary a model sees.
+- **The problem.** To a program, الحديقة and الحديقه are two words. The vocabulary, the list of distinct words in the corpus, grows with every variant.
+- **The step.** Normalisation rewrites all the variants in one agreed form, by written rules, before anything is counted.
 
-#### [day1#same-word-many-codes] Text pasted from a PDF looks Arabic and is made of different characters
+> **Recap.** Repair text decoded with the wrong character table first, and keep the raw text beside the result.
+
+More depth: FN-101, FN-104.
+
+#### [day1#same-word-many-codes] "ﺕحﻱة" came from a PDF. Why does a search for "تحية" miss it?
 
 *What a computer sees*
 
 ```python
 # file: lab 1.2
-"تحية"  →  U+062A U+062D U+064A U+0629      # letters
-"ﺕحﻱة"  →  U+FE95 U+062D U+FEF1 U+0629      # presentation forms
+"تحية"  →  U+062A U+062D U+064A U+0629
+"ﺕحﻱة"  →  U+FE95 U+062D U+FEF1 U+0629
+```
 
+- To a classifier, they are two unrelated words
+- Presentation forms are the letter shapes a PDF stores. NFKC, a standard Unicode rule, folds them back into letters
+
+```python
+# file: lab 1.2
 unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True
 ```
 
-- Presentation forms are the shapes a PDF stores; NFKC folds them back into letters
-- To a classifier, the two spellings are two unrelated words
-
 #### [day1#variants-found] Every Arabic complaint carries at least one spelling choice
 
-*Lab 1.2, step 1*
+*Variants in the corpus*
 
 | Variant | Arabic complaints with it | Where it comes from |
 | --- | --- | --- |
-| Teh marbuta (ة) | 90.0% | Spelling, written either ة or ه |
+| Teh marbuta (ة) | 89.8% | Spelling, written either ة or ه |
 | Hamza on alef (أ إ آ) | 69.3% | Spelling, often typed without hamza |
 | Alef maqsura (ى) | 43.8% | Spelling, often confused with ي |
-| Arabic-Indic digits | 28.8% | Keyboard |
-| Diacritics | 14.8% | Emphasis or habit |
+| Arabic-Indic digits (٢٣) | 29.2% | Keyboard |
+| Diacritics (مِياه) | 14.8% | Emphasis or habit |
 | Tatweel (ـ) | 9.8% | Stretching a word for emphasis |
 | Persian yeh or kaf | 6.5% | Keyboard layout, mostly the app |
 | Presentation forms | 2.8% | Pasted from PDF files, the email channel |
@@ -239,44 +260,44 @@ unicodedata.normalize("NFKC", "ﺕحﻱة") == "تحية"   # True
 
 *One function, named layers*
 
-| Layer | Rule | Mirrors in CAMeL Tools |
-| --- | --- | --- |
-| `unicode` | NFKC: presentation forms to letters | `normalize_unicode` |
-| `persian` | ی to ي, ک to ك |  |
-| `marks` | Remove diacritics and tatweel |  |
-| `alef` | أ إ آ ٱ to ا | `normalize_alef_ar` |
-| `yeh_teh` | ى to ي, ة to ه | `normalize_alef_maksura_ar`, `normalize_teh_marbuta_ar` |
-| `digits` | Arabic-Indic and Persian digits to 0 to 9 |  |
+| Layer | Rule |
+| --- | --- |
+| `unicode` | NFKC: presentation forms to letters |
+| `persian` | ی to ي, ک to ك |
+| `marks` | Remove diacritics and tatweel |
+| `alef` | أ إ آ ٱ to ا |
+| `yeh_teh` | ى to ي, ة to ه |
+| `digits` | Arabic-Indic and Persian digits to 0 to 9 |
 
-The course uses its own rules: CAMeL Tools 1.6 installs a deep learning framework that these labs do not need.
+CAMeL Tools has functions for several of these. The course uses its own rules: version 1.6 installs a deep learning framework that these labs do not need.
 
-#### [day1#vocab-drop] Three layers do almost all the work: forms, marks and digits
+#### [day1#vocab-drop] Which layer removes the most distinct words?
 
-*Lab 1.2, step 3*
+*Vocabulary, layer by layer*
 
 | Item | Value |
 | --- | --- |
 | unicode | −2,935 |
 | persian | −346 |
 | marks | −2,488 |
-| alef | −33 |
+| alef | −32 |
 | yeh_teh | −68 |
 | digits | −1,027 |
 
-Distinct tokens over the Arabic complaints: 14,166 raw, 7,270 after all six layers.
+Three layers do almost all the work. Distinct words in the Arabic complaints: 14,166 raw, 7,270 after all six.
 
-#### [day1#rules-cost] A normalisation rule removes noise and, sometimes, a difference that mattered
+#### [day1#rules-cost] A rule removes noise and, sometimes, a difference that mattered
 
 *Every rule is a decision*
 
-- **ة to ه** merges a feminine ending with a pronoun suffix
+- **ة to ه** merges مرة ("once") with مره, Gulf for "very"
+- 53 normalised words in this corpus came from both a final ة and a final ه
 - **Digits** merge ٢٣ and 23, which is right for counting streets
 - **Marks** remove emphasis the writer chose
-- 53 normalised tokens in this corpus came from both a final ة and a final ه
 
-- **The habit.** Keep the raw text in its own column. Write each rule with its layer name. Rerun with a layer off when a result surprises you.
+- **The habit.** Keep the raw text in its own column. Name each layer. Rerun with a layer off when a result surprises you.
 
-> **What goes wrong.** Normalised text overwrites the raw text, and a rule that turns out wrong cannot be undone.
+> **What goes wrong.** Normalised text overwrites the raw text, and a wrong rule cannot be undone.
 
 #### [day1#dialect-spellings] Dialect spellings are normalised as spellings, not translated into formal Arabic
 
@@ -289,7 +310,7 @@ Distinct tokens over the Arabic complaints: 14,166 raw, 7,270 after all six laye
 | شنو, ويش | وش | what |
 | واااايد | وايد | a lot (letters repeated three times or more) |
 
-Lab 1.2: the stretched letters fired in 872 complaints; the map took the vocabulary from 7,270 to 7,206.
+Stretched letters appeared in 872 complaints; the map took the vocabulary from 7,270 to 7,206.
 
 > **Why not translate?** وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.
 
@@ -330,13 +351,13 @@ Normalise letter variants and diacritics in named layers, measure the vocabulary
 
 Course map: Day 1 of 4, session 3 of 4
 
-#### [day1#three-kinds] A copy, a resubmission and a campaign need three different decisions
+#### [day1#three-kinds] Near-duplicates, texts that differ by a few words, come in different kinds
 
-*Not all copies are the same*
+*Almost the same text*
 
-- **Exact copy.** The same text twice within days. One citizen pressed send twice. Keep the first.
-- **Resubmission.** The same complaint with a sentence added: "this is my second report". One citizen, one complaint. Keep the first, note the repeat.
-- **Campaign.** Many residents paste one message and change a few words. Many complaints, one issue. Keep all, flag them.
+- **Exact copy.** The same text twice within days. One citizen pressed send twice. **Keep the first.**
+- **Resubmission.** The same complaint with a sentence added: "this is my second report". **One citizen, one complaint: keep the first, note the repeat.**
+- **Campaign.** Many residents paste one message and change a few words. **Many complaints, one issue: keep all, flag them.**
 
 #### [day1#shingles] Shingles turn a text into a set of overlapping five-character pieces
 
@@ -354,59 +375,61 @@ Course map: Day 1 of 4, session 3 of 4
 
 **|A ∩ B| / |A ∪ B|** 1 for identical sets, 0 for nothing shared
 
-- Two campaign messages written in different words: **0.21**
+- Two campaign messages in different words: **0.21**
 - Two unrelated complaints: **0.03**
-- A resubmission and its original: usually above 0.7
+- A resubmission and its original: usually above **0.7**
 
-> **Same issue, different words.** Jaccard finds copied wording, not the same problem described twice. The campaign is found as several groups, one per template.
+> **Same issue, different words.** Jaccard finds copied wording, not the same problem described twice. The campaign is found as several groups, not as one.
 
-#### [day1#minhash] MinHash compares 20,000 complaints without comparing every pair
+#### [day1#minhash] MinHash finds likely pairs without comparing every pair
 
 *Fast candidates*
 
-1. **Signature** 64 minimum hash values per complaint
+All pairs of 20,000 complaints: about 200 million comparisons.
+
+1. **Signature** 64 numbers computed from each complaint's shingles
 2. **Agreement** The share of equal positions estimates Jaccard
 3. **Bands** 16 bands of 4: equal in one band makes a candidate
 4. **Confirm** The true Jaccard on candidates only
 
-All pairs would be about 200 million comparisons. The bands leave about 102,000 candidates.
+The bands leave about 579,000 candidates.
 
-#### [day1#blocking] Short complaints look alike, so district and date join the rule
+#### [day1#blocking] Two complaints say "The street lights on Street 12 are off". Is one a copy?
 
-*Lab 1.3, step 3*
+*Two messages, one sentence*
 
-- "The street lights on Street 12 are off" is written by many residents, independently
-- **Block** by district: only complaints from the same district can pair
+- Text alone cannot say: many residents write this independently
+- **Blocking**: only complaints from the same district can pair
 - **Window**: confirm a pair only within 21 days
 - **Threshold**: Jaccard of 0.7 or more
 
 | Step | Pairs |
 | --- | --- |
-| Candidates from the bands | 102,421 |
+| Candidates from the bands, same district | 102,421 |
 | Confirmed | 10,976 |
 
-#### [day1#keep-rule] The keep rule removes 998 messages and flags 582 as one campaign
+#### [day1#keep-rule] Confirmed pairs chain into groups, and the size of the group decides
 
-*Lab 1.3, step 4*
+*The keep rule*
 
 | Group | Rule | Messages |
 | --- | --- | --- |
 | Fewer than 20 members | Keep the earliest; the others are copies | 998 removed |
 | 20 members or more | Keep all, flag `campaign` | 582 flagged |
 
-All 582 flagged messages are from District D-05, sent in ten days of June, about one sewer on Street 12.
+All 582 are from District D-05, sent in ten days of June, about one sewer on Street 12.
 
-#### [day1#threshold-tradeoff] A threshold trades copies missed against real complaints dropped
+#### [day1#threshold-tradeoff] What changes when the threshold goes from 0.6 to 0.8?
 
-*What the answer key shows*
+*The threshold, tested*
 
 | Jaccard threshold | Messages removed | Of them, true copies | True copies found |
 | --- | --- | --- | --- |
-| 0.6 | 1,252 | 839 | 91% |
-| 0.7 | 1,000 | 812 | 88% |
-| 0.8 | 798 | 629 | 68% |
+| 0.6 | 1,256 | 839 | 91% |
+| 0.7 | 998 | 810 | 88% |
+| 0.8 | 796 | 627 | 68% |
 
-924 messages are true copies or resubmissions. Synthetic data has an answer key; real data has a sample you read.
+A higher threshold drops fewer real complaints and misses more copies. Synthetic data has an answer key (924 true copies); real data has a sample you read.
 
 #### [day1#check-near-dups] What do you do with 582 near-identical messages?
 
@@ -445,16 +468,15 @@ Find near-duplicate complaints with character shingles and MinHash, group them, 
 
 Course map: Day 1 of 4, session 4 of 4
 
-#### [day1#redact-before] Identifiers come out before any text goes to a model
+#### [day1#redact-before] Redaction: personal details are masked before text goes to a model
 
-*Why first*
+*Before any model*
 
 - The Data Classification Policy has four levels: Top Secret, Secret, Restricted, Public
-- The Generative AI Guideline for government asks employees not to enter data classified Restricted or higher into generative AI tools
-- It limits their use, and data analysis with them, to data classified Public
+- The Generative AI Guideline for Government asks employees not to enter data classified Restricted or higher into these tools, and limits their use to data classified Public
 - Complaints with names and numbers are not Public
 
-- **At the complaints centre.** Redacted text is classified again by the data protection officer. Text that stays above Public goes to a locally served model (llama.cpp, Ollama), never to a free hosted one.
+- **At the complaints centre.** The data protection officer classifies redacted text again. Text that stays above Public goes to a locally served model (llama.cpp, Ollama), never to a free hosted one.
 
 #### [day1#what-is-there] A person marked 339 personal values in 500 complaints
 
@@ -469,11 +491,13 @@ Course map: Day 1 of 4, session 4 of 4
 
 The marking is the reference. Without it, a redaction can only report what it found, never what it missed.
 
-#### [day1#naive-pattern] "05 and eight digits" misses four phone numbers in five
+#### [day1#naive-pattern] How many phone numbers does "05 and eight digits" miss?
 
-*Lab 1.4, step 1*
+*A first pattern*
 
-**80.6%** of marked phone numbers missed by `05\d{8}`
+A pattern (a regular expression) describes the shape of a text: `05\d{8}`
+
+**80.6%** of marked phone numbers missed
 
 - ٠٥٥ ٩٥٠ ٨٤١٤: Arabic-Indic digits, with spaces
 - `+966 59 158 0751`: international form
@@ -481,7 +505,7 @@ The marking is the reference. Without it, a redaction can only report what it fo
 
 #### [day1#one-pattern] One pattern covers both digit systems, the country code and the separators
 
-*Lab 1.4, step 2*
+*A better pattern*
 
 ```python
 # file: redact.py
@@ -494,11 +518,11 @@ EMAIL = r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
 - The digit class keeps the citizen's text as written: no translation before masking
 - Phones first, then emails, then identity numbers
 
-#### [day1#names-cues] Names have no shape, so the pattern looks for the words that introduce them
+#### [day1#names-cues] A name has no fixed shape. How can a pattern find one?
 
-*Lab 1.4, step 4*
+*Names*
 
-| Cue | Example after masking |
+| Cue word | Example after masking |
 | --- | --- |
 | اسمي | اسمي [NAME]، جوالي [PHONE] |
 | معك, انا | معك [NAME]. |
@@ -507,9 +531,9 @@ EMAIL = r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
 
 > **What goes wrong.** A name written with no cue word passes untouched. Patterns reach their limit here.
 
-#### [day1#miss-rate] The redaction misses 7.7% of personal values, all of them names
+#### [day1#miss-rate] The miss rate is the share of marked values that are still readable
 
-*Lab 1.4, step 5*
+*What is left*
 
 | Type | Missed |
 | --- | --- |
@@ -518,8 +542,8 @@ EMAIL = r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
 | Emails | 0 of 19 |
 | Names | 26 of 122 (21.3%) |
 
-- Arabic-script complaints: 5.7% missed
-- English complaints: 15.1% missed
+- All types together: 7.7% missed
+- Arabic-script complaints 5.7%, English 15.1%
 - The interval on 26 of 122 runs from about 15% to 29%
 
 #### [day1#zero-matches] Zero matches is a statement about the pattern, not about the text
@@ -531,7 +555,7 @@ EMAIL = r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
 3. **Redact** Run the script on the sample
 4. **Count misses** By type and language, with an interval
 
-The profile report carries the miss rate next to the profile: `artifacts/day1/profile_report.md`.
+The profile report carries the miss rate next to the profile.
 
 #### [day1#check-redaction] What does the data protection officer need to approve the redaction?
 
@@ -617,11 +641,13 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#recall-gold] You built gold sets in DS-311; here one is supplied with its agreement measured
+#### [day2#recall-gold] The gold set: 300 complaints with a label that people agreed on
 
-*Recall from DS-311*
+*The reference for every score*
 
-**Codebook** Eight categories → **Two coders** Kappa 0.829 → **Adjudicated** 300 gold labels
+1. **Codebook** Eight categories
+2. **Two coders** Kappa 0.829: agreement corrected for chance, 1 is perfect
+3. **Adjudicated** Differences settled: 300 gold labels
 
 | Item | Value |
 | --- | --- |
@@ -629,7 +655,7 @@ Course map: Day 2 of 4, session 1 of 4
 | Formal Arabic | 114 |
 | English | 66 |
 
-Every score today is computed against the adjudicated label. The gold set is a random sample, so small groups get wide intervals.
+Every score today is computed against the adjudicated label, by language variety. The gold set is a random sample, so small groups get wide intervals.
 
 #### [day2#oldest-instrument] A word list is the oldest text classifier: a complaint with a listed word is counted
 
@@ -639,11 +665,13 @@ Every score today is computed against the adjudicated label. The gold set is a r
 - **Cheap**: no training data, no model call, no text leaves the computer
 - **Untested** until someone scores it: a list that works on one kind of text can fail on another
 
-- **You have met one.** The pre-work scored a supplied keyword list: accuracy 0.857 on the gold set. Today you write a list for one category and measure it by language.
+- **The pre-work list.** It labelled 0.857 of the gold set right (its accuracy). Today you write a list for one category and measure it by variety.
+
+> **Recap.** Precision: of the complaints flagged, the share that belong. Recall: of the complaints that belong, the share flagged.
 
 #### [day2#three-vocabularies] One category needs three vocabularies: formal Arabic, Gulf and English
 
-*Lab 2.1, step 2*
+*Water and sewage, in words*
 
 | Meaning | Formal Arabic | Gulf spelling | English |
 | --- | --- | --- | --- |
@@ -655,9 +683,9 @@ Every score today is computed against the adjudicated label. The gold set is a r
 
 The starter list has only the formal Arabic and English words. Matching ignores the article and the one-letter prefixes in front of a word.
 
-#### [day2#starter-scores] The starter list finds every formal and English water complaint, and no Gulf one
+#### [day2#starter-scores] How many of the 64 water complaints does the starter list find?
 
-*Lab 2.1, step 2*
+*The starter list*
 
 | Variety | Water complaints | Flagged | Precision | Recall |
 | --- | --- | --- | --- | --- |
@@ -671,21 +699,23 @@ The starter list has only the formal Arabic and English words. Matching ignores 
 *Reading the two numbers*
 
 - **Precision = 32 / 42 = 0.762.** The list flagged 42 complaints. The gold label says 32 of them are about water. One flag in four is a false alarm.
-- **Recall = 32 / 64 = 0.500.** The gold set has 64 water complaints. The list flagged 32 of them. Half of the water complaints are missed.
+- **Recall = 32 / 64 = 0.500.** The gold set has 64 water complaints. The list flagged 32 of them. Half are missed.
 
 The two errors pull a count in opposite directions: false alarms add complaints, misses remove them.
 
-#### [day2#what-defeats] Three things defeat a word list: missing words, other meanings and negation
+#### [day2#what-defeats] Where does the starter list go wrong?
 
-*Lab 2.1, step 3*
+*Reading the errors*
 
 - **Missing words.** All 32 misses are Gulf complaints. Gulf words such as مجاري and طافحة are not on the list.
 - **Other meanings.** 10 false alarms: 6 complaints about another problem with a second sentence about water, and 4 about the toilets of a park.
 - **Negation.** Sentences that say the water is working again, then name another problem: 70 of 105 are flagged.
 
-#### [day2#grow-from-pool] New words come from the training pool, and a person decides which to keep
+#### [day2#grow-from-pool] The data suggests new words, and a person decides which to keep
 
-*Lab 2.1, step 4*
+*Growing the list*
+
+The training pool: 3,000 other complaints, each routed to a category by the intake team.
 
 | Candidate | In water complaints | Elsewhere | Decision |
 | --- | --- | --- | --- |
@@ -697,9 +727,9 @@ The two errors pull a count in opposite directions: false alarms add complaints,
 
 Never take words from the gold set: it is the test. Ten words were kept from the top 25.
 
-#### [day2#grown-scores] Ten Gulf words take recall to 1.000 and precision to 0.831
+#### [day2#grown-scores] Ten Gulf words added. Which rows of the table change?
 
-*Lab 2.1, step 4*
+*The grown list*
 
 | Grown list | Precision | Recall |
 | --- | --- | --- |
@@ -710,9 +740,9 @@ Never take words from the gold set: it is the test. Ten words were kept from the
 
 > **What goes wrong.** The grown list now flags all 105 negated sentences, the Gulf ones too. It finds more and still cannot read "but".
 
-#### [day2#list-rate] A list that misses Gulf complaints ranks the districts by how people write
+#### [day2#list-rate] The starter list puts District D-06 above District D-05. Does the grown list agree?
 
-*Lab 2.1, step 5*
+*From flags to a rate*
 
 | Share flagged, gold set | Value |
 | --- | --- |
@@ -727,7 +757,7 @@ Never take words from the gold set: it is the test. Ten words were kept from the
 | District D-06 | 26.7 | 32.5 |
 | District D-08 | 25.7 | 30.0 |
 
-The starter list puts District D-05 below District D-06. The grown list reverses the order, and over-counts.
+A list that misses Gulf complaints ranks the districts by how people write. The grown list reverses the order, and over-counts.
 
 #### [day2#check-wordlist] What must come before a list is used in a new place?
 
@@ -767,17 +797,17 @@ Write a word list for water and sewage complaints, score it by language on the g
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#baseline-first] A sparse baseline sets the bar every other classifier must clear
+#### [day2#baseline-first] A baseline, the simplest trained model that works, sets the bar for all the others
 
 *The first rung*
 
 - **Cheap.** Trains and predicts in seconds on a laptop processor.
-- **Local.** No text leaves the computer: no classification question to settle.
+- **Local.** No text leaves the computer: no data classification question to settle.
 - **Readable.** Each weight belongs to a piece of text you can print.
 
-#### [day2#char-ngrams] Character n-grams let different forms of one Arabic word share evidence
+#### [day2#char-ngrams] Character n-grams, short runs of letters, let different forms of one word share evidence
 
-*Features*
+*What the model reads*
 
 `الحديقه` `حديق` `ديقه` `حديقتنا` `حديق` `ديقت`
 
@@ -798,7 +828,7 @@ X_gold = vec.transform(prep(gold.text))
 model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)
 ```
 
-8,384 features; trained and scored in 6.4 seconds on a laptop.
+8,384 features, most of them zero for any one text: a sparse model. Trained and scored in 6.4 seconds on a laptop.
 
 #### [day2#noisy-pool] The pool's labels are the intake team's routing, fast and unchecked
 
@@ -810,40 +840,39 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)
 
 - **The rule.** Train on the noisy labels, score on the gold set. Never score on the labels you trained on.
 
-#### [day2#sparse-results] The character n-gram classifier is right on 93% of the gold set
+#### [day2#sparse-results] How often is the character n-gram classifier right?
 
-*Lab 2.2, the scores*
+*The baseline's scores*
 
 | Gold complaints | n | Accuracy | 95% interval |
 | --- | --- | --- | --- |
 | All | 300 | 0.930 | 0.900 to 0.957 |
-| Modern Standard Arabic | 114 | 0.921 | 0.868 to 0.965 |
+| Formal Arabic | 114 | 0.921 | 0.868 to 0.965 |
 | Gulf dialect | 120 | 0.942 | 0.900 to 0.983 |
 | English | 66 | 0.924 | 0.848 to 0.985 |
 
-Macro F1 over the eight categories: 0.917.
+Macro F1, which balances precision and recall and gives each of the eight categories the same weight: 0.917.
 
-#### [day2#interval-width] The interval for English is twice as wide because it rests on 66 complaints
+#### [day2#interval-width] The interval for English is more than twice as wide because it rests on 66 complaints
 
 *Reading an interval*
 
-- Bootstrap: resample the gold complaints with replacement, recompute, repeat 2,000 times
-- The middle 95% of the results is the interval
+- **Bootstrap**: resample the gold complaints with replacement, recompute the score, repeat 2,000 times. The middle 95% of the results is the interval
 - Width shrinks with the square root of n: four times the complaints halves it
 
 > **What goes wrong.** "English is 0.924 and Arabic 0.921, so they are equal." The intervals say the gold set cannot tell.
 
-#### [day2#word-vs-char] Word n-grams lose most on formal Arabic, where words carry prefixes and suffixes
+#### [day2#word-vs-char] Read whole words instead of characters: which variety loses most?
 
-*Lab 2.2, stretch*
+*Another choice of pieces*
 
 | Accuracy | Characters | Words |
 | --- | --- | --- |
-| Modern Standard Arabic | 0.921 | 0.886 |
+| Formal Arabic | 0.921 | 0.886 |
 | Gulf dialect | 0.942 | 0.925 |
 | English | 0.924 | 0.955 |
 
-Differences of this size sit inside the intervals: a direction to check, not a finding.
+Formal Arabic words carry prefixes and suffixes. But differences of this size sit inside the intervals: a direction to check, not a finding.
 
 #### [day2#check-sparse] Where should the classifier be scored?
 
@@ -883,11 +912,11 @@ Train a character n-gram classifier on the 3,000-document pool and score it on t
 
 Course map: Day 2 of 4, session 3 of 4
 
-#### [day2#what-a-vector-is] An embedding places texts so that similar meanings sit close together
+#### [day2#what-a-vector-is] An embedding is a list of numbers that places texts with similar meanings close together
 
-*Embeddings*
+*Meaning as numbers*
 
-- A model reads the text and returns a fixed-length vector
+- A model reads the text and returns its numbers, a vector of fixed length
 - Close vectors: complaints about the same thing, even in different words or languages
 - A simple classifier on top learns the categories from a few examples each
 
@@ -897,7 +926,7 @@ Course map: Day 2 of 4, session 3 of 4
 
 *The tool slot*
 
-| Setting | Value, checked this month |
+| Setting | Value, read on 15 November 2026 |
 | --- | --- |
 | Default model | `nvidia/nemotron-3.5-embed-1b:free` on OpenRouter |
 | Free requests | 20 a minute; 50 a day, or 1,000 a day after a one-time purchase of 10 credits |
@@ -906,42 +935,42 @@ Course map: Day 2 of 4, session 3 of 4
 
 Other examples for the same slot: sentence-transformers models served elsewhere, or a commercial embedding API.
 
-#### [day2#call-budget] A budget of 25 requests buys 1,280 training complaints and the gold set
+#### [day2#call-budget] 25 requests of 64 texts: how many training complaints can you embed?
 
-*Lab 2.3, step 1*
+*The budget*
 
 1. **Gold first** 300 complaints: 5 requests of 64
 2. **The rest** 20 requests: 1,280 pool complaints
-3. **Stratified** Sampled by routing label, so every category is there
+3. **Stratified** Sampled within each routing label, so every category is there
 
 Every vector is cached: a rerun of the notebook costs no request.
 
-#### [day2#standin-honesty] Without a working key, the lab says so on every number it prints
+#### [day2#standin-honesty] Without a working key, a stand-in plays the model, and the lab says so on every number
 
 *When no key works*
 
-- The stand-in hashes character pieces into 384 numbers
-- It is lexical, like the sparse model: it measures the lab's code, not an embedding model
+- It turns character pieces into 384 numbers: it sees wording, like the sparse model, not meaning
+- So it tests the lab's code, not an embedding model
 - The course's own run used it: no key that worked was available
 
 > **What goes wrong.** A stand-in score is quoted as "the embedding model". Every table from such a run carries the words "stand-in".
 
-#### [day2#embed-results] The stand-in classifier is right on 89% of the gold set
+#### [day2#embed-results] Does the stand-in classifier come close to the baseline's 0.930?
 
-*Lab 2.3, the scores (stand-in vectors)*
+*The scores (stand-in vectors)*
 
 | Gold complaints | n | Accuracy | 95% interval |
 | --- | --- | --- | --- |
 | All | 300 | 0.893 | 0.860 to 0.927 |
-| Modern Standard Arabic | 114 | 0.877 | 0.816 to 0.930 |
+| Formal Arabic | 114 | 0.877 | 0.816 to 0.930 |
 | Gulf dialect | 120 | 0.917 | 0.867 to 0.967 |
 | English | 66 | 0.879 | 0.788 to 0.955 |
 
 Trained on 1,280 pool complaints, a little under half the sparse model's 3,000.
 
-#### [day2#embed-cost] Free is not free: requests, waiting and text that leaves the building
+#### [day2#embed-cost] The endpoint is free. What do 1,000 complaints cost?
 
-*Lab 2.3, step 4*
+*The price of free*
 
 | Per 1,000 complaints | Value |
 | --- | --- |
@@ -988,27 +1017,29 @@ Embed the pool and the gold set with a free hosted model within a call budget, t
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#recap-pairing] In AE-201 you compared a challenger with a champion on the same folds; here you pair them by document
+#### [day2#recap-pairing] 0.930 against 0.893, and the intervals overlap. Is the first classifier better?
 
-*Recall from AE-201*
+*Two scores, one gold set*
 
-- **AE-201.** Champion and challenger scored on the same folds: paired differences, an interval on their mean.
-- **Here.** Both classifiers labelled the same 300 gold complaints: 300 paired differences of right minus right.
+- **Read apart.** Sparse: 0.900 to 0.957. Stand-in embedding: 0.860 to 0.927. Two separate intervals cannot say: they ignore that both classifiers labelled the same 300 complaints.
+- **Read together.** One paired difference for each complaint: right minus right, so −1, 0 or 1. 300 complaints, 300 differences.
 
-#### [day2#two-by-two] Only 33 of the 300 complaints decide the comparison
+More depth: AE-201.
 
-*Lab 2.4, step 2*
+#### [day2#two-by-two] Which of the 300 complaints decide the comparison?
+
+*Who was right*
 
 |  | Embedding right | Embedding wrong |
 | --- | --- | --- |
-| Sparse right | 257 | 22 |
-| Sparse wrong | 11 | 10 |
+| Sparse right | 258 | 21 |
+| Sparse wrong | 10 | 11 |
 
-Where both are right or both wrong, the difference is zero. The 22 and the 11 are the evidence.
+Only 31. Where both are right or both wrong, the difference is zero; the 21 and the 10 are the evidence.
 
 #### [day2#paired-bootstrap] A paired bootstrap resamples complaints, keeping each pair together
 
-*Lab 2.4, step 3*
+*An interval for the difference*
 
 ```python
 # file: lab 2.4
@@ -1019,32 +1050,32 @@ low, high = np.percentile(means, [2.5, 97.5])
 
 **+0.037** sparse minus embedding, 95% interval 0.000 to +0.073
 
-#### [day2#paired-by-language] By language, every interval crosses zero
+#### [day2#paired-by-language] Does the sparse model lead in every variety?
 
-*Lab 2.4, step 4*
+*The same, by variety*
 
 | Variety | n | Sparse minus embedding | 95% interval |
 | --- | --- | --- | --- |
-| Modern Standard Arabic | 114 | +0.044 | −0.018 to +0.105 |
+| Formal Arabic | 114 | +0.044 | −0.018 to +0.105 |
 | Gulf dialect | 120 | +0.025 | −0.025 to +0.083 |
 | English | 66 | +0.045 | −0.030 to +0.121 |
 
-The same direction in all three; no variety where the gold set can separate them.
+The same direction in all three, but every interval crosses zero: in no variety can the gold set separate them.
 
-#### [day2#paired-vs-unpaired] Pairing narrows the interval because hard complaints are hard for both
+#### [day2#paired-vs-unpaired] What happens to the interval if you forget that the complaints are the same?
 
-*Lab 2.4, stretch*
+*With and without the pairs*
 
 | Item | Value |
 | --- | --- |
 | Unpaired | 0.090 wide |
 | Paired | 0.073 wide |
 
-Resampling the two columns independently counts the shared difficulty of each complaint twice.
+Hard complaints are hard for both. Resampling the two columns independently counts this shared difficulty twice.
 
 #### [day2#decision-cost] When the scores cannot separate two classifiers, cost and risk decide
 
-*Lab 2.4, step 5*
+*The decision*
 
 |  | Character n-grams | Hosted embeddings |
 | --- | --- | --- |
@@ -1063,7 +1094,7 @@ Resampling the two columns independently counts the shared difficulty of each co
 - A. The two classifiers perform the same
 - B. The sparse classifier is probably better by up to seven points, but a difference of zero cannot be ruled out
 - C. The sparse classifier is 3.7 points better
-- D. The embedding classifier may be the better one, since the interval is negative
+- D. The embedding classifier may be the better one, since the interval reaches zero
 
 #### [day2#lab-2-4] Compare classifiers fairly
 
@@ -1138,7 +1169,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#prompt-as-instrument] The codebook becomes a prompt with fixed labels and a fixed output format
+#### [day3#prompt-as-instrument] The codebook becomes a prompt whose answers can be counted
 
 *A prompt is an instrument*
 
@@ -1163,9 +1194,11 @@ Role · Unit and rule · Label set · Format
 
 > **A measurement choice.** Batching can change labels: a complaint is read next to nine others. The stretch of Lab 3.1 compares one-per-call with batches.
 
-#### [day3#parse-never-guess] A reply that cannot be parsed is a missing label, never a guessed one
+#### [day3#parse-never-guess] The reply says "Roads and pavements"; the code is "roads". What do you store?
 
-*Lab 3.1, step 2*
+*Reading the reply*
+
+A missing label, never a guessed one. Missing labels are counted.
 
 ```python
 # file: complaints.py
@@ -1177,35 +1210,35 @@ def parse_labels(text, ids):
 
 In the course's run all ten labels came back usable and eight were right.
 
-#### [day3#version-record] Every label set travels with the model, the prompt and the settings that made it
+#### [day3#version-record] Someone must make the same labels again next year. What do you write down?
 
 *The version record*
 
 | Field | Value in the recorded run |
 | --- | --- |
 | Model | `google/gemma-4-31b-it:free` |
-| Prompt | P1 and the hash of its text |
-| Temperature, batch size | 0.7, ten complaints |
+| Prompt | P1 and the hash (a fingerprint) of its text |
+| Temperature (how much replies may vary), batch size | 0.7, ten complaints |
 | Date | The day of the run |
 
 > **What goes wrong.** A model name stays while the weights behind an endpoint change. Without the date and the prompt hash, a published rate cannot be reproduced.
 
-#### [day3#prompted-results] The prompted labeller is right on 81% of the gold set, and on 73% of Gulf complaints
+#### [day3#prompted-results] How good is a labeller that never saw a training example?
 
-*Lab 3.1, the scores (recorded run)*
+*The scores (recorded run)*
 
 | Gold complaints | n | Accuracy | 95% interval |
 | --- | --- | --- | --- |
 | All | 300 | 0.810 | 0.763 to 0.853 |
-| Modern Standard Arabic | 114 | 0.868 | 0.807 to 0.930 |
+| Formal Arabic | 114 | 0.868 | 0.807 to 0.930 |
 | Gulf dialect | 120 | 0.733 | 0.658 to 0.808 |
 | English | 66 | 0.848 | 0.758 to 0.939 |
 
-Macro F1 0.797. The sparse classifier of Day 2: 0.930, with no dialect gap.
+Macro F1 0.797. The sparse classifier of Day 2: 0.930, and no lower on Gulf dialect.
 
-#### [day3#prompted-cost] A thousand complaints cost 100 requests, or about three cents at volume
+#### [day3#prompted-cost] What does it cost to label a thousand complaints?
 
-*Lab 3.1, step 5*
+*The price of a label*
 
 | Per 1,000 complaints | Value |
 | --- | --- |
@@ -1253,28 +1286,30 @@ Classify the gold set with the prompted labeller, a labelling prompt on an open-
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#recall-stability] In DS-206 you asked a model twice; here its run-to-run variation is a supplied fact
+#### [day3#recall-stability] Send the same complaint again. Does the label stay?
 
-*Recall from DS-206*
+*The same text again*
 
 - **80.3%** of gold complaints get the same label in all three recorded runs of prompt 1 (temperature 0.7)
 - **1.9%** of texts sent twice at temperature 0 change label: 9 of 472, interval 1.0% to 3.6%
 
-Today the second number is the baseline: an edit matters only if it changes more labels than sending the same text again.
+This is run-to-run variation. Today the second number is the baseline: an edit matters only if it changes more labels than sending the same text again.
 
-#### [day3#beyond-accuracy] Accuracy says how often a classifier is right; a minimal pair shows what it reacts to
+More depth: DS-206.
+
+#### [day3#beyond-accuracy] Accuracy says how often a classifier is right, not what it reacts to
 
 *Behavioural testing*
 
-- A **minimal pair**: a complaint and a copy with one small edit
-- **Invariance test**: the edit should change nothing
-- **Directional test**: we know which way a wrong output would move, and check that it does not
+- A minimal pair: a complaint and a copy with one small edit
+- Invariance test: the edit should change nothing
+- Directional test: we know which way a wrong output would move, and check that it does not
 
 - **CheckList.** Ribeiro, Wu, Guestrin and Singh (2020) organised these tests into a checklist and found failures in models with high accuracy.
 
 #### [day3#five-tests] Five tests, each with one edit and one expectation
 
-*Lab 3.2, step 1*
+*The test suite*
 
 | Test | Edit | Expectation | Pairs |
 | --- | --- | --- | --- |
@@ -1286,7 +1321,7 @@ Today the second number is the baseline: an edit matters only if it changes more
 
 The first three are invariance tests; the last two are directional.
 
-#### [day3#pair-example] The same water cut, written two ways, gets two labels
+#### [day3#pair-example] The same water cut, written two ways. Which labels come back?
 
 *One pair, read closely*
 
@@ -1300,7 +1335,7 @@ The first three are invariance tests; the last two are directional.
 
 The Gulf sentence ends "and nobody answered us". The prompted labeller followed the complaint about the reply, not the water.
 
-#### [day3#flip-interval] A flip rate is a proportion, so it gets an interval and a comparison with the baseline
+#### [day3#flip-interval] A flip rate, the share of labels that change, needs an interval and a comparison
 
 *A worked example*
 
@@ -1312,9 +1347,9 @@ The Gulf sentence ends "and nobody answered us". The prompted labeller followed 
 
 In plain words: a district name changes no more labels than chance repetition does; a Gulf rewrite changes about one label in four.
 
-#### [day3#sparse-pairs] The sparse classifier passes the invariance tests, once by construction
+#### [day3#sparse-pairs] Does the sparse classifier keep its labels on the invariance tests?
 
-*Lab 3.2, step 2*
+*The sparse classifier, tested*
 
 | Sparse classifier | Flips | Rate | Why |
 | --- | --- | --- | --- |
@@ -1324,30 +1359,32 @@ In plain words: a district name changes no more labels than chance repetition do
 
 Zero on digits proves something about the pipeline, not about the classifier.
 
-#### [day3#prompted-pairs] The prompted labeller keeps its labels for names and digits, and loses them for Gulf spelling
+#### [day3#prompted-pairs] The digits test is new. Does it change more labels than repetition does?
 
-*Lab 3.2, step 3*
+*The prompted labeller, tested*
 
 | Prompted labeller, recorded | Rate | 95% interval | Above baseline |
 | --- | --- | --- | --- |
-| District name | 1.7% | 0.7% to 3.8% | −0.2 points |
 | Digits | 4.2% | 2.0% to 8.9% | +2.3 points |
+| District name | 1.7% | 0.7% to 3.8% | −0.2 points |
 | Variety | 27.9% | 21.1% to 36.0% | +26.0 points |
 
-#### [day3#directional-results] "Urgent" pulls the prompted labeller toward staff service; "the water is back" barely moves it
+Digits: the interval overlaps the baseline's, 1.0% to 3.6%. Worth watching, not yet a finding.
 
-*Lab 3.2, step 4*
+#### [day3#directional-results] "Urgent" and "the water is back": which one moves more labels?
+
+*The two directional tests*
 
 | Directional test | Sparse, label | Prompted labeller, label |
 | --- | --- | --- |
 | Urgent cue: label changed | 0 of 300 | 21 of 300 (7.0%) |
 | Negated mention: label moved to water | 0 of 105 | 4 of 105 (3.8%) |
 
-Of the prompted labeller's 21 changed labels, 15 went to `staff_service`: it read "urgent" as a complaint about the service.
+Of the 21 changed labels, 15 went to `staff_service`: the prompted labeller read "urgent" as a complaint about the service.
 
-#### [day3#probability-lean] The sparse label held, but its probability of water rose in one complaint in five
+#### [day3#probability-lean] No sparse label moved. Did "the water is back" leave any trace?
 
-*Lab 3.2, step 4*
+*Under the label*
 
 **22 of 105** negated sentences: the probability of `water_sewage` rose by more than 0.10
 
@@ -1355,16 +1392,16 @@ Of the prompted labeller's 21 changed labels, 15 went to `staff_service`: it rea
 - A lower threshold on that probability would have counted them
 - A directional test can read the probability, not only the label
 
-#### [day3#test-table] The test table becomes evidence in the annotator decision
+#### [day3#test-table] The five results become evidence for a decision in Session 4
 
-*Lab 3.2, step 5*
+*The test table*
 
 1. **Five tests** Written before the results
-2. **Rates** With Wilson intervals
+2. **Rates** With intervals
 3. **Baseline** Same text sent twice
 4. **Session 4** One criterion: at most 5% failures per test
 
-Saved to artifacts/day3/minimal_pairs.json. The prompted labeller's worst test is the Gulf rewrite: 38 of 136 pairs.
+The prompted labeller's worst test is the Gulf rewrite: 38 of 136 pairs.
 
 #### [day3#check-pairs] What does a flip rate at the baseline tell you?
 
@@ -1404,41 +1441,43 @@ Run five behavioural tests on the sparse classifier live and on the prompted lab
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#gap-by-variety] The prompted labeller falls short of the human coders on Gulf dialect, not elsewhere
+#### [day3#gap-by-variety] On which variety do the two human coders agree best?
 
-*Lab 3.3, step 1*
+*People and the labeller*
 
-| Variety | n | Kappa, prompted labeller against gold | Kappa, two humans |
+| Variety | n | Kappa, two humans | Kappa, prompted labeller against gold |
 | --- | --- | --- | --- |
-| Modern Standard Arabic | 114 | 0.845 | 0.813 |
-| Gulf dialect | 120 | 0.685 | 0.872 |
-| English | 66 | 0.824 | 0.772 |
+| Formal Arabic | 114 | 0.813 | 0.845 |
+| Gulf dialect | 120 | 0.872 | 0.685 |
+| English | 66 | 0.772 | 0.824 |
 
-#### [day3#gulf-confusion] Gulf sewage complaints that mention a flooded street are read as road complaints
+The labeller scores lower on Gulf dialect than on the other varieties: a dialect gap. Only there does it fall short of the coders.
 
-*Lab 3.3, step 2*
+#### [day3#gulf-confusion] Which label does this Gulf sewage complaint get?
 
-**9 of 32** Gulf gold `water_sewage` complaints labelled `roads`
+*Reading the errors*
 
 **Complaint:** ترى المجاري طافحة عند الدوار … والشارع غرقان.
 
 **Prompted labeller (weak example):** roads
 
+**9 of 32** Gulf gold `water_sewage` complaints labelled `roads`
+
 Gulf words such as غرقان and مويه ("flooded", "water") sit next to شارع ("street"). The prompt lists "flooding from sewage" under `water_sewage`, in formal words only.
 
-#### [day3#gap-interval] The gap is 13.5 points, and its interval excludes zero
+#### [day3#gap-interval] Accuracy is 0.868 on formal Arabic and 0.733 on Gulf. Could that be chance?
 
-*Lab 3.3, step 3*
+*The size of the gap*
 
-**+0.135** accuracy on formal Arabic minus Gulf; 95% interval +0.025 to +0.236
+**+0.135** formal Arabic minus Gulf; 95% interval +0.025 to +0.236, which excludes zero
 
 - Two groups, different complaints: resample within each group, nothing to pair
 - Wide, because each group has about 120 complaints
-- Prompt 2: +0.065, interval −0.046 to +0.167
+- Prompt 2, reworded: +0.065, interval −0.046 to +0.167
 
 #### [day3#variety-instrument] To carry the gap to districts, the variety of every complaint is guessed, and the guess is measured
 
-*Lab 3.3, step 4*
+*Another instrument*
 
 - English: by script
 - Gulf: when a Gulf marker word appears (وايد, الحين, محد, مويه …)
@@ -1446,9 +1485,9 @@ Gulf words such as غرقان and مويه ("flooded", "water") sit next to شا
 
 **95.7%** agreement with the coders' variety on the gold set; 13 of 120 Gulf complaints guessed as formal
 
-#### [day3#district-recall] Where most residents write in Gulf dialect, a quarter of sewage complaints are missed
+#### [day3#district-recall] What share of its sewage complaints does each district get counted?
 
-*Lab 3.3, step 4*
+*From the gap to the map*
 
 | District | Gulf share | Expected recall of sewage complaints |
 | --- | --- | --- |
@@ -1457,6 +1496,8 @@ Gulf words such as غرقان and مويه ("flooded", "water") sit next to شا
 | District D-12 | 48.1% | 0.787 |
 | District D-08 | 17.5% | 0.892 |
 | District D-06 | 12.8% | 0.910 |
+
+Where most residents write in Gulf dialect, a quarter of sewage complaints are missed.
 
 #### [day3#check-dialect] What does the dialect gap do to the published rate?
 
@@ -1499,14 +1540,14 @@ Course map: Day 3 of 4, session 4 of 4
 
 *The decision*
 
-- **Replace a coder.** Each label is used as it is, complaint by complaint. The bar is what a second person adds.
+- **Replace a coder.** The model becomes an annotator: each label is used as it is, complaint by complaint. The bar is what a second person adds.
 - **Feed an estimate.** Labels are counted. Errors can be measured on a human sample and corrected in the count.
 
 Two questions, two bars. A model can fail the first and pass the second.
 
 #### [day3#criteria-first] Write the bar before you read the results
 
-*Lab 3.4, step 3*
+*The criteria*
 
 | Criterion, in every variety | The course's bar |
 | --- | --- |
@@ -1517,21 +1558,9 @@ Two questions, two bars. A model can fail the first and pass the second.
 
 A criterion written after the results is a description of the results.
 
-#### [day3#criteria-results] The prompted labeller passes on formal Arabic and English, and fails on Gulf dialect, the gap and stability
+#### [day3#shortfall-worked] The shortfall is the human pair's kappa minus the prompted labeller's, one variety at a time
 
-*Lab 3.4, step 4*
-
-| Test | Value | Result |
-| --- | --- | --- |
-| Kappa shortfall, Modern Standard Arabic | −0.032 | Pass |
-| Kappa shortfall, Gulf dialect | 0.187 | Fail |
-| Kappa shortfall, English | −0.052 | Pass |
-| Three runs agree (supplied) | 80.3% | Fail |
-| Accuracy gap between varieties | 0.135 | Fail |
-
-#### [day3#shortfall-worked] A shortfall is the human pair's kappa minus the prompted labeller's, one variety at a time
-
-*A worked example*
+*The first criterion, worked*
 
 | Variety | Two humans | Prompted labeller against gold | Shortfall | Bar 0.05 |
 | --- | --- | --- | --- | --- |
@@ -1541,32 +1570,44 @@ A criterion written after the results is a description of the results.
 
 In plain words: on Gulf complaints a second person adds much more agreement than the prompted labeller does.
 
-#### [day3#criteria-pairs] On minimal pairs the prompted labeller fails the Gulf rewrite and the urgent cue
+#### [day3#criteria-results] Kappa is settled. What about the three runs and the gap between varieties?
 
-*Lab 3.4, step 4*
+*The criteria, applied*
+
+| Test | Value | Result |
+| --- | --- | --- |
+| Kappa shortfall, formal Arabic | −0.032 | Pass |
+| Kappa shortfall, Gulf dialect | 0.187 | Fail |
+| Kappa shortfall, English | −0.052 | Pass |
+| Three runs agree (supplied) | 80.3% | Fail |
+| Accuracy gap between varieties | 0.135 | Fail |
+
+#### [day3#criteria-pairs] Five minimal-pair tests, one bar of 5%: which ones fail?
+
+*The last criterion*
 
 | Minimal-pair test, prompted labeller | Failures | Bar 5% |
 | --- | --- | --- |
+| District name | 1.7% | Pass |
+| Digits | 4.2% | Pass |
 | Variety: Gulf rewrite | 27.9% | Fail |
 | Urgent cue | 7.0% | Fail |
-| Digits | 4.2% | Pass |
 | Negated mention | 3.8% | Pass |
-| District name | 1.7% | Pass |
 
 Two lines of evidence point the same way: the Gulf shortfall and the Gulf rewrite.
 
-#### [day3#leave-one-out] Swapped in for either coder, the prompted labeller agrees less with the other one than a person does
+#### [day3#leave-one-out] Put the prompted labeller in a coder's place. Does it agree with the other coder as well?
 
-*Lab 3.4, stretch*
+*Another check*
 
 | Replace | The human's agreement with the other coder | Prompted labeller's |
 | --- | --- | --- |
 | Coder A | 0.853 | 0.780 |
 | Coder B | 0.853 | 0.750 |
 
-#### [day3#reliability-memo] The reliability memo answers both questions in five short paragraphs
+#### [day3#reliability-memo] One short memo answers both questions
 
-*Lab 3.4, step 5*
+*The reliability memo*
 
 1. **Question** Replace the second coder? Feed the district rates?
 2. **Evidence** Agreement, gaps, minimal pairs, stability, each with its number
@@ -1611,7 +1652,7 @@ Decide whether the prompted labeller's labels can replace a second human coder, 
 
 *Next*
 
-Tomorrow: fields extracted from inspection reports, clusters, and the corrected district rates. Read the two capstone briefs in labs/data/capstone/.
+Tomorrow: fields extracted from inspection reports, themes found without a codebook, and the corrected district rates. Read the two capstone briefs in labs/data/capstone/.
 
 ## Day 4: From documents to tables
 
@@ -1672,9 +1713,11 @@ Course map: Day 4 of 4, session 1 of 4
 | hazard_to_public | `true` |
 | repair_deadline_days | `10` |
 
-#### [day4#schema] The schema says what a valid answer is before any model answers
+Three values are copied from the text. The other three are read, then fitted to a fixed list.
 
-*Lab 4.1, step 1*
+#### [day4#schema] A schema says what a valid answer is before any model answers
+
+*The contract*
 
 ```python
 # file: D4_1_extraction.ipynb
@@ -1688,9 +1731,11 @@ class Inspection(BaseModel):
     repair_deadline_days: Optional[int] = Field(None, ge=1, le=90)
 ```
 
-#### [day4#validate-repair] JSON mode makes a reply parse; the schema makes it admissible
+Every field may be empty (`None`, or null in JSON): a report may not state it, and the schema must allow that answer.
 
-*Lab 4.1, step 3*
+#### [day4#validate-repair] JSON mode makes a reply readable by code; the schema decides whether it is accepted
+
+*Ask, validate, repair*
 
 1. **1 · Ask** Prompt and report, JSON mode
 2. **2 · Validate** "Dist. D-04", "07/06/2026", "Minor": three errors
@@ -1698,18 +1743,17 @@ class Inspection(BaseModel):
 
 > **What goes wrong.** The repaired IR-0002 is valid and still wrong: no district, day and month swapped, a hazard the report denies.
 
-#### [day4#null-not-invented] A deadline the report never gave looks exactly like data
+#### [day4#null-not-invented] 177 of the 500 reports give no deadline. How many get one from the model?
 
-*Lab 4.1, step 4*
+*Empty fields*
 
 **47 of 177** reports with no deadline got one in the recorded run (26.6%)
 
-- The prompt says: never infer it from the severity
 - The invented values match the severity table
-- **Grounding rule**: keep a deadline only when the number of days is written in the text
-- It catches all 47
+- Yet the prompt says: never infer it from the severity
+- A grounding rule accepts a value only if the text states it. It catches all 47
 
-#### [day4#grounding-rule] The grounding rule keeps a deadline only when the report writes the number of days
+#### [day4#grounding-rule] What does the grounding rule do with each of these deadlines?
 
 *One rule, two reports*
 
@@ -1760,19 +1804,21 @@ Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#outcomes] A field that may be empty has five outcomes, not two
 
-*Lab 4.2, step 2*
+*Scoring one field*
 
 | Outcome | Reference | Extracted | Counts against |
 | --- | --- | --- | --- |
-| Right | a value | the same value |  |
+| Right | a value | the same value | neither |
 | Wrong | a value | another value | precision and recall |
 | Missed | a value | empty | recall |
 | Invented | empty | a value | precision |
-| Correctly empty | empty | empty |  |
+| Correctly empty | empty | empty | neither |
 
-#### [day4#field-scores] 94% of all values are right; the deadline's precision is 0.87
+Precision: right, out of every value the model gave. Recall: right, out of every value the reports state.
 
-*Lab 4.2, step 3 (recorded run)*
+#### [day4#field-scores] 94% of all values are right. Which field would you trust least?
+
+*Six fields, scored (recorded run)*
 
 | Field | Precision | Recall |
 | --- | --- | --- |
@@ -1783,18 +1829,18 @@ Course map: Day 4 of 4, session 2 of 4
 | hazard_to_public | 0.908 | 0.908 |
 | repair_deadline_days | 0.870 | 0.972 |
 
-#### [day4#deadline-worked] For the deadline, the empty reports decide whether the field can be trusted
+#### [day4#deadline-worked] 47 invented deadlines in 177 empty fields: what do they do to the scores?
 
 *A worked example*
 
 - **Empty kept empty: 130 / 177 = 0.734.** 177 reports give no deadline. In 130 the model left the field empty. In 47 it wrote a number.
-- **Precision 0.870.** The 47 invented deadlines count as wrong answers, next to deadlines read wrongly. Recall stays high, 0.972, because invention adds answers.
+- **Precision 0.870.** The 47 invented deadlines are the only wrong values: 314 / 361. Recall stays high, 0.972, because invention adds answers.
 
 In plain words: about one report in four without a deadline gets one anyway, and the schedule cannot tell which.
 
-#### [day4#error-patterns] Each field fails in its own way, and most failures follow the text's form
+#### [day4#error-patterns] What is the commonest error in each field, and where does it happen?
 
-*Lab 4.2, step 4*
+*Reading the errors*
 
 | Field | Commonest error | n | Where |
 | --- | --- | --- | --- |
@@ -1805,7 +1851,7 @@ In plain words: about one report in four without a deadline gets one anyway, and
 | hazard_to_public | "no risk" read as a risk | 46 | Arabic 9% |
 | repair_deadline_days | empty filled with 14 | 18 | Arabic 12% |
 
-#### [day4#date-swap] A date can be swapped only when its day is 12 or less
+#### [day4#date-swap] "07/06/2026" and "19/09/2026": which one can be misread?
 
 *One error, explained*
 
@@ -1816,17 +1862,18 @@ In plain words: about one report in four without a deadline gets one anyway, and
 **Month first (weak example):** 6 July 2026
 
 - "19/09/2026" has one reading: there is no month 19
+- So a date can be swapped only when its day is 12 or less
 - All 17 swaps are in the dd/mm/yyyy style, 15% of those dates
 - Dates in words, such as "19 September 2026", are never swapped
 
 #### [day4#rules-in-code] Most fixes are rules in code, not a better prompt
 
-*Lab 4.2, step 5*
+*What to fix, and where*
 
+- Deadline: keep it only when written in the text
 - Dates with slashes: parse in code, day first
 - District: a list of spelling variants kept with the schema
 - Hazard: check the negated phrase, override to false
-- Deadline: keep it only when written in the text
 
 - **The validation report.** One line per field: precision, recall, the commonest error and the rule that catches it. It goes to the head of field inspections with the table.
 
@@ -1862,25 +1909,27 @@ Compute per-field precision and recall of the recorded extraction run over 500 r
 
 *Session 3*
 
-- Run the k-means met in DS-203 on complaint vectors and read the silhouette for several k
+- Run k-means on complaint vectors and read the silhouette for several k
 - Name clusters from their terms and examples
 - Compare clusters with codebook categories and say what each shows
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#recall-kmeans] You met k-means and choosing k in DS-203; here the vectors are complaints and the question is whether a cluster is a category
+#### [day4#recall-kmeans] K-means splits the complaints into k groups, each around its own centre
 
-*Recall from DS-203*
+*Groups without a codebook*
 
-**(b − a) / max(a, b)** the silhouette of one complaint: a to its own cluster, b to the nearest other cluster
+- Each group is a cluster; here, 1,000 complaint vectors, compared by cosine distance (based on the angle between them)
+- Near 1: well inside its cluster. Near 0: on the border
+- Today's question: does a cluster match a codebook category, or something else?
 
-- Same method as DS-203: k-means, a sweep of k, the mean silhouette
-- New input: 1,000 complaint vectors, with cosine distance
-- New question: does a cluster match a codebook category, or something else?
+**(b − a) / max(a, b)** the silhouette of one complaint: a is its distance to its own cluster, b to the nearest other cluster
 
-#### [day4#choosing-k] The silhouette barely moves with k: complaints have no sharp borders
+More depth: DS-203.
 
-*Lab 4.3, step 2 (supplied)*
+#### [day4#choosing-k] Which number of clusters does the silhouette choose?
+
+*Choosing k (supplied)*
 
 | Item | Value |
 | --- | --- |
@@ -1890,26 +1939,29 @@ Course map: Day 4 of 4, session 3 of 4
 | k = 10 | 0.110 |
 | k = 12 | 0.094 |
 
-Mean silhouette, cosine, 1,000 complaints. The silhouette advises; the number of clusters a person can read decides.
+Mean silhouette, 1,000 complaints
 
-#### [day4#what-clusters-see] The five clusters follow the language, not the topic
+It barely moves: complaints have no sharp borders. The silhouette advises; the number of clusters a person can read decides. The course takes five.
 
-*Lab 4.3, step 4*
+#### [day4#what-clusters-see] Do the five clusters follow the topic or the language?
 
-| Agreement of the clusters with | Adjusted Rand |
+*Five clusters, two explanations*
+
+| Agreement of the clusters with | Adjusted Rand index |
 | --- | --- |
 | Routing labels (topic) | 0.005 |
 | Guessed variety | 0.643 |
 
+- 0 is chance agreement, 1 the same groups
 - One cluster is all English, one all formal Arabic
 - Three are mostly Gulf dialect
 - Wording-based vectors see wording
 
 > **What goes wrong.** A team names the clusters "topics" and publishes their sizes. They were counting languages.
 
-#### [day4#campaign-cluster] Every campaign message in the sample lands in one cluster
+#### [day4#campaign-cluster] The sample holds 27 messages of the Day 1 campaign. Where do they land?
 
-*Lab 4.3, stretch*
+*The campaign again*
 
 **27 of 27** campaign messages in the sample fall in one Gulf sewage cluster, a quarter of it
 
@@ -1935,7 +1987,7 @@ Cluster complaint embeddings, name five clusters from their terms and examples, 
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-306/blob/main/labs/D4_3_clusters.ipynb)
 
 - [ ] Vectors for a sample of complaints (5 min)
-- [ ] k-means for several k, as in DS-203 (supplied) (4 min)
+- [ ] k-means for several k (supplied) (4 min)
 - [ ] Five clusters: terms and examples (7 min)
 - [ ] Name them and compare with the categories (9 min)
 - [ ] ✱ Stretch: Find the campaign: which cluster is it, and what would it do to a topic count?
@@ -1952,19 +2004,19 @@ Cluster complaint embeddings, name five clusters from their terms and examples, 
 
 Course map: Day 4 of 4, session 4 of 4
 
-#### [day4#rectifier] The gold set measures how far the model's share is off, one variety at a time
+#### [day4#rectifier] A rectifier is the model's share minus the true share, measured on the gold set
 
-*Lab 4.4, step 2*
+*Measuring the error of a share*
 
 | Guessed variety | Gold n | Model's share | True share | Rectifier |
 | --- | --- | --- | --- | --- |
-| Modern Standard Arabic | 127 | 0.197 | 0.205 | −0.008 |
+| Formal Arabic | 127 | 0.197 | 0.205 | −0.008 |
 | Gulf dialect | 107 | 0.187 | 0.280 | −0.093 |
 | English | 66 | 0.152 | 0.121 | +0.030 |
 
 Corrected count = model's count − complaints × rectifier, summed over varieties.
 
-#### [day4#correction-worked] The Gulf rectifier adds about 93 water complaints for every 1,000 Gulf complaints
+#### [day4#correction-worked] How many complaints does the Gulf rectifier add for every 1,000?
 
 *A worked example*
 
@@ -1972,9 +2024,11 @@ Corrected count = model's count − complaints × rectifier, summed over varieti
 
 Corrected count = model's count − complaints × rectifier. For 1,000 Gulf complaints: model's count + 1,000 × 0.093 = model's count + 93.
 
-#### [day4#corrected-rates] The Gulf-speaking districts move up; District D-06 does not move
+A district with many Gulf complaints gains most.
 
-*Lab 4.4, steps 3 and 4*
+#### [day4#corrected-rates] The naive rate uses the model's count as it is. What does the correction change?
+
+*Before and after*
 
 | Per 10,000 residents | Gulf share | Naive | Corrected | 95% interval |
 | --- | --- | --- | --- | --- |
@@ -1984,7 +2038,7 @@ Corrected count = model's count − complaints × rectifier. For 1,000 Gulf comp
 | District D-08 | 18% | 21.5 | 22.7 | 17.2 to 27.0 |
 | District D-06 | 13% | 23.8 | 23.8 | 18.2 to 28.1 |
 
-#### [day4#against-truth] The correction restores the gap between districts, which is what the director compares
+#### [day4#against-truth] Is the corrected map closer to the truth?
 
 *Only in a course: the truth*
 
@@ -1992,11 +2046,11 @@ Corrected count = model's count − complaints × rectifier. For 1,000 Gulf comp
 
 - Average error per district: naive 2.6, corrected 2.6
 - All 12 intervals contain the true rate
-- The correction trades a hidden bias for a visible variance
+- The correction trades a hidden error for a visible uncertainty
 
-#### [day4#campaign-rate] Counted message by message, one campaign would double District D-05's rate
+#### [day4#campaign-rate] What would District D-05's rate be with every campaign message counted?
 
-*Lab 4.4, stretch*
+*One choice from Day 1*
 
 | District D-05, per 10,000 | Naive | Corrected |
 | --- | --- | --- |
@@ -2005,7 +2059,7 @@ Corrected count = model's count − complaints × rectifier. For 1,000 Gulf comp
 
 Every choice from Day 1 reaches the published number: copies, the campaign rule, redaction, the variety guess.
 
-#### [day4#four-counts] Four instruments count the same complaints, and only one comes with an interval
+#### [day4#four-counts] Four instruments counted the same complaints. Which one would you publish?
 
 *The week in one table*
 
@@ -2016,7 +2070,7 @@ Every choice from Day 1 reaches the published number: copies, the campaign rule,
 | Prompted labeller's labels, naive | 46.5 | 23.8 |
 | Prompted labeller's labels, corrected | 56.4 (49.6 to 63.7) | 23.8 (18.2 to 28.1) |
 
-Only in a course do we know the truth: District D-05's true rate is 55.0.
+Only in a course do we know the truth: District D-05's true rate is 55.0. And only the last row says how far off it may be.
 
 #### [day4#check-corrected] Why stratify the correction by variety?
 
@@ -2031,7 +2085,7 @@ Only in a course do we know the truth: District D-05's true rate is 55.0.
 
 #### [day4#capstone-choice] Choose the corpus you will defend
 
-*Lab 4.4, step 5*
+*Your capstone corpus*
 
 - **Public libraries network.** Facilities feedback per branch, corrected, for the renovation budget. Six branches, 2,575 documents.
 - **Social support office.** Late-payment enquiries per region and month, with intervals: national or regional?
@@ -2187,7 +2241,7 @@ Rehearse once against the clock, check the repository link opens, keep your code
 
 - **The follow-up task:** audit one labelling process, at your own organisation or in a published source, with the course's checks, due in four weeks (labs/followup/)
 - **Your project stays yours:** keep it reproducible and add the next improvement you named today
-- **Next Academy course:** DS-311, labelling guidelines, pilots and adjudication: building the gold set this course supplied
+- **Next Academy course:** DS-309, privacy, fairness and documentation: what to do about a model that serves one group less well
 
 #### [capstone#thanks] Thank you
 

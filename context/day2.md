@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -55,11 +55,13 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#recall-gold] You built gold sets in DS-311; here one is supplied with its agreement measured
+#### [day2#recall-gold] The gold set: 300 complaints with a label that people agreed on
 
-*Recall from DS-311*
+*The reference for every score*
 
-**Codebook** Eight categories → **Two coders** Kappa 0.829 → **Adjudicated** 300 gold labels
+1. **Codebook** Eight categories
+2. **Two coders** Kappa 0.829: agreement corrected for chance, 1 is perfect
+3. **Adjudicated** Differences settled: 300 gold labels
 
 | Item | Value |
 | --- | --- |
@@ -67,7 +69,7 @@ Course map: Day 2 of 4, session 1 of 4
 | Formal Arabic | 114 |
 | English | 66 |
 
-Every score today is computed against the adjudicated label. The gold set is a random sample, so small groups get wide intervals.
+Every score today is computed against the adjudicated label, by language variety. The gold set is a random sample, so small groups get wide intervals.
 
 #### [day2#oldest-instrument] A word list is the oldest text classifier: a complaint with a listed word is counted
 
@@ -77,11 +79,13 @@ Every score today is computed against the adjudicated label. The gold set is a r
 - **Cheap**: no training data, no model call, no text leaves the computer
 - **Untested** until someone scores it: a list that works on one kind of text can fail on another
 
-- **You have met one.** The pre-work scored a supplied keyword list: accuracy 0.857 on the gold set. Today you write a list for one category and measure it by language.
+- **The pre-work list.** It labelled 0.857 of the gold set right (its accuracy). Today you write a list for one category and measure it by variety.
+
+> **Recap.** Precision: of the complaints flagged, the share that belong. Recall: of the complaints that belong, the share flagged.
 
 #### [day2#three-vocabularies] One category needs three vocabularies: formal Arabic, Gulf and English
 
-*Lab 2.1, step 2*
+*Water and sewage, in words*
 
 | Meaning | Formal Arabic | Gulf spelling | English |
 | --- | --- | --- | --- |
@@ -93,9 +97,9 @@ Every score today is computed against the adjudicated label. The gold set is a r
 
 The starter list has only the formal Arabic and English words. Matching ignores the article and the one-letter prefixes in front of a word.
 
-#### [day2#starter-scores] The starter list finds every formal and English water complaint, and no Gulf one
+#### [day2#starter-scores] How many of the 64 water complaints does the starter list find?
 
-*Lab 2.1, step 2*
+*The starter list*
 
 | Variety | Water complaints | Flagged | Precision | Recall |
 | --- | --- | --- | --- | --- |
@@ -109,21 +113,23 @@ The starter list has only the formal Arabic and English words. Matching ignores 
 *Reading the two numbers*
 
 - **Precision = 32 / 42 = 0.762.** The list flagged 42 complaints. The gold label says 32 of them are about water. One flag in four is a false alarm.
-- **Recall = 32 / 64 = 0.500.** The gold set has 64 water complaints. The list flagged 32 of them. Half of the water complaints are missed.
+- **Recall = 32 / 64 = 0.500.** The gold set has 64 water complaints. The list flagged 32 of them. Half are missed.
 
 The two errors pull a count in opposite directions: false alarms add complaints, misses remove them.
 
-#### [day2#what-defeats] Three things defeat a word list: missing words, other meanings and negation
+#### [day2#what-defeats] Where does the starter list go wrong?
 
-*Lab 2.1, step 3*
+*Reading the errors*
 
 - **Missing words.** All 32 misses are Gulf complaints. Gulf words such as مجاري and طافحة are not on the list.
 - **Other meanings.** 10 false alarms: 6 complaints about another problem with a second sentence about water, and 4 about the toilets of a park.
 - **Negation.** Sentences that say the water is working again, then name another problem: 70 of 105 are flagged.
 
-#### [day2#grow-from-pool] New words come from the training pool, and a person decides which to keep
+#### [day2#grow-from-pool] The data suggests new words, and a person decides which to keep
 
-*Lab 2.1, step 4*
+*Growing the list*
+
+The training pool: 3,000 other complaints, each routed to a category by the intake team.
 
 | Candidate | In water complaints | Elsewhere | Decision |
 | --- | --- | --- | --- |
@@ -135,9 +141,9 @@ The two errors pull a count in opposite directions: false alarms add complaints,
 
 Never take words from the gold set: it is the test. Ten words were kept from the top 25.
 
-#### [day2#grown-scores] Ten Gulf words take recall to 1.000 and precision to 0.831
+#### [day2#grown-scores] Ten Gulf words added. Which rows of the table change?
 
-*Lab 2.1, step 4*
+*The grown list*
 
 | Grown list | Precision | Recall |
 | --- | --- | --- |
@@ -148,9 +154,9 @@ Never take words from the gold set: it is the test. Ten words were kept from the
 
 > **What goes wrong.** The grown list now flags all 105 negated sentences, the Gulf ones too. It finds more and still cannot read "but".
 
-#### [day2#list-rate] A list that misses Gulf complaints ranks the districts by how people write
+#### [day2#list-rate] The starter list puts District D-06 above District D-05. Does the grown list agree?
 
-*Lab 2.1, step 5*
+*From flags to a rate*
 
 | Share flagged, gold set | Value |
 | --- | --- |
@@ -165,7 +171,7 @@ Never take words from the gold set: it is the test. Ten words were kept from the
 | District D-06 | 26.7 | 32.5 |
 | District D-08 | 25.7 | 30.0 |
 
-The starter list puts District D-05 below District D-06. The grown list reverses the order, and over-counts.
+A list that misses Gulf complaints ranks the districts by how people write. The grown list reverses the order, and over-counts.
 
 #### [day2#check-wordlist] What must come before a list is used in a new place?
 
@@ -205,17 +211,17 @@ Write a word list for water and sewage complaints, score it by language on the g
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#baseline-first] A sparse baseline sets the bar every other classifier must clear
+#### [day2#baseline-first] A baseline, the simplest trained model that works, sets the bar for all the others
 
 *The first rung*
 
 - **Cheap.** Trains and predicts in seconds on a laptop processor.
-- **Local.** No text leaves the computer: no classification question to settle.
+- **Local.** No text leaves the computer: no data classification question to settle.
 - **Readable.** Each weight belongs to a piece of text you can print.
 
-#### [day2#char-ngrams] Character n-grams let different forms of one Arabic word share evidence
+#### [day2#char-ngrams] Character n-grams, short runs of letters, let different forms of one word share evidence
 
-*Features*
+*What the model reads*
 
 `الحديقه` `حديق` `ديقه` `حديقتنا` `حديق` `ديقت`
 
@@ -236,7 +242,7 @@ X_gold = vec.transform(prep(gold.text))
 model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)
 ```
 
-8,384 features; trained and scored in 6.4 seconds on a laptop.
+8,384 features, most of them zero for any one text: a sparse model. Trained and scored in 6.4 seconds on a laptop.
 
 #### [day2#noisy-pool] The pool's labels are the intake team's routing, fast and unchecked
 
@@ -248,40 +254,39 @@ model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)
 
 - **The rule.** Train on the noisy labels, score on the gold set. Never score on the labels you trained on.
 
-#### [day2#sparse-results] The character n-gram classifier is right on 93% of the gold set
+#### [day2#sparse-results] How often is the character n-gram classifier right?
 
-*Lab 2.2, the scores*
+*The baseline's scores*
 
 | Gold complaints | n | Accuracy | 95% interval |
 | --- | --- | --- | --- |
 | All | 300 | 0.930 | 0.900 to 0.957 |
-| Modern Standard Arabic | 114 | 0.921 | 0.868 to 0.965 |
+| Formal Arabic | 114 | 0.921 | 0.868 to 0.965 |
 | Gulf dialect | 120 | 0.942 | 0.900 to 0.983 |
 | English | 66 | 0.924 | 0.848 to 0.985 |
 
-Macro F1 over the eight categories: 0.917.
+Macro F1, which balances precision and recall and gives each of the eight categories the same weight: 0.917.
 
-#### [day2#interval-width] The interval for English is twice as wide because it rests on 66 complaints
+#### [day2#interval-width] The interval for English is more than twice as wide because it rests on 66 complaints
 
 *Reading an interval*
 
-- Bootstrap: resample the gold complaints with replacement, recompute, repeat 2,000 times
-- The middle 95% of the results is the interval
+- **Bootstrap**: resample the gold complaints with replacement, recompute the score, repeat 2,000 times. The middle 95% of the results is the interval
 - Width shrinks with the square root of n: four times the complaints halves it
 
 > **What goes wrong.** "English is 0.924 and Arabic 0.921, so they are equal." The intervals say the gold set cannot tell.
 
-#### [day2#word-vs-char] Word n-grams lose most on formal Arabic, where words carry prefixes and suffixes
+#### [day2#word-vs-char] Read whole words instead of characters: which variety loses most?
 
-*Lab 2.2, stretch*
+*Another choice of pieces*
 
 | Accuracy | Characters | Words |
 | --- | --- | --- |
-| Modern Standard Arabic | 0.921 | 0.886 |
+| Formal Arabic | 0.921 | 0.886 |
 | Gulf dialect | 0.942 | 0.925 |
 | English | 0.924 | 0.955 |
 
-Differences of this size sit inside the intervals: a direction to check, not a finding.
+Formal Arabic words carry prefixes and suffixes. But differences of this size sit inside the intervals: a direction to check, not a finding.
 
 #### [day2#check-sparse] Where should the classifier be scored?
 
@@ -321,11 +326,11 @@ Train a character n-gram classifier on the 3,000-document pool and score it on t
 
 Course map: Day 2 of 4, session 3 of 4
 
-#### [day2#what-a-vector-is] An embedding places texts so that similar meanings sit close together
+#### [day2#what-a-vector-is] An embedding is a list of numbers that places texts with similar meanings close together
 
-*Embeddings*
+*Meaning as numbers*
 
-- A model reads the text and returns a fixed-length vector
+- A model reads the text and returns its numbers, a vector of fixed length
 - Close vectors: complaints about the same thing, even in different words or languages
 - A simple classifier on top learns the categories from a few examples each
 
@@ -335,7 +340,7 @@ Course map: Day 2 of 4, session 3 of 4
 
 *The tool slot*
 
-| Setting | Value, checked this month |
+| Setting | Value, read on 15 November 2026 |
 | --- | --- |
 | Default model | `nvidia/nemotron-3.5-embed-1b:free` on OpenRouter |
 | Free requests | 20 a minute; 50 a day, or 1,000 a day after a one-time purchase of 10 credits |
@@ -344,42 +349,42 @@ Course map: Day 2 of 4, session 3 of 4
 
 Other examples for the same slot: sentence-transformers models served elsewhere, or a commercial embedding API.
 
-#### [day2#call-budget] A budget of 25 requests buys 1,280 training complaints and the gold set
+#### [day2#call-budget] 25 requests of 64 texts: how many training complaints can you embed?
 
-*Lab 2.3, step 1*
+*The budget*
 
 1. **Gold first** 300 complaints: 5 requests of 64
 2. **The rest** 20 requests: 1,280 pool complaints
-3. **Stratified** Sampled by routing label, so every category is there
+3. **Stratified** Sampled within each routing label, so every category is there
 
 Every vector is cached: a rerun of the notebook costs no request.
 
-#### [day2#standin-honesty] Without a working key, the lab says so on every number it prints
+#### [day2#standin-honesty] Without a working key, a stand-in plays the model, and the lab says so on every number
 
 *When no key works*
 
-- The stand-in hashes character pieces into 384 numbers
-- It is lexical, like the sparse model: it measures the lab's code, not an embedding model
+- It turns character pieces into 384 numbers: it sees wording, like the sparse model, not meaning
+- So it tests the lab's code, not an embedding model
 - The course's own run used it: no key that worked was available
 
 > **What goes wrong.** A stand-in score is quoted as "the embedding model". Every table from such a run carries the words "stand-in".
 
-#### [day2#embed-results] The stand-in classifier is right on 89% of the gold set
+#### [day2#embed-results] Does the stand-in classifier come close to the baseline's 0.930?
 
-*Lab 2.3, the scores (stand-in vectors)*
+*The scores (stand-in vectors)*
 
 | Gold complaints | n | Accuracy | 95% interval |
 | --- | --- | --- | --- |
 | All | 300 | 0.893 | 0.860 to 0.927 |
-| Modern Standard Arabic | 114 | 0.877 | 0.816 to 0.930 |
+| Formal Arabic | 114 | 0.877 | 0.816 to 0.930 |
 | Gulf dialect | 120 | 0.917 | 0.867 to 0.967 |
 | English | 66 | 0.879 | 0.788 to 0.955 |
 
 Trained on 1,280 pool complaints, a little under half the sparse model's 3,000.
 
-#### [day2#embed-cost] Free is not free: requests, waiting and text that leaves the building
+#### [day2#embed-cost] The endpoint is free. What do 1,000 complaints cost?
 
-*Lab 2.3, step 4*
+*The price of free*
 
 | Per 1,000 complaints | Value |
 | --- | --- |
@@ -426,27 +431,29 @@ Embed the pool and the gold set with a free hosted model within a call budget, t
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#recap-pairing] In AE-201 you compared a challenger with a champion on the same folds; here you pair them by document
+#### [day2#recap-pairing] 0.930 against 0.893, and the intervals overlap. Is the first classifier better?
 
-*Recall from AE-201*
+*Two scores, one gold set*
 
-- **AE-201.** Champion and challenger scored on the same folds: paired differences, an interval on their mean.
-- **Here.** Both classifiers labelled the same 300 gold complaints: 300 paired differences of right minus right.
+- **Read apart.** Sparse: 0.900 to 0.957. Stand-in embedding: 0.860 to 0.927. Two separate intervals cannot say: they ignore that both classifiers labelled the same 300 complaints.
+- **Read together.** One paired difference for each complaint: right minus right, so −1, 0 or 1. 300 complaints, 300 differences.
 
-#### [day2#two-by-two] Only 33 of the 300 complaints decide the comparison
+More depth: AE-201.
 
-*Lab 2.4, step 2*
+#### [day2#two-by-two] Which of the 300 complaints decide the comparison?
+
+*Who was right*
 
 |  | Embedding right | Embedding wrong |
 | --- | --- | --- |
-| Sparse right | 257 | 22 |
-| Sparse wrong | 11 | 10 |
+| Sparse right | 258 | 21 |
+| Sparse wrong | 10 | 11 |
 
-Where both are right or both wrong, the difference is zero. The 22 and the 11 are the evidence.
+Only 31. Where both are right or both wrong, the difference is zero; the 21 and the 10 are the evidence.
 
 #### [day2#paired-bootstrap] A paired bootstrap resamples complaints, keeping each pair together
 
-*Lab 2.4, step 3*
+*An interval for the difference*
 
 ```python
 # file: lab 2.4
@@ -457,32 +464,32 @@ low, high = np.percentile(means, [2.5, 97.5])
 
 **+0.037** sparse minus embedding, 95% interval 0.000 to +0.073
 
-#### [day2#paired-by-language] By language, every interval crosses zero
+#### [day2#paired-by-language] Does the sparse model lead in every variety?
 
-*Lab 2.4, step 4*
+*The same, by variety*
 
 | Variety | n | Sparse minus embedding | 95% interval |
 | --- | --- | --- | --- |
-| Modern Standard Arabic | 114 | +0.044 | −0.018 to +0.105 |
+| Formal Arabic | 114 | +0.044 | −0.018 to +0.105 |
 | Gulf dialect | 120 | +0.025 | −0.025 to +0.083 |
 | English | 66 | +0.045 | −0.030 to +0.121 |
 
-The same direction in all three; no variety where the gold set can separate them.
+The same direction in all three, but every interval crosses zero: in no variety can the gold set separate them.
 
-#### [day2#paired-vs-unpaired] Pairing narrows the interval because hard complaints are hard for both
+#### [day2#paired-vs-unpaired] What happens to the interval if you forget that the complaints are the same?
 
-*Lab 2.4, stretch*
+*With and without the pairs*
 
 | Item | Value |
 | --- | --- |
 | Unpaired | 0.090 wide |
 | Paired | 0.073 wide |
 
-Resampling the two columns independently counts the shared difficulty of each complaint twice.
+Hard complaints are hard for both. Resampling the two columns independently counts this shared difficulty twice.
 
 #### [day2#decision-cost] When the scores cannot separate two classifiers, cost and risk decide
 
-*Lab 2.4, step 5*
+*The decision*
 
 |  | Character n-grams | Hosted embeddings |
 | --- | --- | --- |
@@ -501,7 +508,7 @@ Resampling the two columns independently counts the shared difficulty of each co
 - A. The two classifiers perform the same
 - B. The sparse classifier is probably better by up to seven points, but a difference of zero cannot be ruled out
 - C. The sparse classifier is 3.7 points better
-- D. The embedding classifier may be the better one, since the interval is negative
+- D. The embedding classifier may be the better one, since the interval reaches zero
 
 #### [day2#lab-2-4] Compare classifiers fairly
 
