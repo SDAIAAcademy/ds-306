@@ -257,7 +257,7 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why are digits replaced by `#` before shingling?
+# 1. Why are long numbers replaced by `#` before shingling?
 # 2. Two complaints have a Jaccard similarity of 0.65. Are they duplicates?
 # 3. Why does the keep rule keep every campaign message instead of the first?
 #

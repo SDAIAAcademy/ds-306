@@ -131,7 +131,7 @@
       "correct": [
         2
       ],
-      "explanation": "A metadata field is a measurement with its own errors; in the complaints centre's corpus the app default makes a quarter of its \"English\" rows Arabic.",
+      "explanation": "A metadata field is a measurement with its own errors; in the complaints centre's corpus the app default makes more than half of its \"English\" rows Arabic.",
       "misconceptions": [
         "Checks a property unrelated to how the field was recorded",
         "Accepts the field as truth and explains the pattern it shows",
