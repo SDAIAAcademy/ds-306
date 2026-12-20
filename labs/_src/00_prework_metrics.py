@@ -11,7 +11,7 @@
 # government complaints centre (the case organisation). The course team wrote the list after reading the codebook
 # and the complaints; keep its score in mind as the baseline every method of the week has to beat.
 #
-# **AI policy: AI-off.** The entry quiz on the practice page checks these ideas without help.
+# **AI policy: AI-off.** The five questions at the end are a self-check, without marks: answer them without help.
 #
 # **Tasks**
 # - [ ] 1 · The confusion table (20')

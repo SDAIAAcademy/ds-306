@@ -55,9 +55,9 @@ The recorded model runs are synthetic too: they imitate behaviours the course me
 
 ## How the course runs
 
-Four teaching days of four 50-minute sessions: about 20 to 25 minutes of ideas, a checkpoint, then a 25-minute lab. Every lab starts from a supplied file, so none depends on another lab of the same day. Pre-work (two hours) is the notebook `labs/00_prework_metrics.ipynb` on classification metrics, with an entry quiz on the practice page; the follow-up task is the audit of one labelling process (`labs/followup/README.md`).
+Four teaching days of four 50-minute sessions: about 20 to 25 minutes of ideas, a checkpoint, then a 25-minute lab. Every lab starts from a supplied file, so none depends on another lab of the same day. Pre-work (two hours) is the notebook `labs/00_prework_metrics.ipynb` on classification metrics, which ends with five questions to check yourself, without marks; the follow-up task is the audit of one labelling process (`labs/followup/README.md`).
 
-**AI policy.** AI-off for the supervised checks and for the word lists of Lab 2.1. An AI tutor may hint at cleaning and classifier code without writing it. Language models are what the labs measure. AI is allowed in full in the capstone, which is defended live.
+**AI policy.** AI-off for the word lists of Lab 2.1. An AI tutor may hint at cleaning and classifier code without writing it. Language models are what the labs measure. AI is allowed in full in the capstone, which is defended live.
 
 **Responsible use.** Identifiers are redacted before any text reaches a model; the classification of the data decides whether text may go to a hosted model at all (the labs only send synthetic text); dialect gaps are reported so that no group is under-counted; model and prompt versions are kept with every label set.
 
@@ -96,7 +96,7 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 
 **Rubric:** preparation and redaction 25, gold set and agreement 20, models and extraction 20, reliability memo 25, reproducibility 10.
 
-**Assessment:** AI-off entry and exit checks on agreement, representation choice and field validation (20%), the capstone rubric (60%) and the live defence (20%). Passing: 70% overall and at least 60% on both the capstone rubric and the supervised check.
+**Assessment:** the capstone rubric (75%) and the live defence (25%). Passing: 70% overall and at least 60% on the capstone rubric.
 
 ## Prerequisites
 

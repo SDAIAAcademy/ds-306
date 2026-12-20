@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027.4.0 (20 December 2026)
+
+The course now promises only what it holds. Text only: no lab code, data, outcome, checkpoint key or practice question changed.
+
+- Assessment: the supervised entry and exit checks are no longer promised, because the course holds no items for them. Their 20% is shared between the other two parts: the capstone counts for 75% and the live defence for 25%. Passing is 70% overall and at least 60% on the capstone rubric. Changed in the README and in two notes of the capstone deck. The time of the exit check goes to the defences and the review.
+- Pre-work: the notebook stays. The README and the notebook pointed to an entry quiz on the practice page, which has no such quiz. They now name the five questions at the end of the notebook, a self-check without marks.
+
 ## 2027.3.1 (20 December 2026)
 
 Corrections after a check of every figure and claim. Data, results, checkpoint keys and outcome tags are unchanged.
