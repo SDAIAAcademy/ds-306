@@ -1,5 +1,23 @@
 # Changelog
 
+## 2027.3.1 (20 December 2026)
+
+Corrections after a check of every figure and claim. Data, results, checkpoint keys and outcome tags are unchanged.
+
+- Day 1, `dialect-spellings`: letters were stretched in 534 complaints, not 872; the 872 also counts repeated digits. Most
+  of the drop from 7,270 to 7,206 distinct words comes from repeated digits, and slide, Lab 1.2 and answer key now say so.
+- Day 1, notes of `blocking`: without blocking and the window the rule confirms 18,216 pairs. This replaces a claim about
+  an old version of the lab that the data no longer show.
+- Day 2: eight of the ten added words were in the top 25, and most of the ten, not all, are Gulf. Lab 2.1's second
+  answer says the grown list over-counts; it has no misses that could balance its 13 false alarms.
+- Day 3 and Day 4: the heading of `check-prompted` and the reason for one wrong option on `review-day3` are shorter, so
+  that the answered checkpoint fits its slide. 36% of the inspection reports are in English, not 40%.
+- Practice bank: May has 1,014 complaints by the course's own rule (copies and resubmissions removed), not 1,144; the
+  question on the corrected rate's interval no longer gives the naive rate an interval; explanations corrected on the
+  paired bootstrap, the cost per thousand, the missing deadline and the Personal Data Protection Law.
+- Labs: the extraction prompt lists district codes only (4.1); one cluster holds the campaign's copies but is not made of
+  them (4.3); the missing paid endpoint is dated (2.3); the data run to 15 October 2026 (README).
+
 ## 2027.3.0 (20 December 2026)
 
 Revised to the pacing standard. Data, lab code, checkpoint keys and outcome tags are unchanged.

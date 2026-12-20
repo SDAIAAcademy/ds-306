@@ -270,8 +270,9 @@ except NotImplementedError:
 #
 # 1. The gold set is the test. Words chosen by looking at it fit its 300 complaints, and the scores would no longer
 #    say how the list does on complaints it has not seen.
-# 2. Not on that evidence. The share is close because misses and false alarms happen to balance; precision is 0.83,
-#    and every "the water is back, but" is counted. The balance can shift in another month.
+# 2. Not on that evidence. The share is too high, 0.257 against 0.213: the list misses nothing, but 13 of its 77
+#    flags are false alarms (precision 0.83), and every "the water is back, but" is counted. The number of false
+#    alarms can change in another month.
 # 3. As a first, transparent screen that anyone can read and audit, or to find candidates for human review, with its
 #    precision and recall measured per language on a gold set.
 # </details>

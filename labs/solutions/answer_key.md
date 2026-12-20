@@ -22,7 +22,7 @@ complaint.
 | recorded runs | The prompted labeller is less accurate on Gulf dialect, varies between runs, and moves with the wording of the prompt | Labs 3.1, 3.3, 3.4 |
 | minimal pairs | The prompted labeller changes its label when a formal complaint is rewritten in Gulf spelling and, towards staff service, when "urgent" is added; district names and digits stay near its run-to-run baseline | Lab 3.2 |
 | recorded runs | Gulf sewage complaints about a flooded street read as roads | Lab 3.3 |
-| extraction run | Invented deadlines (28% of reports without one), day and month swapped in dd/mm dates, "no risk" read as a risk, pothole and pavement confused, medium read as low in Arabic, district left empty for some spellings | Labs 4.1, 4.2 |
+| extraction run | Invented deadlines (27% of reports without one), day and month swapped in dd/mm dates, "no risk" read as a risk, pothole and pavement confused, medium read as low in Arabic, district left empty for some spellings | Labs 4.1, 4.2 |
 | all complaints | Sewage under-counted where Gulf dialect is common; the campaign inflates District D-05 | Lab 4.4 |
 
 ## Expected numbers
@@ -30,7 +30,9 @@ complaint.
 **Day 1**
 - Lab 1.1: channels web 30.9%, app 27.1%, call centre 23.5%, social 9.7%, email 8.8%; language field wrong on
   1,752 complaints (8.8%); median length Arabic 126 characters, English 164.
-- Lab 1.2: distinct tokens 14,166 raw, 7,270 normalised, 7,206 after the dialect map.
+- Lab 1.2: distinct tokens 14,166 raw, 7,270 normalised, 7,206 after `U.dialect()`. The function also
+  collapses repeated digits (111 becomes 1); with digits left alone the count is 7,262. Of the 872 complaints with a
+  character repeated three times or more, 534 have a stretched letter.
 - Lab 1.3: exact copies 639 (more than the 555 planted: short template complaints sometimes coincide); 102,421 candidate pairs, 10,976 confirmed at Jaccard 0.7; 998 messages removed, 582
   kept and flagged as the campaign. Threshold table (21-day window, 924 true copies): 0.6 removes 1,256 (839 true),
   0.7 removes 998 (810), 0.8 removes 796 (627).

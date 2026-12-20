@@ -218,7 +218,7 @@
       "correct": [
         1
       ],
-      "explanation": "On the same documents, the paired difference has a much narrower interval than each accuracy on its own.",
+      "explanation": "On the same documents, the paired difference has a narrower interval than a difference computed as if each classifier had its own documents.",
       "misconceptions": [
         "Reads overlapping separate intervals as no difference: pairing removes the shared document noise",
         "",
@@ -251,7 +251,7 @@
       "misconceptions": [
         "Confuses the free tier, limited to a number of requests a day, with the cost at volume",
         "",
-        "Multiplies the input tokens by both prices",
+        "Counts only the input tokens and divides by 100,000 instead of a million",
         "Treats the price as per thousand tokens instead of per million"
       ],
       "lo": [
@@ -309,7 +309,7 @@
       "misconceptions": [
         "",
         "Hides the absence behind a number that looks measured",
-        "Loses the field for the 70% of reports that state it",
+        "Loses the field for the 65% of reports that state it",
         "Accepts an invented value as an extraction"
       ],
       "lo": [
@@ -527,22 +527,22 @@
     {
       "id": "q-interval-corrected",
       "type": "single",
-      "prompt": "Why is the interval of a corrected rate wider than the interval of the naive rate?",
+      "prompt": "The naive rate counts every complaint and has no interval. Why does the corrected rate have one?",
       "options": [
         "Because the correction adds the uncertainty of an error rate estimated on a few hundred documents",
         "Because the corrected rate is always larger",
-        "Because the naive rate has no uncertainty",
-        "Because bootstrap intervals are always wider than intervals computed from a formula for a proportion"
+        "Because the naive rate has no error to correct",
+        "Because the bootstrap resamples the labels of all the complaints, which change from run to run"
       ],
       "correct": [
         0
       ],
-      "explanation": "The naive interval is narrow and centred in the wrong place; the corrected one is honest about how well the error is known.",
+      "explanation": "The naive count has no sampling error, but it carries the model's bias. The corrected rate uses an error measured on the gold sample, and its interval shows how well that error is known.",
       "misconceptions": [
         "",
-        "Confuses width with level",
-        "A count from 20,000 labels has little sampling noise but a bias the interval does not show",
-        "Blames the method, not the source of uncertainty"
+        "Confuses the interval with the level of the rate",
+        "Takes a missing interval for a correct rate: the count carries the model's bias",
+        "Names the wrong source: the bootstrap resamples the gold sample, not the labels of one recorded run"
       ],
       "lo": [
         "LO4"
@@ -938,12 +938,12 @@
         "Remove all 646 near-duplicates, so that May shows 594 complaints received and 594 issues",
         "Keep all 1,240 messages, because each one was written by a resident and deserves a count",
         "Remove the 420 campaign messages entirely, because organised writing does not stand for residents",
-        "Count 1,144 complaints received after removing the copies, and record the campaign as one issue"
+        "Count 1,014 complaints received, without copies and resubmissions, and record the campaign as one issue"
       ],
       "correct": [
         3
       ],
-      "explanation": "Each of the 96 copies repeats a message already in the count, so 1,240 − 96 = 1,144 messages were really received. A resubmission adds a detail and stays. The 420 campaign messages are one issue for the issue count, and the report says how many messages it had, so nothing is hidden.",
+      "explanation": "A copy or a resubmission is the same citizen reporting the same problem again: keep the first and note the repeat. So 1,240 − 96 − 130 = 1,014 complaints were received. The 420 campaign messages are one issue for the issue count, and the report says how many messages it had, so nothing is hidden.",
       "misconceptions": [
         "Treats copies, resubmissions and a campaign as one kind of duplicate",
         "Counts the same message twice and lets the campaign set the issue count",
@@ -963,7 +963,7 @@
     {
       "id": "q-redaction-officer",
       "type": "single",
-      "prompt": "A data protection officer reviews a redaction audit before redacted complaints are sent to a hosted model. Under the Personal Data Protection Law, any readable identifier is a problem.\nPhone numbers: 180 marked; 0 readable after redaction.\nNational identity numbers: 95 marked; 0 readable.\nEmail addresses: 40 marked; 2 readable.\nNames: 150 marked; 33 readable.\nThe summary reports an overall miss rate of 7.5%. What should the officer conclude?",
+      "prompt": "A data protection officer reviews a redaction audit before redacted complaints are sent to a hosted model. The Personal Data Protection Law counts any data that can identify a person as personal data.\nPhone numbers: 180 marked; 0 readable after redaction.\nNational identity numbers: 95 marked; 0 readable.\nEmail addresses: 40 marked; 2 readable.\nNames: 150 marked; 33 readable.\nThe summary reports an overall miss rate of 7.5%. What should the officer conclude?",
       "options": [
         "Most misses are names, about one in five, so names need a rule or a review before release",
         "A miss rate of 7.5% is low, so the redacted text can be released to the model as it is",

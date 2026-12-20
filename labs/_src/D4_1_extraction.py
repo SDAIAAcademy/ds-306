@@ -119,7 +119,7 @@ U.check(list(Inspection.model_fields) == U.FIELDS, "six fields, in the course's 
 # %% [markdown]
 # ## 2 · The prompt and three reports (6')
 #
-# Read the prompt: it gives the district codes with their Arabic and English names, says how to read a date with
+# Read the prompt: it lists the district codes, says how to read a date with
 # slashes, and says what to do when a field is not stated. ✏️ **Exercise** · Write `messages(report)`: the prompt as
 # the system message and the report (id and text) as the user message. Send three reports with
 # `U.chat(..., temperature=0)` (JSON mode is on by default) and print the raw replies.

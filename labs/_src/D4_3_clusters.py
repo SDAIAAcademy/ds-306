@@ -199,7 +199,7 @@ sample.assign(name=sample.cluster.map(NAMES))[["id", "cluster", "name", "variety
 # %% [markdown]
 # 🔍 **Look at** the two Rand indices. With the stand-in's lexical vectors the clusters follow the language and the
 # register (formal, Gulf, English, a recurring phrase) more than the topic: wording-based vectors see wording. One
-# cluster is different: it gathers one sewage message written hundreds of times.
+# cluster is different: it also holds the copies of one recurring sewage message.
 
 # %% [markdown]
 # ## ✱ Stretch · Find the campaign

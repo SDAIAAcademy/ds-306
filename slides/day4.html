@@ -14,7 +14,7 @@
     <div class="opts">
       <div class="opt" data-why="Treats a failed annotator test as a ban on any use: counts can be corrected">Stop using its labels altogether</div>
       <div class="opt" data-ok>Keep the second coder; use the prompted labeller's labels for counts, corrected with the gold set by variety</div>
-      <div class="opt" data-why="Takes the majority vote as a fix for a systematic error: votes cancel noise, not bias">Replace the coder with the majority of three runs</div>
+      <div class="opt" data-why="Votes cancel noise, not a systematic error">Replace the coder with the majority of three runs</div>
       <div class="opt" data-why="Moves the bar after the results were known">Relax the stability criterion to 80%</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A label used one complaint at a time must be right; a count can be corrected for errors measured on a human sample. Session 4 does that correction.</div>
@@ -46,7 +46,7 @@
     </table>
   </div>
   <p class="small mt frag" data-frag="b">Three values are copied from the text. The other three are read, then fitted to a fixed list.</p>
-  <aside class="notes"><p>Have someone read the report and fill the table aloud. Press 1: the three values that are copied. Press 2: the three that need a judgement. Then ask the room which field they would trust least, and keep the vote for Session 2.</p><p>From data/inspections.jsonl: 500 synthetic reports, 40% in English, dates in three styles, district names in several spellings, a third with no deadline.</p></aside>
+  <aside class="notes"><p>Have someone read the report and fill the table aloud. Press 1: the three values that are copied. Press 2: the three that need a judgement. Then ask the room which field they would trust least, and keep the vote for Session 2.</p><p>From data/inspections.jsonl: 500 synthetic reports, 36% in English, dates in three styles, district names in several spellings, a third with no deadline.</p></aside>
 </section>
 
 <section class="slide" id="schema" data-lo="LO3">

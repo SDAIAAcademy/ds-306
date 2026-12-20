@@ -148,7 +148,7 @@ U.check(table.value.iloc[0] > 0.5, "well above chance (eight categories: 0.125)"
 #
 # ✏️ **Exercise** · From the requests and seconds of task 1, compute for 1,000 complaints: requests, seconds of
 # waiting, and money. The free endpoint costs nothing up to its daily limit; `U.prices()` shows that no paid
-# endpoint of this embedding model is listed. What does that mean for embedding all 20,000 complaints?
+# endpoint of this embedding model was listed on 15 November 2026. What does that mean for embedding all 20,000 complaints?
 
 # %%
 def cost_table() -> dict:
