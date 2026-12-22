@@ -1,10 +1,10 @@
 {
  "before": 7270,
- "after": 7206,
+ "after": 7262,
  "top_rules": [
   [
-   "(a character repeated 3 times or more)",
-   872
+   "(a letter repeated 3 times or more)",
+   534
   ],
   [
    "الحينه",

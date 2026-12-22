@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:36:59Z",
-    "version": "2027.4.0",
-    "commit": "6bb3e8b"
+    "at": "2026-12-22T13:30:12Z",
+    "version": "2027.5.0",
+    "commit": "8918f5b"
   },
   "lang": "en",
   "dir": "ltr",
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "Dialect spellings are normalised as spellings, not translated into formal Arabic",
-      "text": "Gulf dialect Dialect spellings are normalised as spellings, not translated into formal Arabic Written Normalised to Meaning اللحين, الحينه الحين now ماحد محد nobody شنو, ويش وش what واااايد وايد a lot (letters repeated three times or more) Letters were stretched in 534 complaints. The lab's code took the vocabulary from 7,270 to 7,206, mostly by also cutting repeated digits (111 to 1). Why not translate? وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.",
+      "text": "Gulf dialect Dialect spellings are normalised as spellings, not translated into formal Arabic Written Normalised to Meaning اللحين, الحينه الحين now ماحد محد nobody شنو, ويش وش what واااايد وايد a lot (letters repeated three times or more) Letters were stretched in 534 complaints. The lab's code took the vocabulary only from 7,270 to 7,262. It leaves digits alone, because 111 is a number. Why not translate? وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.",
       "href": "../slides/day1.html#dialect-spellings"
     },
     {
@@ -600,7 +600,7 @@
       "n": 19,
       "session": 2,
       "title": "TF-IDF weights a piece by how often it appears here and how rare it is elsewhere",
-      "text": "Weights TF-IDF weights a piece by how often it appears here and how rare it is elsewhere vec = TfidfVectorizer(analyzer=\"char_wb\", ngram_range=(2, 5), min_df=2, sublinear_tf=True) X_pool = vec.fit_transform(prep(pool.text)) # fit on the pool only X_gold = vec.transform(prep(gold.text)) model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label) 8,384 features, most of them zero for any one text: a sparse model. Trained and scored in 6.4 seconds on a laptop.",
+      "text": "Weights TF-IDF weights a piece by how often it appears here and how rare it is elsewhere vec = TfidfVectorizer(analyzer=\"char_wb\", ngram_range=(2, 5), min_df=2, sublinear_tf=True) X_pool = vec.fit_transform(prep(pool.text)) # fit on the pool only X_gold = vec.transform(prep(gold.text)) model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label) 8,388 features, most of them zero for any one text: a sparse model. Trained and scored in 6.4 seconds on a laptop.",
       "href": "../slides/day2.html#tfidf"
     },
     {
@@ -1023,7 +1023,7 @@
       "n": 21,
       "session": 2,
       "title": "\"Urgent\" and \"the water is back\": which one moves more labels?",
-      "text": "The two directional tests \"Urgent\" and \"the water is back\": which one moves more labels? Directional test Sparse, label Prompted labeller, label Urgent cue: label changed 0 of 300 21 of 300 (7.0%) Negated mention: label moved to water 0 of 105 4 of 105 (3.8%) Of the 21 changed labels, 15 went to staff_service: the prompted labeller read \"urgent\" as a complaint about the service.",
+      "text": "The two directional tests \"Urgent\" and \"the water is back\": which one moves more labels? Directional test Sparse, label Prompted labeller, label Urgent cue: label changed 1 of 300 (0.3%) 21 of 300 (7.0%) Negated mention: label moved to water 0 of 105 4 of 105 (3.8%) Of the 21 changed labels, 15 went to staff_service: the prompted labeller read \"urgent\" as a complaint about the service.",
       "href": "../slides/day3.html#directional-results"
     },
     {
@@ -1031,8 +1031,8 @@
       "id": "probability-lean",
       "n": 22,
       "session": 2,
-      "title": "No sparse label moved. Did \"the water is back\" leave any trace?",
-      "text": "Under the label No sparse label moved. Did \"the water is back\" leave any trace? 22 of 105 negated sentences: the probability of water_sewage rose by more than 0.10 The label stayed right in all 105 A lower threshold on that probability would have counted them A directional test can read the probability, not only the label",
+      "title": "The sparse label did not move. Did \"the water is back\" leave any trace?",
+      "text": "Under the label The sparse label did not move. Did \"the water is back\" leave any trace? 22 of 105 negated sentences: the probability of water_sewage rose by more than 0.10 The label stayed right in all 105 A lower threshold on that probability would have counted them A directional test can read the probability, not only the label",
       "href": "../slides/day3.html#probability-lean"
     },
     {

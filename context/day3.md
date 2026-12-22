@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -263,12 +263,12 @@ Digits: the interval overlaps the baseline's, 1.0% to 3.6%. Worth watching, not 
 
 | Directional test | Sparse, label | Prompted labeller, label |
 | --- | --- | --- |
-| Urgent cue: label changed | 0 of 300 | 21 of 300 (7.0%) |
+| Urgent cue: label changed | 1 of 300 (0.3%) | 21 of 300 (7.0%) |
 | Negated mention: label moved to water | 0 of 105 | 4 of 105 (3.8%) |
 
 Of the 21 changed labels, 15 went to `staff_service`: the prompted labeller read "urgent" as a complaint about the service.
 
-#### [day3#probability-lean] No sparse label moved. Did "the water is back" leave any trace?
+#### [day3#probability-lean] The sparse label did not move. Did "the water is back" leave any trace?
 
 *Under the label*
 

@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -242,7 +242,7 @@ X_gold = vec.transform(prep(gold.text))
 model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)
 ```
 
-8,384 features, most of them zero for any one text: a sparse model. Trained and scored in 6.4 seconds on a laptop.
+8,388 features, most of them zero for any one text: a sparse model. Trained and scored in 6.4 seconds on a laptop.
 
 #### [day2#noisy-pool] The pool's labels are the intake team's routing, fast and unchecked
 

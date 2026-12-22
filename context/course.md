@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -310,7 +310,7 @@ Three layers do almost all the work. Distinct words in the Arabic complaints: 14
 | شنو, ويش | وش | what |
 | واااايد | وايد | a lot (letters repeated three times or more) |
 
-Letters were stretched in 534 complaints. The lab's code took the vocabulary from 7,270 to 7,206, mostly by also cutting repeated digits (111 to 1).
+Letters were stretched in 534 complaints. The lab's code took the vocabulary only from 7,270 to 7,262. It leaves digits alone, because 111 is a number.
 
 > **Why not translate?** وايد is not an error. Turning Gulf text into formal Arabic hides the variety that Day 3 measures.
 
@@ -828,7 +828,7 @@ X_gold = vec.transform(prep(gold.text))
 model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)
 ```
 
-8,384 features, most of them zero for any one text: a sparse model. Trained and scored in 6.4 seconds on a laptop.
+8,388 features, most of them zero for any one text: a sparse model. Trained and scored in 6.4 seconds on a laptop.
 
 #### [day2#noisy-pool] The pool's labels are the intake team's routing, fast and unchecked
 
@@ -1377,12 +1377,12 @@ Digits: the interval overlaps the baseline's, 1.0% to 3.6%. Worth watching, not 
 
 | Directional test | Sparse, label | Prompted labeller, label |
 | --- | --- | --- |
-| Urgent cue: label changed | 0 of 300 | 21 of 300 (7.0%) |
+| Urgent cue: label changed | 1 of 300 (0.3%) | 21 of 300 (7.0%) |
 | Negated mention: label moved to water | 0 of 105 | 4 of 105 (3.8%) |
 
 Of the 21 changed labels, 15 went to `staff_service`: the prompted labeller read "urgent" as a complaint about the service.
 
-#### [day3#probability-lean] No sparse label moved. Did "the water is back" leave any trace?
+#### [day3#probability-lean] The sparse label did not move. Did "the water is back" leave any trace?
 
 *Under the label*
 

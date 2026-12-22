@@ -30,9 +30,8 @@ complaint.
 **Day 1**
 - Lab 1.1: channels web 30.9%, app 27.1%, call centre 23.5%, social 9.7%, email 8.8%; language field wrong on
   1,752 complaints (8.8%); median length Arabic 126 characters, English 164.
-- Lab 1.2: distinct tokens 14,166 raw, 7,270 normalised, 7,206 after `U.dialect()`. The function also
-  collapses repeated digits (111 becomes 1); with digits left alone the count is 7,262. Of the 872 complaints with a
-  character repeated three times or more, 534 have a stretched letter.
+- Lab 1.2: distinct tokens 14,166 raw, 7,270 normalised, 7,262 after `U.dialect()`. 534 complaints have a
+  letter repeated three times or more. The function leaves digits alone; a rule for every character would also turn 111 into 1.
 - Lab 1.3: exact copies 639 (more than the 555 planted: short template complaints sometimes coincide); 102,421 candidate pairs, 10,976 confirmed at Jaccard 0.7; 998 messages removed, 582
   kept and flagged as the campaign. Threshold table (21-day window, 924 true copies): 0.6 removes 1,256 (839 true),
   0.7 removes 998 (810), 0.8 removes 796 (627).
@@ -57,7 +56,7 @@ complaint.
   district name 3 of 300 (1.0%), digits 0 of 142, variety pair 0 of 136. Invariance of the prompted labeller: district name 5 of 300
   (1.7%), digits 6 of 142 (4.2%), variety pair 38 of 136 (27.9% [21.1%, 36.0%]). Directional: negated mention,
   sparse label 0 of 105 but water probability up by more than 0.10 in 22 (21.0%), the prompted labeller 4 of 105 (3.8%) moved to
-  water; urgent cue, sparse 0 of 300, the prompted labeller 21 of 300 (7.0%), 15 of them to staff service.
+  water; urgent cue, sparse 1 of 300 (0.3%), the prompted labeller 21 of 300 (7.0%), 15 of them to staff service.
 - Lab 3.3: gap +0.135 [+0.025, +0.236]; 9 of 32 Gulf sewage complaints labelled roads; variety guess agrees on 95.7%;
   expected sewage recall from 0.752 (District D-05) to 0.910 (District D-06).
 - Lab 3.4: the prompted labeller fails on Gulf (shortfall 0.187), on the gap (0.135), on two minimal-pair tests (variety pair
