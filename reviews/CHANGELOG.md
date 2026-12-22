@@ -2,7 +2,7 @@
 
 ## 2027.5.0 (2026-12-22)
 
-Source: the Director's answers of 22 December 2026 (point C13). Slide ids, checkpoint keys and practice questions are unchanged.
+Slide ids, checkpoint keys and practice questions are unchanged.
 
 - `dialect()` in `labs/complaints.py` cuts a letter repeated three times or more to one, and leaves digits alone. It also cut repeated digits, so 111 became 1.
 - Lab 1.2: the vocabulary goes from 7,270 to 7,262 (it said 7,206). The count of the rule now covers letters only: 534 complaints, not 872. Changed on `dialect-spellings` (day 1), in the lab, its stored result and the answer key.
