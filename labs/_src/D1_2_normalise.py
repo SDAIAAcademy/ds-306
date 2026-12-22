@@ -166,8 +166,8 @@ U.check(vocab.distinct_tokens.iloc[-1] < vocab.distinct_tokens.iloc[0], "normali
 # (اللحين, الحينه and الحين). They are spelling rules, not translation into Modern Standard Arabic.
 #
 # ✏️ **Exercise** · Apply `U.dialect()` after `normalise()` and count the distinct tokens again. How many tokens
-# did it remove, and which three rules fired most often? It first cuts any character repeated three times or more to
-# one, digits included.
+# did it remove, and which three rules fired most often? It first cuts a letter repeated three times or more to one.
+# Digits stay as they are, because 111 and 1 are two different numbers.
 
 # %%
 rules = pd.read_csv(U.DATA / "dialect_map.csv")
@@ -184,7 +184,7 @@ def dialect_effect(texts) -> dict:
         for v in rules.variant:
             if re.search(rf"(?<!\S){re.escape(U.normalise(v))}(?!\S)", n):
                 fired[v] += 1
-        fired["(a character repeated 3 times or more)"] += bool(re.search(r"(.)\1{2,}", n))
+        fired["(a letter repeated 3 times or more)"] += bool(re.search(r"([^\W\d_])\1{2,}", n))
     return {"before": len(before), "after": len(after), "top_rules": fired.most_common(3)}
     # END SOLUTION
 

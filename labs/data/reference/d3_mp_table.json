@@ -64,10 +64,10 @@
   "kind": "DIR",
   "test": "urgent_cue",
   "n": 300,
-  "failures": 0,
-  "rate": 0.0,
-  "low": 0.0,
-  "high": 0.013
+  "failures": 1,
+  "rate": 0.003,
+  "low": 0.001,
+  "high": 0.019
  },
  {
   "model": "sparse",

@@ -233,16 +233,16 @@
   <h2>"Urgent" and "the water is back": which one moves more labels?</h2>
   <table class="t">
     <tr><th>Directional test</th><th class="num">Sparse, label</th><th class="num">Prompted labeller, label</th></tr>
-    <tr><td>Urgent cue: label changed</td><td class="num frag" data-frag="a">0 of 300</td><td class="num frag" data-frag="b">21 of 300 (7.0%)</td></tr>
+    <tr><td>Urgent cue: label changed</td><td class="num frag" data-frag="a">1 of 300 (0.3%)</td><td class="num frag" data-frag="b">21 of 300 (7.0%)</td></tr>
     <tr><td>Negated mention: label moved to water</td><td class="num frag" data-frag="a">0 of 105</td><td class="num frag" data-frag="b">4 of 105 (3.8%)</td></tr>
   </table>
   <p class="small mt-s frag" data-frag="c">Of the 21 changed labels, 15 went to <code>staff_service</code>: the prompted labeller read "urgent" as a complaint about the service.</p>
-  <aside class="notes"><p>Take a vote for each classifier. Press 1: the sparse one moves on neither. Press 2: "urgent" moves the prompted labeller more than the negated mention does. Ask which category the urgent complaints went to. Press 3: staff service, mostly.</p><p>From Lab 3.2. Urgency is not a category in the codebook; a separate priority field would be the place for it. The urgent edits are on the 300 gold complaints, the negated mentions on templates in all three varieties.</p></aside>
+  <aside class="notes"><p>Take a vote for each classifier. Press 1: the sparse one hardly moves: one label for "urgent", none for the negated mention. Press 2: "urgent" moves the prompted labeller more than the negated mention does. Ask which category the urgent complaints went to. Press 3: staff service, mostly.</p><p>From Lab 3.2. Urgency is not a category in the codebook; a separate priority field would be the place for it. The urgent edits are on the 300 gold complaints, the negated mentions on templates in all three varieties.</p></aside>
 </section>
 
 <section class="slide" id="probability-lean" data-lo="LO5 LO2">
   <div class="kicker">Under the label</div>
-  <h2>No sparse label moved. Did "the water is back" leave any trace?</h2>
+  <h2>The sparse label did not move. Did "the water is back" leave any trace?</h2>
   <div class="cols cols-2">
     <div class="stat center frag" data-frag="a"><div class="big">22 of 105</div><div class="lbl">negated sentences: the probability of <code>water_sewage</code> rose by more than 0.10</div></div>
     <ul class="bullets">

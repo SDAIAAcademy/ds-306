@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027.5.0 (2026-12-22)
+
+Source: the Director's answers of 22 December 2026 (point C13). Slide ids, checkpoint keys and practice questions are unchanged.
+
+- `dialect()` in `labs/complaints.py` cuts a letter repeated three times or more to one, and leaves digits alone. It also cut repeated digits, so 111 became 1.
+- Lab 1.2: the vocabulary goes from 7,270 to 7,262 (it said 7,206). The count of the rule now covers letters only: 534 complaints, not 872. Changed on `dialect-spellings` (day 1), in the lab, its stored result and the answer key.
+- Lab 2.2: the sparse model has 8,388 features (8,384). Its scores are the same. Changed on `tfidf` (day 2).
+- Lab 3.2: "urgent" changes one label of 300 for the sparse classifier (none before). Changed on `directional-results` and in the title of `probability-lean` (day 3), in two stored results and in the answer key.
+- All sixteen labs of the four days were run in full before and after, with an empty cache. Labs 2.3 and 4.3, which use the function too, give the same results, and so do all the others.
+
 ## 2027.4.0 (20 December 2026)
 
 The course now promises only what it holds. Text only: no lab code, data, outcome, checkpoint key or practice question changed.

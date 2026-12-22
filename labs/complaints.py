@@ -193,7 +193,7 @@ def _compiled(rules: pd.DataFrame) -> list:
 
 
 def dialect(text: str, rules: pd.DataFrame | None = None) -> str:
-    """Collapses any character (letter or digit) repeated three times or more, then applies the course's Gulf spelling map."""
+    """Cuts a letter repeated three times or more to one (digits stay: 111 is a number), then applies the Gulf spelling map."""
     global _DIALECT_RULES
     if rules is None:  # the course's map, read and compiled once
         if _DIALECT_RULES is None:
@@ -201,7 +201,7 @@ def dialect(text: str, rules: pd.DataFrame | None = None) -> str:
         compiled = _DIALECT_RULES
     else:
         compiled = _compiled(rules)
-    t = re.sub(r"(.)\1{2,}", r"\1", text)
+    t = re.sub(r"([^\W\d_])\1{2,}", r"\1", text)
     for pattern, canonical in compiled:
         t = pattern.sub(canonical, t)
     return t

@@ -223,7 +223,7 @@
 X_pool = vec.fit_transform(prep(pool.text))   # fit on the pool only
 X_gold = vec.transform(prep(gold.text))
 model = LogisticRegression(max_iter=2000, C=5).fit(X_pool, pool.routing_label)</code></pre>
-  <p class="small mt-s frag">8,384 features, most of them zero for any one text: a <dfn>sparse</dfn> model. Trained and scored in 6.4 seconds on a laptop.</p>
+  <p class="small mt-s frag">8,388 features, most of them zero for any one text: a <dfn>sparse</dfn> model. Trained and scored in 6.4 seconds on a laptop.</p>
   <aside class="notes"><p>Point at "fit on the pool only" and ask what would go wrong if the vectoriser also read the gold set. Answer: the test vocabulary and its weights enter training, so the score no longer measures unseen text. Press 1: the size of the model, and the word "sparse".</p><p>The last line of code is logistic regression, a linear classifier: one weight for each piece and category. The 6.4 seconds is from the course's run on an ordinary laptop processor. Sources: scikit-learn, TfidfVectorizer.</p></aside>
 </section>
 
