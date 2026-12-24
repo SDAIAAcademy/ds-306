@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-22T13:30:12Z",
-    "version": "2027.5.0",
-    "commit": "8918f5b"
+    "at": "2026-12-24T03:05:40Z",
+    "version": "2027.5.1",
+    "commit": "7c7bc6d"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-306",
     "code": "DS-306",
-    "version": "2027.5.0",
+    "version": "2027.5.1",
     "title": "Text and Unstructured Data for Data Science",
     "tagline": "Turn Arabic and English text into measurements you can defend: clean and redact a corpus, score word lists, sparse, embedding and prompted classifiers on one gold set, test a language model with minimal pairs and as an annotator, and correct the estimates its labels feed",
     "description": "Participants turn text into measurements they can defend. For a fictional government complaints centre (the case organisation) receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.",
@@ -26,7 +26,7 @@
       "name": "Data Science",
       "level": "Associate"
     },
-    "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
+    "audience": "Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
     "prerequisites": [
       "DS-202 Data Acquisition, Preparation and Quality",
       "DS-203 Exploratory Analysis and Visualisation",

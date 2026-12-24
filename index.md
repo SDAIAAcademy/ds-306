@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.5.0"
+version: "2027.5.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-306/index.html"
@@ -17,7 +17,7 @@ Turn Arabic and English text into measurements you can defend: clean and redact 
 
 Participants turn text into measurements they can defend. For a fictional government complaints centre (the case organisation) receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.
 
-**Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
+**Who it is for:** Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -224,4 +224,4 @@ A text-measurement project on a supplied or public corpus, in a public repositor
 
 SDAIA Academy · Data Science Track · Text and Unstructured Data for Data Science
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit 8918f5b
+Course version 2027.5.1 · engine 1.1.2 · built 2026-12-24 · commit 7c7bc6d

@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.5.0"
+version: "2027.5.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -14,7 +14,7 @@ Turn Arabic and English text into measurements you can defend: clean and redact 
 
 Participants turn text into measurements they can defend. For a fictional government complaints centre (the case organisation) receiving complaints in Arabic and English, they normalise Arabic script and dialect spellings, redact personal data, count with word lists, build sparse and embedding-based classifiers, classify and extract fields with a prompted open-weight language model, and treat every model-made label as a measurement: agreement with a human gold set, behaviour on minimal pairs, gaps between dialects and the bias it carries into estimates. Gold sets, labelling guidelines and agreement are built in DS-311; run-to-run variation of a model is measured in DS-206.
 
-- **Audience:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
+- **Audience:** Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 - **Prerequisites:** DS-202 Data Acquisition, Preparation and Quality; DS-203 Exploratory Analysis and Visualisation; AE-201 Machine Learning Foundations and Model Evaluation; DS-311 Data Quality, Labelling and Pipelines for Analysis; DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce; Calls a web API from Python and parses JSON
 - **Case study:** A fictional government complaints centre: The case organisation receives complaints about municipal services in Modern Standard Arabic, Gulf dialect and English. Participants work on 20,000 synthetic complaints from 12 districts, a 300-document gold set coded by two people, 500 inspection reports and the recorded runs of the prompted labeller, the centre's labelling instruction on an open-weight model: they clean and redact the corpus, compare three classifiers, measure the prompted labeller as an instrument and correct the district complaint rates its labels produce. All data are synthetic and written with a fixed seed; the recorded model runs are synthetic too.
 

@@ -1,7 +1,7 @@
 ---
 course: "Text and Unstructured Data for Data Science"
 code: "DS-306"
-version: "2027.5.0"
+version: "2027.5.1"
 deck: "day3"
 day: 3
 language: "en"
